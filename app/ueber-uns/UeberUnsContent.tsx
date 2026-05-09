@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const team = [
   {
-    initials: "Gö",
+    initials: "GÖ",
     name: "Göktu",
     role: "Founder",
     desc: "Treibt Stamped als Vision für eine moderne, papierlose Gastronomie. Schwerpunkt Produkt & Strategie.",
