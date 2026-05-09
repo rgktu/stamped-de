@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-coffee-950: #1A0F08;
+  --color-coffee-900: #2C1A11;
+  --color-coffee-800: #3D2718;
+  --color-coffee-700: #5B3A29;
+  --color-coffee-600: #7A5238;
+  --color-coffee-500: #9C6B45;
+  --color-coffee-400: #B68A66;
+  --color-coffee-300: #D1AE89;
+  --color-coffee-200: #E8D2B8;
+  --color-coffee-100: #F2E4D2;
+  --color-coffee-50: #FAF3E8;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-cream-50:  #FFFBF5;
+  --color-cream-100: #FBF4E8;
+  --color-cream-200: #F4E9D6;
+  --color-cream-300: #ECDCC0;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FBF4E8;
+  color: #2C1A11;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes scroll-indicator {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 3D-like falling stamp cards — uses CSS custom properties per element */
+@keyframes card-fall-3d {
+  0% {
+    transform:
+      translate3d(0, -480px, 0)
+      rotateX(var(--rx-start, 18deg))
+      rotateY(var(--ry-start, -12deg))
+      rotateZ(var(--rz-start, -8deg))
+      scale(var(--card-scale, 1));
+    opacity: 0;
+  }
+  12% { opacity: var(--card-opacity, 0.85); }
+  88% { opacity: var(--card-opacity, 0.85); }
+  100% {
+    transform:
+      translate3d(var(--drift-x, 30px), calc(100vh + 320px), 0)
+      rotateX(var(--rx-end, -8deg))
+      rotateY(var(--ry-end, 14deg))
+      rotateZ(var(--rz-end, 12deg))
+      scale(var(--card-scale, 1));
+    opacity: 0;
+  }
+}
+
+@keyframes card-fall {
+  0% {
+    transform: translateY(-200px) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.6;
+  }
+  95% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes count-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes stat-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 1.5s ease-in-out infinite;
+}
+
+.animate-card-fall-3d {
+  animation: card-fall-3d var(--fall-duration, 14s) var(--fall-delay, 0s) linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.animate-count-pulse {
+  animation: count-pulse 2.4s ease-in-out infinite;
+}
+
+.glass-cream {
+  background: rgba(255, 251, 245, 0.55);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(91, 58, 41, 0.10);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 30px 60px -25px rgba(91, 58, 41, 0.18);
+}
+
+.glass-warm {
+  background: rgba(244, 233, 214, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(122, 82, 56, 0.15);
+}
+
+/* Bright gradient — for use on dark/cream backgrounds */
+.gradient-text {
+  background: linear-gradient(135deg, #9C6B45 0%, #7A5238 50%, #5B3A29 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-light {
+  background: linear-gradient(135deg, #E8D2B8 0%, #D1AE89 50%, #B68A66 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Soft warm shadows for premium feel on cream surfaces */
+.shadow-warm {
+  box-shadow:
+    0 1px 2px rgba(91, 58, 41, 0.06),
+    0 8px 24px -8px rgba(91, 58, 41, 0.14),
+    0 24px 48px -16px rgba(91, 58, 41, 0.10);
+}
+
+.shadow-warm-lg {
+  box-shadow:
+    0 1px 2px rgba(91, 58, 41, 0.06),
+    0 12px 32px -8px rgba(91, 58, 41, 0.18),
+    0 36px 80px -20px rgba(91, 58, 41, 0.16);
+}
+
+/* Premium button hover glow */
+.btn-glow-primary {
+  box-shadow:
+    0 1px 2px rgba(45, 26, 17, 0.15),
+    0 6px 20px -4px rgba(45, 26, 17, 0.25);
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-glow-primary:hover {
+  box-shadow:
+    0 1px 2px rgba(45, 26, 17, 0.20),
+    0 12px 28px -6px rgba(45, 26, 17, 0.40),
+    0 0 0 4px rgba(156, 107, 69, 0.12);
+}
+
+.divider-warm {
+  background: linear-gradient(90deg, transparent, rgba(122, 82, 56, 0.25), transparent);
 }
