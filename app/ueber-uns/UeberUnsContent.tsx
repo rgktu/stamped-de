@@ -8,7 +8,7 @@ const team = [
     initials: "GÖ",
     name: "Göktu",
     role: "Founder",
-    desc: "Treibt Stamped als Vision für eine moderne, papierlose Gastronomie. Schwerpunkt Produkt & Strategie.",
+    desc: "Erfinder von Stamped. Treibt Stamped als Vision für eine moderne, papierlose Gastronomie. Schwerpunkt Produkt & Strategie.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-700 via-coffee-800 to-coffee-950",
   },
