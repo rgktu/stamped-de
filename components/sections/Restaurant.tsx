@@ -75,7 +75,7 @@ export default function Restaurant() {
               ))}
             </motion.div>
 
-            {/* Dashboard mockup — kept dark for contrast */}
+            {/* Dashboard mockup — original dark coffee variant for premium contrast */}
             <div className="relative bg-coffee-950 rounded-2xl border border-coffee-700/60 overflow-hidden shadow-warm-lg">
               {/* Browser header */}
               <div className="flex items-center gap-2 px-5 py-3.5 bg-coffee-900 border-b border-coffee-700/50">
@@ -136,7 +136,7 @@ export default function Restaurant() {
                     { name: "Thomas K.", stamps: "10/10", color: "bg-coffee-300" },
                     { name: "Julia M.", stamps: "5/10", color: "bg-coffee-500" },
                   ].map(({ name, stamps, color }) => (
-                    <div key={name} className="flex items-center gap-3 py-1.5 border-b border-coffee-700/30">
+                    <div key={name} className="flex items-center gap-3 py-1.5 border-b border-coffee-700/30 last:border-0">
                       <div className={`w-6 h-6 rounded-full ${color} flex-shrink-0`} />
                       <div className="flex-1">
                         <div className="text-cream-50 text-[11px] font-semibold">{name}</div>

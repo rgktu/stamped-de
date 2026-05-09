@@ -1,53 +1,83 @@
 "use client";
 
 /**
- * Stamped logo — loyalty-card silhouette with QR + stamps + stamp tool,
- * recreated from the brand reference. Sits on the dark coffee-800 chip in
- * Navbar/Footer.
+ * Stamped logo — loyalty card only (no stamp tool).
+ * White card on dark coffee chip with:
+ *   • QR icon top-left
+ *   • 6 stamp circles in 2 rows × 3 cols
+ *       - Row 1: ✓ ✓ ✓
+ *       - Row 2: ✓ ✓ ○   (rightmost empty)
  */
-export function Logo({ size = 36 }: { size?: number }) {
-  const checkPositions = [
-    { cx: 14, cy: 14 },
-    { cx: 19, cy: 14 },
-    { cx: 24, cy: 14 },
-    { cx: 14, cy: 19 },
-    { cx: 19, cy: 19 },
+export function Logo({ size = 38 }: { size?: number }) {
+  const filled = [
+    { cx: 13, cy: 17 },
+    { cx: 19, cy: 17 },
+    { cx: 25, cy: 17 },
+    { cx: 13, cy: 23 },
+    { cx: 19, cy: 23 },
   ];
   return (
     <div
-      className="rounded-xl bg-coffee-800 flex items-center justify-center shadow-warm"
-      style={{ width: size, height: size }}
+      className="rounded-xl flex items-center justify-center overflow-hidden"
+      style={{
+        width: size,
+        height: size,
+        background: "linear-gradient(135deg, #5B3A29 0%, #3D2718 100%)",
+        boxShadow:
+          "0 1px 0 rgba(255,255,255,0.10) inset, 0 8px 18px -6px rgba(91,58,41,0.45)",
+      }}
     >
-      <svg width={size * 0.72} height={size * 0.72} viewBox="0 0 32 32" fill="none">
-        {/* Loyalty card */}
-        <rect x="3" y="6" width="24" height="20" rx="3" fill="#FBF4E8" />
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 36 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Stamped"
+        style={{ display: "block" }}
+      >
+        {/* White loyalty card — centered, no overlap */}
+        <rect x="3" y="5" width="30" height="22" rx="3.5" fill="#FFFFFF" />
 
-        {/* QR pattern (top-left of card) */}
-        <rect x="6" y="9" width="2" height="2" rx="0.4" fill="#5B3A29" />
-        <rect x="9" y="9" width="2" height="2" rx="0.4" fill="#5B3A29" />
-        <rect x="6" y="12" width="2" height="2" rx="0.4" fill="#5B3A29" />
-        <rect x="10" y="13" width="1" height="1" fill="#5B3A29" />
+        {/* QR icon (top-left of card) */}
+        <g fill="#3D2718">
+          <rect x="6" y="8.5" width="2.4" height="2.4" rx="0.4" />
+          <rect x="9" y="8.5" width="2.4" height="2.4" rx="0.4" />
+          <rect x="6" y="11.5" width="2.4" height="2.4" rx="0.4" />
+          <rect x="9.6" y="12" width="1.4" height="1.4" rx="0.2" />
+        </g>
 
-        {/* Stamp circles (5 visible + 1 empty) */}
-        {checkPositions.map((p, i) => (
+        {/* 5 filled stamp circles (with checkmark) */}
+        {filled.map((p, i) => (
           <g key={i}>
-            <circle cx={p.cx} cy={p.cy} r="2" stroke="#5B3A29" strokeWidth="0.7" fill="none" />
-            <path
-              d={`M${p.cx - 0.9} ${p.cy} L${p.cx - 0.2} ${p.cy + 0.7} L${p.cx + 1} ${p.cy - 0.7}`}
-              stroke="#5B3A29"
+            <circle
+              cx={p.cx}
+              cy={p.cy}
+              r="2.2"
+              stroke="#3D2718"
               strokeWidth="0.7"
+              fill="none"
+            />
+            <path
+              d={`M ${p.cx - 1} ${p.cy + 0.05} L ${p.cx - 0.2} ${p.cy + 0.85} L ${p.cx + 1.1} ${p.cy - 0.7}`}
+              stroke="#3D2718"
+              strokeWidth="0.85"
+              fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
-              fill="none"
             />
           </g>
         ))}
-        <circle cx="24" cy="19" r="2" stroke="#5B3A29" strokeWidth="0.7" fill="none" />
 
-        {/* Stamp tool (bottom-right, overlapping card) */}
-        <rect x="22" y="24" width="8" height="3" rx="1" fill="#5B3A29" />
-        <rect x="24.5" y="20" width="3" height="4" rx="0.6" fill="#5B3A29" />
-        <ellipse cx="26" cy="20" rx="1.6" ry="1" fill="#5B3A29" />
+        {/* 6th: empty stamp (just the outline) */}
+        <circle
+          cx="25"
+          cy="23"
+          r="2.2"
+          stroke="#3D2718"
+          strokeWidth="0.7"
+          fill="none"
+        />
       </svg>
     </div>
   );

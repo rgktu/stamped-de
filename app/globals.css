@@ -109,6 +109,18 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes partners-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / 3)); }
+}
+
+.animate-partners-scroll {
+  animation: partners-scroll 36s linear infinite;
+}
+.animate-partners-scroll:hover {
+  animation-play-state: paused;
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }

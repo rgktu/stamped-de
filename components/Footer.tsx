@@ -1,13 +1,14 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
 const footerLinks = {
   Produkt: [
     { href: "/gastronomie", label: "Für Gastronomie" },
     { href: "/kunden", label: "Für Kunden" },
-    { href: "/preise", label: "Preise" },
-    { href: "/faq", label: "FAQ" },
+    { href: "/stamped-app", label: "App installieren" },
   ],
   Unternehmen: [
+    { href: "/ueber-uns", label: "Über uns" },
     { href: "/kontakt", label: "Kontakt" },
     { href: "/datenschutz", label: "Datenschutz" },
     { href: "/impressum", label: "Impressum" },
@@ -22,16 +23,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-coffee-800 flex items-center justify-center shadow-warm">
-                <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-                  <circle cx="8" cy="8" r="6" stroke="#FBF4E8" strokeWidth="1.5" />
-                  <circle cx="8" cy="8" r="2.5" fill="#FBF4E8" />
-                  <circle cx="3.5" cy="8" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="12.5" cy="8" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="8" cy="3.5" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="8" cy="12.5" r="1" fill="#FBF4E8" opacity="0.6" />
-                </svg>
-              </div>
+              <Logo size={38} />
               <span className="text-lg font-semibold text-coffee-950">Stamped</span>
             </div>
             <p className="text-coffee-800/85 text-sm leading-relaxed max-w-xs">

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PhoneFrame } from "@/components/PhoneFrame";
+import { BottomNav } from "@/app/kunden/CustomerOnboardingScreens";
 
 const benefits = [
   {
@@ -240,33 +241,7 @@ function CafeCentralDetailScreen() {
 
       <div className="flex-1" />
 
-      {/* Bottom nav */}
-      <div className="relative h-11 bg-white border-t border-stone-100 flex-shrink-0">
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-coffee-700 flex items-center justify-center shadow-lg z-10">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="4" height="4" rx="1" stroke="white" strokeWidth="1.2" />
-            <rect x="10" y="2" width="4" height="4" rx="1" stroke="white" strokeWidth="1.2" />
-            <rect x="2" y="10" width="4" height="4" rx="1" stroke="white" strokeWidth="1.2" />
-            <rect x="11" y="11" width="2.5" height="2.5" fill="white" />
-          </svg>
-        </div>
-        <div className="grid grid-cols-4 h-full pt-1">
-          {[
-            { label: "Entdecken", active: true },
-            { label: "Stempel", active: false, padR: true },
-            { label: "Mitteilungen", active: false, padL: true },
-            { label: "Profil", active: false },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className={`flex flex-col items-center justify-center gap-0.5 ${item.padR ? "pr-4" : item.padL ? "pl-4" : ""}`}
-            >
-              <div className={`w-3 h-3 rounded-[2px] ${item.active ? "bg-coffee-700" : "bg-stone-300"}`} />
-              <span className={`text-[6.5px] ${item.active ? "text-coffee-700 font-bold" : "text-stone-400"}`}>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <BottomNav active="entdecken" />
     </div>
   );
 }

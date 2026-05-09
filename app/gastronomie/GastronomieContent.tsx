@@ -247,29 +247,6 @@ export default function GastronomieContent() {
             })}
           </div>
 
-          {/* Bottom CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-32 text-center"
-          >
-            <div className="inline-flex flex-col sm:flex-row gap-4 items-center">
-              <Link
-                href="/stamped-app"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5 text-base"
-              >
-                Jetzt loslegen
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
-              <span className="text-coffee-700/85 text-sm">
-                In unter 10 Minuten startklar — ohne Kreditkarte.
-              </span>
-            </div>
-          </motion.div>
         </div>
       </section>
     </>

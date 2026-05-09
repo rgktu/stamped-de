@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { PhoneFrame } from "@/components/PhoneFrame";
+import { EntdeckenDashboardScreen } from "@/app/kunden/CustomerOnboardingScreens";
 
 // Cards confined to right portion (45–95%) so they fall behind/around the phone, never over text.
 const fallingCards = [
@@ -168,7 +170,7 @@ export default function Hero() {
                 href="/stamped-app"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5"
               >
-                Jetzt starten
+                Jetzt installieren
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -242,150 +244,24 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="hidden lg:flex items-center justify-center relative"
           >
-            {/* Warm glow */}
+            {/* Layered warm glows for premium depth */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-96 h-96 bg-coffee-400/30 rounded-full blur-[80px]" />
+              <div className="w-[420px] h-[420px] bg-coffee-400/35 rounded-full blur-[90px]" />
             </div>
+            <div className="absolute inset-0 -m-12 bg-coffee-300/25 rounded-[120px] blur-3xl pointer-events-none animate-pulse-glow" />
 
-            <div className="relative animate-float-slow">
-              {/* iPhone frame */}
-              <div
-                className="relative w-[340px] bg-coffee-950 rounded-[60px] p-[4px]"
-                style={{
-                  border: "4px solid rgba(91,58,41,0.5)",
-                  boxShadow:
-                    "0 30px 80px -20px rgba(91,58,41,0.45), 0 12px 30px -10px rgba(91,58,41,0.30), 0 4px 8px rgba(91,58,41,0.10)",
-                }}
-              >
-                {/* Screen */}
-                <div className="relative bg-white rounded-[56px] overflow-hidden" style={{ height: "720px" }}>
-                  {/* Notch */}
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-7 bg-coffee-950 z-20 rounded-b-3xl" />
-
-                  {/* Status bar */}
-                  <div className="flex items-center justify-between px-6 pt-3 pb-0 text-[10px] font-semibold text-coffee-900 relative z-10">
-                    <span>02:53</span>
-                    <div className="w-4 h-2.5 border border-stone-700 rounded-[2px] relative">
-                      <div className="absolute inset-[1.5px] right-1 bg-stone-700 rounded-[1px]" />
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[2px] h-1.5 bg-stone-700 rounded-full translate-x-[2px]" />
-                    </div>
-                  </div>
-
-                  {/* App UI */}
-                  <div className="px-5 pt-3">
-                    <div className="text-[10px] text-stone-400">Guten Morgen</div>
-                    <div className="text-[20px] font-bold text-stone-900 mt-0.5 mb-3 leading-tight">Entdecken</div>
-
-                    {/* Search */}
-                    <div className="flex items-center gap-2 bg-stone-100 rounded-2xl px-3 py-2 mb-3">
-                      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                        <circle cx="4.5" cy="4.5" r="3.5" stroke="#9CA3AF" strokeWidth="1.3" />
-                        <path d="M7.5 7.5l2 2" stroke="#9CA3AF" strokeWidth="1.3" strokeLinecap="round" />
-                      </svg>
-                      <span className="text-[10px] text-stone-400">Geschäft suchen...</span>
-                    </div>
-
-                    {/* Filter chips */}
-                    <div className="flex gap-1.5 mb-3 overflow-hidden">
-                      {["Alle", "Café", "Bäckerei", "Restaurant"].map((label, i) => (
-                        <div
-                          key={label}
-                          className={`flex-shrink-0 px-2.5 py-1 rounded-full text-[9px] font-semibold ${
-                            i === 0
-                              ? "bg-coffee-700 text-white"
-                              : "bg-stone-100 text-stone-500 border border-stone-200"
-                          }`}
-                        >
-                          {label}
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Favorites */}
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold text-stone-900">Favoriten</span>
-                      <span className="text-[9px] text-coffee-700 font-semibold">Alle anzeigen</span>
-                    </div>
-                    <div className="flex gap-2 mb-3">
-                      {[
-                        { name: "Bäckerei Schmidt", sub: "Bäckerei · 0.5 km", bg: "bg-stone-200" },
-                        { name: "Café Central", sub: "Coffee Shop · 1.2 km", bg: "bg-coffee-800/70" },
-                      ].map((item) => (
-                        <div key={item.name} className="flex-1 bg-stone-100 rounded-2xl overflow-hidden">
-                          <div className={`h-14 ${item.bg} relative`}>
-                            <div className="absolute top-1.5 right-1.5 w-4 h-4 bg-white rounded-full flex items-center justify-center shadow-sm">
-                              <svg width="7" height="7" viewBox="0 0 7 7" fill="none">
-                                <path d="M3.5 1C2.1 1 1 2.1 1 3.5 1 5.5 3.5 6.5 3.5 6.5S6 5.5 6 3.5C6 2.1 4.9 1 3.5 1z" fill="#ef4444" />
-                              </svg>
-                            </div>
-                          </div>
-                          <div className="px-2 py-1.5">
-                            <div className="text-[9px] font-bold text-stone-800 leading-tight">{item.name}</div>
-                            <div className="text-[8px] text-stone-400">{item.sub}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Nearby */}
-                    <div className="text-[11px] font-bold text-stone-900 mb-2">In deiner Nähe</div>
-                    {[
-                      { name: "Bäckerei Schmidt", sub: "Bäckerei · 0.5 km" },
-                      { name: "Café Central", sub: "Coffee Shop · 1.2 km" },
-                    ].map((item) => (
-                      <div key={item.name} className="flex items-center gap-2 mb-2">
-                        <div className="w-9 h-9 rounded-xl bg-stone-200 flex-shrink-0" />
-                        <div className="flex-1 min-w-0">
-                          <div className="text-[10px] font-semibold text-stone-800">{item.name}</div>
-                          <div className="text-[8px] text-stone-400">{item.sub}</div>
-                        </div>
-                        <div className="w-5 h-5 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                          <svg width="7" height="7" viewBox="0 0 7 7" fill="none">
-                            <path d="M3.5 1C2.1 1 1 2.1 1 3.5 1 5.5 3.5 6.5 3.5 6.5S6 5.5 6 3.5C6 2.1 4.9 1 3.5 1z" fill="#ef4444" />
-                          </svg>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bottom nav */}
-                  <div className="absolute bottom-0 left-0 right-0 h-14 bg-white border-t border-stone-100 flex items-center justify-around px-3 pb-1">
-                    {[
-                      { label: "Entdecken", active: true, qr: false },
-                      { label: "Stempel", active: false, qr: false },
-                      { label: "", active: false, qr: true },
-                      { label: "Mitteilungen", active: false, qr: false },
-                      { label: "Profil", active: false, qr: false },
-                    ].map((item, i) => (
-                      <div key={i} className="flex flex-col items-center gap-0.5">
-                        {item.qr ? (
-                          <div className="w-9 h-9 bg-coffee-700 rounded-full flex items-center justify-center -mt-4 shadow-lg shadow-coffee-900/30">
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                              <rect x="1" y="1" width="4" height="4" rx="1" stroke="white" strokeWidth="1.1" />
-                              <rect x="9" y="1" width="4" height="4" rx="1" stroke="white" strokeWidth="1.1" />
-                              <rect x="1" y="9" width="4" height="4" rx="1" stroke="white" strokeWidth="1.1" />
-                              <rect x="10" y="10" width="2" height="2" fill="white" />
-                              <path d="M9 9h2M11 11v2" stroke="white" strokeWidth="1.1" strokeLinecap="round" />
-                            </svg>
-                          </div>
-                        ) : (
-                          <>
-                            <div className={`w-3.5 h-3.5 rounded-[3px] ${item.active ? "bg-coffee-700" : "bg-stone-300"}`} />
-                            <div className={`text-[6px] font-medium ${item.active ? "text-coffee-700" : "text-stone-400"}`}>{item.label}</div>
-                          </>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+            {/* Phone — canonical PhoneFrame + Customer Step 2 dashboard for nav consistency */}
+            <div className="relative scale-110 origin-center animate-float-slow">
+              <PhoneFrame time="19:01">
+                <EntdeckenDashboardScreen />
+              </PhoneFrame>
 
               {/* Floating reward notification */}
               <motion.div
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.1, duration: 0.6 }}
-                className="absolute -left-28 top-[28%] bg-cream-50 rounded-2xl shadow-warm-lg border border-coffee-200/70 p-3 w-44"
+                className="absolute -left-28 top-[26%] bg-cream-50 rounded-2xl shadow-warm-lg border border-coffee-200/70 p-3 w-44"
               >
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-coffee-200 flex items-center justify-center flex-shrink-0">
@@ -395,7 +271,7 @@ export default function Hero() {
                   </div>
                   <div>
                     <div className="text-[9px] font-bold text-coffee-900">Gratis Kaffee!</div>
-                    <div className="text-[8px] text-coffee-600/80">Café Central · Einlösen</div>
+                    <div className="text-[8px] text-coffee-700/85">Café Central · Einlösen</div>
                   </div>
                 </div>
               </motion.div>
@@ -405,9 +281,9 @@ export default function Hero() {
                 initial={{ opacity: 0, x: 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.4, duration: 0.6 }}
-                className="absolute -right-24 bottom-[30%] bg-cream-50 rounded-2xl shadow-warm-lg border border-coffee-200/70 px-4 py-3"
+                className="absolute -right-24 bottom-[28%] bg-cream-50 rounded-2xl shadow-warm-lg border border-coffee-200/70 px-4 py-3"
               >
-                <div className="text-[8px] text-coffee-600/70 uppercase tracking-wider mb-0.5">Stammkunden</div>
+                <div className="text-[8px] text-coffee-700/85 uppercase tracking-wider mb-0.5 font-semibold">Stammkunden</div>
                 <div className="text-[22px] font-bold text-coffee-900 leading-none">+32%</div>
                 <div className="text-[8px] text-emerald-600 font-semibold mt-1">↑ diesen Monat</div>
               </motion.div>
@@ -415,16 +291,6 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
-      >
-        <div className="w-px h-10 bg-gradient-to-b from-coffee-700/40 to-transparent animate-scroll-indicator" />
-      </motion.div>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 const features = [
@@ -101,7 +102,13 @@ const itemVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] } },
 };
 
+const MOBILE_VISIBLE = 3;
+
 export default function Features() {
+  const [expanded, setExpanded] = useState(false);
+  const initial = features.slice(0, MOBILE_VISIBLE);
+  const extra = features.slice(MOBILE_VISIBLE);
+
   return (
     <section id="features" className="py-28 bg-cream-100">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -125,6 +132,7 @@ export default function Features() {
           </p>
         </motion.div>
 
+        {/* First 3 items — always visible */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -132,23 +140,70 @@ export default function Features() {
           viewport={{ once: true }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {features.map((feature, i) => (
-            <motion.div
-              key={i}
-              variants={itemVariants}
-              className="group p-6 rounded-2xl bg-cream-50 border border-coffee-200/70 shadow-warm hover:shadow-warm-lg hover:border-coffee-300 hover:-translate-y-1.5 transition-all duration-300 cursor-default"
+          {initial.map((feature, i) => (
+            <FeatureCard key={i} feature={feature} variants={itemVariants} />
+          ))}
+
+          {/* Extra items — always shown on sm+ via the same grid; on mobile, toggle */}
+          {extra.map((feature, i) => (
+            <div
+              key={i + MOBILE_VISIBLE}
+              className={`${expanded ? "block" : "hidden"} sm:block`}
             >
-              <div className="w-10 h-10 rounded-xl bg-coffee-100 border border-coffee-200/80 flex items-center justify-center text-coffee-700 mb-5 group-hover:bg-coffee-200 group-hover:scale-110 transition-all duration-300">
-                {feature.icon}
-              </div>
-              <h3 className="text-coffee-950 font-semibold text-[0.9rem] mb-2 leading-snug">
-                {feature.title}
-              </h3>
-              <p className="text-coffee-800/85 text-sm leading-relaxed">{feature.desc}</p>
-            </motion.div>
+              <FeatureCard feature={feature} variants={itemVariants} />
+            </div>
           ))}
         </motion.div>
+
+        {/* Mobile-only fade gradient when collapsed */}
+        {!expanded && (
+          <div className="sm:hidden h-12 -mt-12 bg-gradient-to-b from-transparent to-cream-100 pointer-events-none relative z-10" />
+        )}
+
+        {/* Mobile-only toggle */}
+        <div className="sm:hidden mt-8 flex justify-center">
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-coffee-900 hover:bg-coffee-950 text-cream-50 text-sm font-semibold rounded-xl btn-glow-primary transition-all duration-300"
+            aria-expanded={expanded}
+          >
+            {expanded ? "Weniger anzeigen" : `Mehr anzeigen (+${extra.length})`}
+            <motion.svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              animate={{ rotate: expanded ? 180 : 0 }}
+              transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
+              <path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </motion.svg>
+          </button>
+        </div>
       </div>
     </section>
+  );
+}
+
+function FeatureCard({
+  feature,
+  variants,
+}: {
+  feature: { icon: React.ReactNode; title: string; desc: string };
+  variants: typeof itemVariants;
+}) {
+  return (
+    <motion.div
+      variants={variants}
+      className="group p-6 rounded-2xl bg-cream-50 border border-coffee-200/70 shadow-warm hover:shadow-warm-lg hover:border-coffee-300 hover:-translate-y-1.5 transition-all duration-300 cursor-default h-full"
+    >
+      <div className="w-10 h-10 rounded-xl bg-coffee-100 border border-coffee-200/80 flex items-center justify-center text-coffee-700 mb-5 group-hover:bg-coffee-200 group-hover:scale-110 transition-all duration-300">
+        {feature.icon}
+      </div>
+      <h3 className="text-coffee-950 font-semibold text-[0.9rem] mb-2 leading-snug">
+        {feature.title}
+      </h3>
+      <p className="text-coffee-800/85 text-sm leading-relaxed">{feature.desc}</p>
+    </motion.div>
   );
 }

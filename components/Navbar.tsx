@@ -3,12 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { Logo } from "@/components/Logo";
 
 const navLinks = [
   { href: "/", label: "Startseite" },
   { href: "/gastronomie", label: "Gastronomie" },
   { href: "/kunden", label: "Kunden" },
-  { href: "/stamped-app", label: "StampedApp" },
+  { href: "/ueber-uns", label: "Über Uns" },
   { href: "/kontakt", label: "Kontakt" },
 ];
 
@@ -38,15 +39,8 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 lg:h-18">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-coffee-800 flex items-center justify-center shadow-warm group-hover:bg-coffee-900 transition-colors duration-300">
-                <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
-                  <circle cx="8" cy="8" r="6" stroke="#FBF4E8" strokeWidth="1.5" />
-                  <circle cx="8" cy="8" r="2.5" fill="#FBF4E8" />
-                  <circle cx="3.5" cy="8" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="12.5" cy="8" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="8" cy="3.5" r="1" fill="#FBF4E8" opacity="0.6" />
-                  <circle cx="8" cy="12.5" r="1" fill="#FBF4E8" opacity="0.6" />
-                </svg>
+              <div className="transition-transform duration-300 group-hover:scale-[1.05]">
+                <Logo size={38} />
               </div>
               <span className="text-lg font-semibold text-coffee-950 tracking-tight">
                 Stamped
@@ -72,7 +66,7 @@ export default function Navbar() {
                 href="/stamped-app"
                 className="hidden lg:inline-flex items-center gap-1.5 px-5 py-2 bg-coffee-900 hover:bg-coffee-950 text-cream-50 text-sm font-semibold rounded-lg btn-glow-primary hover:-translate-y-0.5"
               >
-                Jetzt starten
+                Jetzt installieren
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -137,7 +131,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 px-5 py-3 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-medium rounded-lg transition-all shadow-warm"
                 >
-                  Jetzt starten →
+                  Jetzt installieren →
                 </Link>
               </div>
             </div>
