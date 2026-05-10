@@ -34,7 +34,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Cafés & Coffee Shops",
     subhead:
       "Verwandle Laufkundschaft in Stammgäste — mit der digitalen Stempelkarte für dein Café. Per QR-Code stempeln, Belohnungen automatisch freischalten.",
-    metaDescription: "Stamped App: Die Loyalty App für Cafés. Digitale Stempelkarte, QR-Code Scan, automatische Belohnungen. Mehr Stammkunden, weniger Aufwand. Jetzt kostenlos testen.",
+    metaDescription: "Digitale Stempelkarte für Cafés & Coffee Shops: Gewinne mehr Stammkunden mit der Stamped App. Einfaches Sammeln per QR-Code und automatische Belohnungen.",
     keywords: [
       "Loyalty App Café",
       "digitale Stempelkarte Café",

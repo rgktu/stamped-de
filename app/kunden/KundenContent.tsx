@@ -60,13 +60,13 @@ export default function KundenContent() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-cream-50/80 text-coffee-700 border border-coffee-300/50 backdrop-blur-sm shadow-sm mb-6">
               Für Gäste
             </span>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-coffee-950 leading-tight tracking-tight mb-6">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-coffee-950 leading-tight tracking-tight mb-8">
               Nie wieder die digitale
               <br />
               <span className="gradient-text">Stempelkarte verlieren.</span>
             </h2>
-            <p className="text-coffee-800/85 text-xl max-w-xl mx-auto leading-relaxed">
-              Mit der Stamped App für digitale Stempelkarten können Gäste ihre Treuekarten nie wieder verlieren. Wir machen Kundenbindung einfach, digital und immer griffbereit.
+            <p className="text-coffee-800/85 text-xl max-w-2xl mx-auto leading-relaxed">
+              Die innovative Stamped App für digitale Stempelkarten sorgt dafür, dass Ihre Gäste ihre wertvollen Treuekarten nie wieder verlieren oder im entscheidenden Moment vergessen können. Wir machen moderne Kundenbindung für lokale Betriebe einfach, vollständig digital und sorgen dafür, dass Belohnungen für Stammkunden jederzeit griffbereit auf dem Smartphone zur Verfügung stehen.
             </p>
           </motion.div>
         </div>
@@ -76,7 +76,7 @@ export default function KundenContent() {
       <section className="py-24 bg-cream-100" aria-labelledby="benefits-heading">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
-            <h2 id="benefits-heading" className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">Warum Gäste Stamped lieben.</h2>
+            <h2 id="benefits-heading" className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">Vorteile der digitalen Stempelkarte für Gäste.</h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {benefits.map((b, i) => (
@@ -114,10 +114,10 @@ export default function KundenContent() {
               In 3 Schritten startklar
             </span>
             <h2 id="how-it-works" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              So einfach funktioniert die digitale Stempelkarte.
+              Funktionsweise des digitalen Stempelsammelns.
             </h2>
-            <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
-              Kein Download. Kein Passwort. Kein Aufwand, von der Anmeldung bis zur ersten Belohnung.
+            <p className="mt-6 text-coffee-800/85 text-lg leading-relaxed">
+              Der Umstieg auf unser System erfordert weder einen App-Download noch ein mühsames Passwort-Management, sodass Sie von der ersten Anmeldung bis zur Einlösung Ihrer Belohnung keinen unnötigen Aufwand haben.
             </p>
           </motion.div>
 

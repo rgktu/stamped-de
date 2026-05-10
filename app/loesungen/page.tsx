@@ -52,7 +52,7 @@ export default function LoesungenPage() {
               <span className="gradient-text">Jede Branche.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Die Stamped App ist die digitale Stempelkarte, die sich deinem Geschäft anpasst, vom Café bis zum Fitnessstudio.
+              Die Stamped App ist die vielseitige digitale Stempelkarte, die sich nahtlos an die spezifischen Anforderungen deines Geschäfts anpasst, ganz egal ob du ein Café, ein Restaurant oder ein Fitnessstudio führst.
             </p>
           </div>
         </section>
@@ -75,7 +75,7 @@ export default function LoesungenPage() {
                   </h2>
                   <p className="text-coffee-800/85 text-sm leading-relaxed mb-5">{v.subhead}</p>
                   <span className="inline-flex items-center gap-1.5 text-coffee-800 text-sm font-bold group-hover:translate-x-1 transition-transform">
-                    Mehr erfahren
+                    Branchenlösung für {v.useCaseLabel} ansehen
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                       <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

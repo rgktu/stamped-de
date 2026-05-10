@@ -57,7 +57,7 @@ export default function DatenschutzPage() {
               <div>
                 <h2 className="text-xl font-bold text-coffee-950 mb-3">3. Allgemeines zur Datenverarbeitung</h2>
                 <p>
-                  Diese Datenschutzerklärung gilt für die Website stampedapp.de. Die Website informiert Nutzer über unsere App und motiviert zur Installation. Wir verarbeiten personenbezogene Daten nur im Einklang mit den gesetzlichen Bestimmungen, insbesondere der DSGVO. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.
+                  Diese Datenschutzerklärung gilt für die Website stampedapp.de. Die Website informiert Nutzer über unsere App und motiviert zur Installation. Wir verarbeiten personenbezogene Daten nur im Einklang mit den gesetzlichen Bestimmungen, insbesondere der <a href="https://www.dsgvo-gesetz.de/" target="_blank" rel="noopener noreferrer" className="text-coffee-700 underline">Datenschutz-Grundverordnung (DSGVO)</a>. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.
                 </p>
               </div>
 
