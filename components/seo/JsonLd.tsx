@@ -119,3 +119,38 @@ export function ServiceLd({
   };
   return <Ld id={`ld-service-${name}`} data={data} />;
 }
+
+/** WebPage schema for important static pages. */
+export function WebPageLd({
+  name,
+  description,
+  url,
+}: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  const fullUrl = url.startsWith("http") ? url : `${SITE.url}${url}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url: fullUrl,
+    inLanguage: SITE.defaultLocale,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE.name,
+      url: SITE.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE.url}/icon-512.png`,
+      },
+    },
+  };
+  return <Ld id={`ld-webpage-${url.replace(/[^a-z0-9]+/gi, "-") || "home"}`} data={data} />;
+}

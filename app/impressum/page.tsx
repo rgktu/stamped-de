@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { BreadcrumbsLd, WebPageLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Impressum, Stamped",
-  description: "Impressum von Stamped gemäß § 5 TMG.",
-};
+const description = "Impressum von Stamped gemäß § 5 TMG mit Kontaktangaben, Anbieterkennzeichnung und rechtlichen Informationen zur Stamped App.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Impressum, Stamped App",
+  description,
+  path: "/impressum",
+});
 
 export default function ImpressumPage() {
   return (
     <>
+      <BreadcrumbsLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Impressum", url: "/impressum" },
+        ]}
+      />
+      <WebPageLd name="Impressum, Stamped App" description={description} url="/impressum" />
       <Navbar />
       <main>
         {/* Hero */}

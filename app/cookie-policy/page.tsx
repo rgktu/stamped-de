@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { BreadcrumbsLd, WebPageLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Cookie-Policy, Stamped",
-  description: "Cookie-Policy von Stamped. Erfahren Sie, welche Cookies wir verwenden und wie Sie diese verwalten können.",
-};
+const description =
+  "Cookie-Policy von Stamped. Erfahren Sie, welche Cookies die Website verwendet, welche Kategorien es gibt und wie Sie Cookies verwalten können.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Cookie-Policy, Stamped App",
+  description,
+  path: "/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   return (
     <>
+      <BreadcrumbsLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Cookie-Policy", url: "/cookie-policy" },
+        ]}
+      />
+      <WebPageLd name="Cookie-Policy, Stamped App" description={description} url="/cookie-policy" />
       <Navbar />
       <main>
         {/* Hero */}

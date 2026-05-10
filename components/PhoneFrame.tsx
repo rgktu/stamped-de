@@ -29,15 +29,7 @@ export function PhoneFrame({
   size?: PhoneFrameSize;
 }) {
   return (
-    <div
-      className="relative animate-float-slow"
-      style={{
-        backfaceVisibility: "hidden",
-        WebkitFontSmoothing: "antialiased",
-        transform: "translate3d(0, 0, 0)",
-        willChange: "transform",
-      }}
-    >
+    <div className="phone-frame-sharp relative">
       <div
         className={`relative ${SIZES[size]} bg-coffee-950 rounded-[52px] p-[3px]`}
         style={{

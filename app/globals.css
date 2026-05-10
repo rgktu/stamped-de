@@ -164,6 +164,19 @@ body {
   animation: count-pulse 2.4s ease-in-out infinite;
 }
 
+.phone-frame-sharp,
+.phone-frame-sharp * {
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: geometricPrecision;
+}
+
+.phone-frame-sharp {
+  isolation: isolate;
+  transform: none;
+  will-change: auto;
+}
+
 .glass-cream {
   background: rgba(255, 251, 245, 0.55);
   backdrop-filter: blur(24px) saturate(140%);

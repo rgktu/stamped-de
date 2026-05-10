@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { BreadcrumbsLd, WebPageLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Datenschutz & DSGVO – Stamped App",
-  description: "Datenschutzerklärung der Stamped App. Hier finden Sie alle Informationen zur DSGVO-konformen Verarbeitung Ihrer Daten sowie zu Ihren Rechten als Nutzer.",
-};
+const description =
+  "Datenschutzerklärung der Stamped App mit Informationen zur DSGVO-konformen Verarbeitung Ihrer Daten, zu Cookies, Kontaktaufnahme und Ihren Rechten.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Datenschutz & DSGVO, Stamped App",
+  description,
+  path: "/datenschutz",
+});
 
 export default function DatenschutzPage() {
   return (
     <>
+      <BreadcrumbsLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Datenschutz", url: "/datenschutz" },
+        ]}
+      />
+      <WebPageLd name="Datenschutz & DSGVO, Stamped App" description={description} url="/datenschutz" />
       <Navbar />
       <main>
         {/* Hero */}

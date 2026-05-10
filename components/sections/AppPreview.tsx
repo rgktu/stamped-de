@@ -119,7 +119,7 @@ export default function AppPreview() {
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="hidden md:block relative origin-bottom"
-            style={{ marginRight: "-12px", marginTop: "32px" }}
+            style={{ marginRight: "-12px", marginTop: "72px" }}
           >
             <PhoneFrame time="19:00" size="sm">
               <LoginScreen />
@@ -135,7 +135,7 @@ export default function AppPreview() {
             className="relative z-10"
           >
             <PhoneFrame time="19:01" size="lg">
-              <EntdeckenDashboardScreen />
+              <EntdeckenDashboardScreen large />
             </PhoneFrame>
           </motion.div>
 
@@ -146,7 +146,7 @@ export default function AppPreview() {
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="hidden md:block relative origin-bottom"
-            style={{ marginLeft: "-12px", marginTop: "32px" }}
+            style={{ marginLeft: "-12px", marginTop: "72px" }}
           >
             <PhoneFrame time="19:01" size="sm">
               <QRCodeSheetScreen />
