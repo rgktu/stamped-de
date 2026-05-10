@@ -14,7 +14,15 @@ export function PhoneFrame({
   time?: string;
 }) {
   return (
-    <div className="relative animate-float-slow">
+    <div 
+      className="relative animate-float-slow"
+      style={{
+        backfaceVisibility: "hidden",
+        WebkitFontSmoothing: "antialiased",
+        transform: "translate3d(0, 0, 0)",
+        willChange: "transform",
+      }}
+    >
       <div
         className="relative w-[300px] sm:w-[320px] lg:w-[340px] bg-coffee-950 rounded-[52px] p-[3px]"
         style={{

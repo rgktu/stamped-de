@@ -2,12 +2,15 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 const team = [
   {
     initials: "GÖ",
     name: "Göktu",
     role: "Founder",
+    image: "/stamped-founder-1.jpeg",
+    objectPosition: "center 40%",
     desc: "Erfinder von Stamped. Treibt Stamped als Vision für eine moderne, papierlose Gastronomie. Schwerpunkt Produkt & Strategie.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-700 via-coffee-800 to-coffee-950",
@@ -16,6 +19,8 @@ const team = [
     initials: "JO",
     name: "Joshua",
     role: "Founder",
+    image: "/founder-2.jpeg",
+    objectPosition: "center 10%",
     desc: "Verantwortlich für Technologie, Architektur und die App-Plattform — und dafür, dass alles einfach funktioniert.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-600 via-coffee-700 to-coffee-900",
@@ -32,6 +37,8 @@ const team = [
     initials: "SI",
     name: "Simav",
     role: "Project Managerin",
+    image: "/projectmanagerin-2.jpeg",
+    objectPosition: "center 20%",
     desc: "Direkter Draht zu Gastronomiebetrieben und Gästen. Übersetzt Feedback in echte Produktverbesserungen.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-400 via-coffee-600 to-coffee-800",
@@ -299,13 +306,26 @@ export default function UeberUnsContent() {
                   </div>
 
                   <div className="relative mb-5">
-                    <div
-                      className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${member.accent} flex items-center justify-center text-cream-50 font-bold text-xl shadow-warm-lg group-hover:scale-105 transition-transform duration-500`}
+                    <div className="relative w-20 h-20 rounded-2xl overflow-hidden shadow-warm-lg group-hover:scale-105 transition-transform duration-500"
                       style={{
                         boxShadow: "0 12px 30px -8px rgba(91,58,41,0.4), inset 0 1px 0 rgba(255,255,255,0.2)",
                       }}
                     >
-                      {member.initials}
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          className="object-cover"
+                          style={{ objectPosition: member.objectPosition }}
+                        />
+                      ) : (
+                        <div
+                          className={`w-full h-full bg-gradient-to-br ${member.accent} flex items-center justify-center text-cream-50 font-bold text-xl`}
+                        >
+                          {member.initials}
+                        </div>
+                      )}
                     </div>
                   </div>
 
