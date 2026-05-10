@@ -60,11 +60,11 @@ export default function KundenContent() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-cream-50/80 text-coffee-700 border border-coffee-300/50 backdrop-blur-sm shadow-sm mb-6">
               Für Gäste
             </span>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-coffee-950 leading-tight tracking-tight mb-6">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-coffee-950 leading-tight tracking-tight mb-6">
               Nie wieder die digitale
               <br />
               <span className="gradient-text">Stempelkarte verlieren.</span>
-            </h1>
+            </h2>
             <p className="text-coffee-800/85 text-xl max-w-xl mx-auto leading-relaxed">
               Mit der Stamped App für digitale Stempelkarten können Gäste ihre Treuekarten nie wieder verlieren. Wir machen Kundenbindung einfach, digital und immer griffbereit.
             </p>
