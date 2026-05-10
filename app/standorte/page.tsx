@@ -43,11 +43,11 @@ export default function StandortePage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Standorte
             </span>
-            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Die Stamped App,
               <br />
               <span className="gradient-text">digitale Stempelkarte in 10 Städten.</span>
-            </h2>
+            </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               Ganz gleich, in welcher unserer derzeit 10 unterstützten Städte sich dein lokaler Betrieb befindet, die Stamped App als führende digitale Stempelkarte passt sich perfekt an die regionalen Gegebenheiten deines Standorts an und fördert die Bindung deiner Kunden vor Ort.
             </p>

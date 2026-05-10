@@ -42,11 +42,11 @@ export default function LexikonPage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Lexikon
             </span>
-            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Loyalty & Kundenbindung,
               <br />
               <span className="gradient-text">verständlich erklärt.</span>
-            </h2>
+            </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               In unserem umfassenden Glossar finden Sie derzeit {GLOSSARY_SLUGS.length} fachspezifische Begriffe rund um die Themen Loyalty und nachhaltige Kundenbindung, welche wir für moderne Betriebe und Gastronomen besonders verständlich und praxisnah aufbereitet haben.
             </p>
@@ -64,9 +64,9 @@ export default function LexikonPage() {
                     href={`/lexikon/${slug}`}
                     className="group p-5 rounded-2xl bg-cream-50 border border-coffee-200/70 shadow-warm hover:shadow-warm-lg hover:-translate-y-1 transition-all duration-300"
                   >
-                    <h2 className="text-coffee-950 text-base font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
+                    <h3 className="text-coffee-950 text-base font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
                       {e.term}
-                    </h2>
+                    </h3>
                     <p className="text-coffee-800/85 text-xs leading-relaxed line-clamp-3">{e.shortDef}</p>
                   </Link>
                 );

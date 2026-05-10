@@ -1,25 +1,12 @@
-import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/seo";
+import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/_next/", "/admin/"],
-      },
-      // Explicit Googlebot rule (defensive — same as default but signals intent)
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-      },
-    ],
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
+    rules: {
+      userAgent: '*',
+      allow: '/',
+      disallow: ['/api/', '/_next/', '/static/'],
+    },
+    sitemap: 'https://stampedapp.de/sitemap.xml',
   };
 }

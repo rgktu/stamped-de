@@ -41,11 +41,11 @@ export default function VergleichIndexPage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Vergleich
             </span>
-            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Digitale Stempelkarte:
               <br />
               <span className="gradient-text">Stamped vs. Alternativen.</span>
-            </h2>
+            </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               Hier finden Sie ehrliche und transparente Vergleiche unserer digitalen Stempelkarte gegenüber den gängigen Alternativen am Markt, ergänzt durch klare Empfehlungen für Ihren Betrieb, die gänzlich ohne unnötiges Marketing-Geschwurbel auskommen.
             </p>
@@ -66,9 +66,9 @@ export default function VergleichIndexPage() {
                     <div className="text-coffee-700 text-xs font-bold uppercase tracking-widest mb-3">
                       Stamped vs {c.competitorShort}
                     </div>
-                    <h2 className="text-coffee-950 text-xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
+                    <h3 className="text-coffee-950 text-xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
                       {c.title}
-                    </h2>
+                    </h3>
                     <p className="text-coffee-800/85 text-sm leading-relaxed">{c.intro}</p>
                     <div className="mt-4 inline-flex items-center gap-1.5 text-coffee-800 text-sm font-bold">
                       Detaillierten Vergleich mit {c.competitorShort} lesen

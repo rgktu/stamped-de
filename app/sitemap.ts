@@ -1,86 +1,78 @@
-import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/seo";
-import { CITY_SLUGS } from "@/lib/cities";
-import { COMPARISON_SLUGS } from "@/lib/comparisons";
-import { GLOSSARY_SLUGS } from "@/lib/glossary";
-import { POSTS } from "@/lib/blog";
-
-const verticals = [
-  "cafes",
-  "restaurants",
-  "baeckereien",
-  "friseure",
-  "beauty-salons",
-  "fitnessstudios",
-  "kleinunternehmen",
-] as const;
+import { MetadataRoute } from 'next';
+import { VERTICAL_SLUGS } from '@/lib/verticals';
+import { CITY_SLUGS } from '@/lib/cities';
+import { COMPARISON_SLUGS } from '@/lib/comparisons';
+import { GLOSSARY_SLUGS } from '@/lib/glossary';
+import { POSTS } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const url = (path: string) => `${SITE.url}${path}`;
+  const baseUrl = 'https://stampedapp.de';
 
-  const core: MetadataRoute.Sitemap = [
-    { url: url("/"), lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: url("/stamped-app"), lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: url("/gastronomie"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: url("/kunden"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: url("/loesungen"), lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    { url: url("/standorte"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/vergleich"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/lexikon"), lastModified: now, changeFrequency: "monthly", priority: 0.75 },
-    { url: url("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
-    { url: url("/ueber-uns"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: url("/kontakt"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-  ];
-
-  const verticalEntries: MetadataRoute.Sitemap = verticals.map((slug) => ({
-    url: url(`/loesungen/${slug}`),
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.85,
+  // Primäre Seiten
+  const mainPages = [
+    { url: '', changeFrequency: 'daily', priority: 1.0 },
+    { url: '/kunden', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/gastronomie', changeFrequency: 'weekly', priority: 0.9 },
+    { url: '/stamped-app', changeFrequency: 'monthly', priority: 0.7 },
+    { url: '/loesungen', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/standorte', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/vergleich', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/blog', changeFrequency: 'daily', priority: 0.8 },
+    { url: '/lexikon', changeFrequency: 'weekly', priority: 0.7 },
+    { url: '/datenschutz', changeFrequency: 'monthly', priority: 0.3 },
+  ].map((page) => ({
+    url: `${baseUrl}${page.url}`,
+    lastModified: new Date(),
+    changeFrequency: page.changeFrequency as any,
+    priority: page.priority,
   }));
 
-  const cityEntries: MetadataRoute.Sitemap = CITY_SLUGS.map((slug) => ({
-    url: url(`/standorte/${slug}`),
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.75,
+  // Branchen-Lösungen (Verticals) - Hohe SEO Relevanz für Landingpages
+  const verticalRoutes = VERTICAL_SLUGS.map((slug) => ({
+    url: `${baseUrl}/loesungen/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
   }));
 
-  const comparisonEntries: MetadataRoute.Sitemap = COMPARISON_SLUGS.map((slug) => ({
-    url: url(`/vergleich/${slug}`),
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.75,
+  // Städte/Standorte - Wichtig für Local SEO
+  const cityRoutes = CITY_SLUGS.map((slug) => ({
+    url: `${baseUrl}/standorte/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
   }));
 
-  const glossaryEntries: MetadataRoute.Sitemap = GLOSSARY_SLUGS.map((slug) => ({
-    url: url(`/lexikon/${slug}`),
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.65,
-  }));
-
-  const blogEntries: MetadataRoute.Sitemap = POSTS.map((p) => ({
-    url: url(`/blog/${p.slug}`),
-    lastModified: new Date(p.datePublished),
-    changeFrequency: "monthly",
+  // Vergleiche (Alternative Keywords)
+  const comparisonRoutes = COMPARISON_SLUGS.map((slug) => ({
+    url: `${baseUrl}/vergleich/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
-  const legal: MetadataRoute.Sitemap = [
-    { url: url("/datenschutz"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: url("/impressum"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: url("/cookie-policy"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-  ];
+  // Blog Posts (Topical Authority)
+  const blogRoutes = POSTS.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.datePublished),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  // Lexikon/Glossar (Informational Keywords)
+  const glossaryRoutes = GLOSSARY_SLUGS.map((slug) => ({
+    url: `${baseUrl}/lexikon/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
+  }));
 
   return [
-    ...core,
-    ...verticalEntries,
-    ...cityEntries,
-    ...comparisonEntries,
-    ...glossaryEntries,
-    ...blogEntries,
-    ...legal,
+    ...mainPages,
+    ...verticalRoutes,
+    ...cityRoutes,
+    ...comparisonRoutes,
+    ...blogRoutes,
+    ...glossaryRoutes,
   ];
 }

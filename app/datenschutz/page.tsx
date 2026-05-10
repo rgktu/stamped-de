@@ -24,9 +24,9 @@ export default function DatenschutzPage() {
             <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
               Rechtliches
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight mb-4">
               Datenschutzerklärung
-            </h2>
+            </h1>
             <p className="text-coffee-800/80 text-sm">Zuletzt aktualisiert: Mai 2026</p>
           </div>
         </section>
