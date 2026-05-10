@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '', changeFrequency: 'daily', priority: 1.0 },
     { url: '/kunden', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/gastronomie', changeFrequency: 'weekly', priority: 0.9 },
+    { url: '/kontakt', changeFrequency: 'monthly', priority: 0.7 },
     { url: '/stamped-app', changeFrequency: 'monthly', priority: 0.7 },
     { url: '/loesungen', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/standorte', changeFrequency: 'weekly', priority: 0.8 },
@@ -21,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/blog', changeFrequency: 'daily', priority: 0.8 },
     { url: '/lexikon', changeFrequency: 'weekly', priority: 0.7 },
     { url: '/datenschutz', changeFrequency: 'monthly', priority: 0.3 },
+    { url: '/impressum', changeFrequency: 'yearly', priority: 0.2 },
+    { url: '/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
   ].map((page) => ({
     url: `${baseUrl}${page.url}`,
     lastModified: new Date(),

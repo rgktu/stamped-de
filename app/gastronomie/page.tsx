@@ -3,11 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StoreButtons from "@/components/sections/StoreButtons";
 import GastronomieContent from "./GastronomieContent";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Für Gastronomie, Stamped",
-  description: "Stamped gibt Gastronomiebetrieben ein komplettes System zur digitalen Kundenbindung. Mehr Stammgäste, weniger Aufwand, für die gesamte Gastronomie.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Digitale Stempelkarte für Gastronomie, Stamped App",
+  description: "Stamped gibt Gastronomiebetrieben ein komplettes System für digitale Stempelkarten, Online Stempelkarten und Kundenbindung per QR-Code.",
+  path: "/gastronomie",
+  keywords: ["digitale Stempelkarte Gastronomie", "Online Stempelkarte Restaurant", "Kundenbindung Gastronomie", "Stamped Gastronomie"],
+});
 
 export default function GastronomiePage() {
   return (

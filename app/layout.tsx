@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
 import { SITE } from "@/lib/seo";
@@ -60,10 +59,14 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/logo.png",
+    icon: [
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon-48.png",
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
+  manifest: "/manifest.webmanifest",
 
   openGraph: {
     type: "website",
@@ -199,28 +202,24 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${geist.variable} h-full`}>
       <head>
-        <Script
+        <script
           id="ld-organization"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
-        <Script
+        <script
           id="ld-website"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
         />
-        <Script
+        <script
           id="ld-software"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppLd) }}
         />
-        <Script
+        <script
           id="ld-site-navigation"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationLd) }}
         />
       </head>

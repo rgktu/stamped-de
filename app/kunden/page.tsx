@@ -3,11 +3,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StoreButtons from "@/components/sections/StoreButtons";
 import KundenContent from "./KundenContent";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Für Kunden, Stamped",
-  description: "Mit Stamped sammeln Sie digitale Stempel in Ihren Lieblings-Gastronomiebetrieben. Immer dabei, nie verloren.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Für Kunden, digitale Stempel sammeln mit Stamped",
+  description: "Mit Stamped sammeln Kunden digitale Stempel in Cafés, Restaurants und Lieblingsbetrieben. Die Online Stempelkarte ist immer dabei und nie verloren.",
+  path: "/kunden",
+  keywords: ["digitale Stempelkarte Kunden", "Stempel sammeln App", "Online Stempelkarte", "Stamped Kunden"],
+});
 
 export default function KundenPage() {
   return (
