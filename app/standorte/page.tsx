@@ -49,7 +49,7 @@ export default function StandortePage() {
               <span className="gradient-text">digitale Stempelkarte in 10 Städten.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Wo auch immer dein Betrieb ist, Stamped passt sich an.
+              Egal in welcher unserer 10 Städte dein Betrieb ist, die Stamped App mit digitaler Stempelkarte passt sich perfekt an.
             </p>
           </div>
         </section>

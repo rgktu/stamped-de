@@ -195,7 +195,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   treueprogramm: {
     slug: "treueprogramm",
     term: "Treueprogramm",
-    shortDef: "Ein Treueprogramm belohnt regelmäßige Kunden mit exklusiven Vorteilen, um die Stammkundenbindung zu stärken und die Wiederkaufrate nachhaltig zu steigern.",
+    shortDef: "Ein Treueprogramm belohnt regelmäßige Kunden mit Vorteilen, um die Stammkundenbindung zu stärken und die Wiederkaufrate zu steigern.",
     longDef: [
       {
         heading: "Was ist ein Treueprogramm?",

@@ -52,7 +52,7 @@ export default function LoesungenPage() {
               <span className="gradient-text">Jede Branche.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Die Stamped App passt sich deinem Geschäft an, vom Café bis zum Fitnessstudio.
+              Die Stamped App ist die digitale Stempelkarte, die sich deinem Geschäft anpasst, vom Café bis zum Fitnessstudio.
             </p>
           </div>
         </section>

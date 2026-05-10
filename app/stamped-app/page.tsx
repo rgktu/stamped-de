@@ -4,7 +4,7 @@ import StampedAppContent from "./StampedAppContent";
 export const metadata: Metadata = {
   title: "Stamped App installieren, Login, Dashboard & QR-Code",
   description:
-    "Installiere die Stamped App: Login, Dashboard und QR-Code. Die digitale Stempelkarten-App für Gastronomie, bald im App Store und bei Google Play.",
+    "Installiere die Stamped App: Login, Dashboard und QR-Code. Die digitale Stempelkarten-App für Gastronomie, bald im App Store und Google Play.",
   alternates: { canonical: "/stamped-app" },
   openGraph: {
     title: "Stamped App installieren",

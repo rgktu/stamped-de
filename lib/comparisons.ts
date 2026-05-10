@@ -24,8 +24,7 @@ export const COMPARISONS: Record<string, Comparison> = {
   "stamped-vs-papier-stempelkarte": {
     slug: "stamped-vs-papier-stempelkarte",
     title: "Stamped App vs. Papier-Stempelkarte, der ehrliche Vergleich",
-    metaDescription:
-      "Stamped App vs. Papier-Stempelkarte: Verlustquote, Kosten, Daten, Hygiene und Stammkundenbindung im direkten Vergleich. Klare Empfehlung für Cafés und Bäckereien.",
+    metaDescription: "Stamped App vs. Papier-Stempelkarte: Verlustquote, Kosten, Daten, Hygiene und Stammkundenbindung im direkten Vergleich. Für Cafés und Bäckereien.",
     competitorName: "Papier-Stempelkarte",
     competitorShort: "Papier",
     intro:

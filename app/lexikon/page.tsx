@@ -48,7 +48,7 @@ export default function LexikonPage() {
               <span className="gradient-text">verständlich erklärt.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              {GLOSSARY_SLUGS.length} Begriffe rund um digitale Stempelkarten, Loyalty-Programme und Kundenbindung.
+              {GLOSSARY_SLUGS.length} Begriffe rund um Loyalty und Kundenbindung, verständlich erklärt für moderne Betriebe.
             </p>
           </div>
         </section>

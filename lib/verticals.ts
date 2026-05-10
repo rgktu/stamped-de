@@ -34,8 +34,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Cafés & Coffee Shops",
     subhead:
       "Verwandle Laufkundschaft in Stammgäste — mit der digitalen Stempelkarte für dein Café. Per QR-Code stempeln, Belohnungen automatisch freischalten.",
-    metaDescription:
-      "Stamped App ist die Loyalty App für Cafés: Digitale Stempelkarte, QR-Code Scan, Belohnungen automatisch. Mehr Stammkunden, weniger Aufwand. Jetzt 5 Tage kostenlos testen.",
+    metaDescription: "Stamped App: Die Loyalty App für Cafés. Digitale Stempelkarte, QR-Code Scan, automatische Belohnungen. Mehr Stammkunden, weniger Aufwand. Jetzt kostenlos testen.",
     keywords: [
       "Loyalty App Café",
       "digitale Stempelkarte Café",
@@ -96,8 +95,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Restaurants",
     subhead:
       "Mehr Reservierungen, mehr Wiederbesuche, mehr Bewertungen — mit der digitalen Stempelkarte für Restaurants.",
-    metaDescription:
-      "Stamped App: Loyalty App für Restaurants. Digitale Stempelkarte, automatische Belohnungen, Push-Mitteilungen für Aktionen. DSGVO-konform, ohne Kassen-Integration.",
+    metaDescription: "Stamped App: Die Loyalty App für Restaurants. Digitale Stempelkarte, automatische Belohnungen, Push-Mitteilungen. DSGVO-konform, ohne Kassen-Integration.",
     keywords: [
       "Loyalty App Restaurant",
       "Restaurant Treueprogramm",
@@ -152,8 +150,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Bäckereien & Konditoreien",
     subhead:
       "Belohne Frühstücks-Stammkunden, aktiviere Wochenend-Aktionen, behalte den Überblick — alles in einer App.",
-    metaDescription:
-      "Digitale Stempelkarte für Bäckereien: Brötchen-Stempelkarte, Kaffee-Treueprogramm, Wochenend-Aktionen. Stamped App ohne Hardware. Jetzt kostenlos starten.",
+    metaDescription: "Digitale Stempelkarte für Bäckereien: Brötchen-Stempelkarte, Kaffee-Treueprogramm, Wochenend-Aktionen. Stamped App ohne Hardware. Jetzt kostenlos testen.",
     keywords: [
       "Stempelkarte Bäckerei",
       "Bäckerei App",
@@ -208,8 +205,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Friseure & Barbershops",
     subhead:
       "Aus Walk-Ins werden Stammkunden — mit der digitalen Kundenkarte für Friseursalons und Barbershops.",
-    metaDescription:
-      "Stamped App ist die Kundenkarten App für Friseure & Barbershops: digitale Stempelkarte, Belohnungen wie 10. Schnitt gratis, automatische Erinnerungen. Jetzt kostenlos testen.",
+    metaDescription: "Stamped App: Die Kundenkarten App für Friseure & Barbershops. Digitale Stempelkarte, Belohnungen (z.B. 10. Schnitt gratis), automatische Erinnerungen. Jetzt testen.",
     keywords: [
       "Kundenkarten App Friseur",
       "Barbershop App",
@@ -264,8 +260,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Kosmetik- & Beauty-Studios",
     subhead:
       "Premium-Kundenbindung für Beauty-Studios — digitale Stempelkarten, Treuepunkte und automatisierte Belohnungen.",
-    metaDescription:
-      "Stamped App: die Loyalty App für Beauty Salons & Kosmetikstudios. Premium-Kundenkarten digital, automatische Belohnungen, Termin-Erinnerungen. Jetzt 5 Tage kostenlos.",
+    metaDescription: "Stamped App: Die Loyalty App für Beauty Salons & Kosmetikstudios. Digitale Kundenkarten, automatische Belohnungen, Termin-Erinnerungen. Kostenlos testen.",
     keywords: [
       "Beauty Salon Loyalty App",
       "Kosmetikstudio App",
@@ -320,8 +315,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Fitnessstudios & Boutique-Gyms",
     subhead:
       "Belohne Konsistenz statt nur Mitgliedschaft — mit der digitalen Stempelkarte für Fitnessstudios und Boutique-Gyms.",
-    metaDescription:
-      "Stamped App: Loyalty App für Fitnessstudios & Gyms. Workout-Stempelkarte, Streak-Belohnungen, Push-Reminder. Mehr aktive Mitglieder, weniger Karteileichen.",
+    metaDescription: "Stamped App: Die Loyalty App für Fitnessstudios & Gyms. Workout-Stempelkarte, Streak-Belohnungen, Push-Reminder. Mehr aktive Mitglieder. Jetzt testen.",
     keywords: [
       "Loyalty App Fitnessstudio",
       "Gym App Loyalty",
@@ -376,8 +370,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für kleine Betriebe & lokale Geschäfte",
     subhead:
       "Eine Stempelkarte für jedes lokale Geschäft — Buchläden, Eisdielen, Reinigung, Imbiss. Einfach, digital, ohne Hardware.",
-    metaDescription:
-      "Stamped App: Loyalty App für Kleinunternehmen & lokale Betriebe. Digitale Stempelkarte ohne Hardware. Mehr Stammkunden, professioneller Auftritt. Jetzt kostenlos.",
+    metaDescription: "Stamped App: Die Loyalty App für Kleinunternehmen & lokale Betriebe. Digitale Stempelkarte ohne Hardware. Mehr Stammkunden, professioneller Auftritt. Kostenlos testen.",
     keywords: [
       "Loyalty App Kleinunternehmen",
       "Kundenbindung lokales Geschäft",

@@ -47,7 +47,7 @@ export default function VergleichIndexPage() {
               <span className="gradient-text">Stamped vs. Alternativen.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Ehrliche Vergleiche, klare Empfehlungen, ohne Marketing-Geschwurbel.
+              Ehrliche Vergleiche der digitalen Stempelkarte gegenüber gängigen Alternativen, klare Empfehlungen, ohne Marketing-Geschwurbel.
             </p>
           </div>
         </section>

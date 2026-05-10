@@ -51,7 +51,7 @@ export default function BlogPage() {
               <span className="gradient-text">digitalen Kundenbindung.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Praxis-Tipps, Tutorials und Strategien für Cafés, Restaurants und kleine Betriebe.
+              Aktuelle Insights sowie Praxis-Tipps, Tutorials und Strategien für die digitale Kundenbindung in Cafés, Restaurants und kleinen Betrieben.
             </p>
           </div>
         </section>
