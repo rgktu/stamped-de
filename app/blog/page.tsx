@@ -45,13 +45,13 @@ export default function BlogPage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Blog
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Insights zur
               <br />
               <span className="gradient-text">digitalen Kundenbindung.</span>
-            </h1>
+            </h2>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Aktuelle Insights sowie Praxis-Tipps, Tutorials und Strategien für die digitale Kundenbindung in Cafés, Restaurants und kleinen Betrieben.
+              Wir bieten Ihnen hier aktuelle Insights sowie fundierte Praxis-Tipps, detaillierte Tutorials und erprobte Strategien für die erfolgreiche digitale Kundenbindung, die speziell auf die Bedürfnisse von inhabergeführten Cafés, Restaurants und kleinen lokalen Betrieben zugeschnitten sind.
             </p>
           </div>
         </section>

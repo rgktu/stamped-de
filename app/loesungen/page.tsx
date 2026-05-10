@@ -46,13 +46,13 @@ export default function LoesungenPage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Lösungen
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Eine App.
               <span className="sr-only"> Digitale Stempelkarte für </span>
               <span className="gradient-text">Jede Branche.</span>
-            </h1>
+            </h2>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Die Stamped App ist die vielseitige digitale Stempelkarte, die sich nahtlos an die spezifischen Anforderungen deines Geschäfts anpasst, ganz egal ob du ein Café, ein Restaurant oder ein Fitnessstudio führst.
+              Die Stamped App bietet als vielseitige digitale Stempelkarte maßgeschneiderte Lösungen für jede Branche und passt sich dabei nahtlos an die spezifischen Anforderungen deines individuellen Geschäfts an, vollkommen ungeachtet dessen, ob du ein gemütliches Café, ein gehobenes Restaurant oder ein modernes Fitnessstudio führst.
             </p>
           </div>
         </section>

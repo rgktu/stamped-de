@@ -65,8 +65,8 @@ export default function KundenContent() {
               <br />
               <span className="gradient-text">Stempelkarte verlieren.</span>
             </h2>
-            <p className="text-coffee-800/85 text-xl max-w-2xl mx-auto leading-relaxed">
-              Die innovative Stamped App für digitale Stempelkarten sorgt dafür, dass Ihre Gäste ihre wertvollen Treuekarten nie wieder verlieren oder im entscheidenden Moment vergessen können. Wir machen moderne Kundenbindung für lokale Betriebe einfach, vollständig digital und sorgen dafür, dass Belohnungen für Stammkunden jederzeit griffbereit auf dem Smartphone zur Verfügung stehen.
+            <p className="text-coffee-800/85 text-xl max-w-3xl mx-auto leading-relaxed">
+              Die innovative Stamped App für digitale Stempelkarten revolutioniert den Alltag Ihrer Gäste, indem sie sicherstellt, dass wertvolle Treuepunkte niemals wieder verloren gehen oder im entscheidenden Moment an der Kasse vergessen werden. Wir transformieren die klassische Kundenbindung für lokale Betriebe in ein modernes, vollständig digitales Erlebnis und garantieren, dass attraktive Belohnungen für Ihre treuesten Stammkunden jederzeit griffbereit auf dem Smartphone zur Verfügung stehen.
             </p>
           </motion.div>
         </div>
@@ -114,10 +114,10 @@ export default function KundenContent() {
               In 3 Schritten startklar
             </span>
             <h2 id="how-it-works" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              Funktionsweise des digitalen Stempelsammelns.
+              Die intuitive Funktionsweise des digitalen Stempelsammelns.
             </h2>
-            <p className="mt-6 text-coffee-800/85 text-lg leading-relaxed">
-              Der Umstieg auf unser System erfordert weder einen App-Download noch ein mühsames Passwort-Management, sodass Sie von der ersten Anmeldung bis zur Einlösung Ihrer Belohnung keinen unnötigen Aufwand haben.
+            <p className="mt-6 text-coffee-800/85 text-lg leading-relaxed max-w-3xl mx-auto">
+              Der reibungslose Umstieg auf unser innovatives System erfordert von Ihren Gästen weder einen zeitaufwendigen App-Download noch ein mühsames Passwort-Management, wodurch der gesamte Prozess von der ersten Anmeldung bis zur erfolgreichen Einlösung der ersten Belohnung absolut stressfrei und ohne unnötigen Aufwand erfolgt.
             </p>
           </motion.div>
 

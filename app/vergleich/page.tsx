@@ -41,13 +41,13 @@ export default function VergleichIndexPage() {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-cream-50/90 text-coffee-800 border border-coffee-300/60 backdrop-blur-sm shadow-warm mb-6">
               Vergleich
             </span>
-            <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
+            <h2 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Digitale Stempelkarte:
               <br />
               <span className="gradient-text">Stamped vs. Alternativen.</span>
-            </h1>
+            </h2>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Ehrliche Vergleiche der digitalen Stempelkarte gegenüber gängigen Alternativen, klare Empfehlungen, ohne Marketing-Geschwurbel.
+              Hier finden Sie ehrliche und transparente Vergleiche unserer digitalen Stempelkarte gegenüber den gängigen Alternativen am Markt, ergänzt durch klare Empfehlungen für Ihren Betrieb, die gänzlich ohne unnötiges Marketing-Geschwurbel auskommen.
             </p>
           </div>
         </section>
@@ -70,6 +70,12 @@ export default function VergleichIndexPage() {
                       {c.title}
                     </h2>
                     <p className="text-coffee-800/85 text-sm leading-relaxed">{c.intro}</p>
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-coffee-800 text-sm font-bold">
+                      Detaillierten Vergleich mit {c.competitorShort} lesen
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
                   </Link>
                 );
               })}
