@@ -11,6 +11,7 @@ const footerLinks = {
     { href: "/ueber-uns", label: "Über uns" },
     { href: "/kontakt", label: "Kontakt" },
     { href: "/datenschutz", label: "Datenschutz" },
+    { href: "/cookie-policy", label: "Cookie-Policy" },
     { href: "/impressum", label: "Impressum" },
   ],
 };

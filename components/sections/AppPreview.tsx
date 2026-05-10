@@ -118,7 +118,7 @@ export default function AppPreview() {
             whileInView={{ opacity: 1, y: 0, rotate: -6 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
-            className="hidden md:block relative scale-[0.9] origin-bottom"
+            className="hidden md:block relative origin-bottom"
             style={{ marginRight: "-12px", marginBottom: "16px" }}
           >
             <PhoneFrame time="19:00">
@@ -145,7 +145,7 @@ export default function AppPreview() {
             whileInView={{ opacity: 1, y: 0, rotate: 6 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
-            className="hidden md:block relative scale-[0.9] origin-bottom"
+            className="hidden md:block relative origin-bottom"
             style={{ marginLeft: "-12px", marginBottom: "16px" }}
           >
             <PhoneFrame time="19:01">

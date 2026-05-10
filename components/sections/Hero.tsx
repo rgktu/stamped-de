@@ -251,7 +251,7 @@ export default function Hero() {
             <div className="absolute inset-0 -m-12 bg-coffee-300/25 rounded-[120px] blur-3xl pointer-events-none animate-pulse-glow" />
 
             {/* Phone — canonical PhoneFrame + Customer Step 2 dashboard for nav consistency */}
-            <div className="relative scale-110 origin-center animate-float-slow">
+            <div className="relative origin-center animate-float-slow">
               <PhoneFrame time="19:01">
                 <EntdeckenDashboardScreen />
               </PhoneFrame>

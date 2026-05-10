@@ -61,6 +61,7 @@ body {
   animation: float-slow 6s ease-in-out infinite;
   backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
