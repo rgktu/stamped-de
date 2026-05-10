@@ -19,6 +19,7 @@ const footerLinks = {
   ],
   Unternehmen: [
     { href: "/ueber-uns", label: "Über uns" },
+    { href: "/presse", label: "Presse & Links" },
     { href: "/blog", label: "Blog" },
     { href: "/kontakt", label: "Kontakt aufnehmen" },
   ],

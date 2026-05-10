@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/loesungen', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/standorte', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/vergleich', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/presse', changeFrequency: 'monthly', priority: 0.7 },
     { url: '/blog', changeFrequency: 'daily', priority: 0.8 },
     { url: '/lexikon', changeFrequency: 'weekly', priority: 0.7 },
     { url: '/datenschutz', changeFrequency: 'monthly', priority: 0.3 },
