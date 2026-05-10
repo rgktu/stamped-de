@@ -17,10 +17,9 @@ export const metadata: Metadata = {
     default: "Stamped App, Digitale Stempelkarte für die Gastronomie",
     template: "%s · Stamped App",
   },
-  description:
-    "Stamped App: Die digitale Stempelkarte für Cafés, Restaurants, Bäckereien, Friseure, Beauty Salons & Fitnessstudios. Stempel sammeln per QR-Code, Belohnungen einlösen, Stammkunden gewinnen. Jetzt kostenlos testen.",
+  description: "Die moderne Loyalty-Lösung für lokale Betriebe. Digitale Stempelkarten per QR-Code für Gastronomie, Bäcker und Salons. Jetzt Stamped App testen.",
   keywords: [
-    "Stamped App",
+    "Kundenbindung Gastronomie",
     "Stamped",
     "Stampedapp",
     "digitale Stempelkarte",
@@ -54,10 +53,6 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   category: "business",
   alternates: {
-    canonical: "/",
-    languages: {
-      "de-DE": "/",
-    },
   },
 
   icons: {
@@ -196,24 +191,26 @@ export default function RootLayout({
         <Script
           id="ld-organization"
           type="application/ld+json"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
         <Script
           id="ld-website"
           type="application/ld+json"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
         />
         <Script
           id="ld-software"
           type="application/ld+json"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
-        {children}
+      <body className={`${geist.variable} min-h-full flex flex-col antialiased`}>
+        <main id="main-content" className="flex-grow">
+          {children}
+        </main>
         <CookieConsent />
       </body>
     </html>

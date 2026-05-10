@@ -16,8 +16,7 @@ import { FaqLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "Stamped App, Digitale Stempelkarte für die Gastronomie",
-  description:
-    "Die Stamped App ist die digitale Stempelkarte für Cafés, Restaurants, Bäckereien und kleine Betriebe. Stempel sammeln per QR-Code, Belohnungen freischalten, Stammkunden gewinnen. Jetzt 5 Tage kostenlos testen.",
+  description: "Digitale Stempelkarten für Cafés, Restaurants & lokale Businesses. Kundenbindung per QR-Code, Belohnungen und moderne Loyalty-Programme mit der Stamped App.", // Keeping the optimized description
   alternates: { canonical: "/" },
   openGraph: {
     title: "Stamped App, Digitale Stempelkarte für die Gastronomie",

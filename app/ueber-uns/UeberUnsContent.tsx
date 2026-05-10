@@ -22,15 +22,17 @@ const team = [
     image: "/founder-2.jpeg",
     objectPosition: "center 10%",
     desc: "Verantwortlich für Technologie, Architektur und die App-Plattform, und dafür, dass alles einfach funktioniert.",
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/joshua-dele-54033b406/",
     accent: "from-coffee-600 via-coffee-700 to-coffee-900",
   },
   {
     initials: "CH",
     name: "Chingiz",
     role: "Project Manager",
+    image: "/projectmanager-1.jpeg", // Updated image path
+    objectPosition: "60% 15%", // Adjusted position
     desc: "Sorgt dafür, dass Onboarding, Kundenerfolg und Tagesgeschäft reibungslos laufen, für Partner und Team.",
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/chingiz-akbarli/#/",
     accent: "from-coffee-500 via-coffee-700 to-coffee-900",
   },
   {
@@ -40,7 +42,7 @@ const team = [
     image: "/projectmanagerin-2.jpeg",
     objectPosition: "center 20%",
     desc: "Direkter Draht zu Gastronomiebetrieben und Gästen. Übersetzt Feedback in echte Produktverbesserungen.",
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/simav-nassan-9378953b4/",
     accent: "from-coffee-400 via-coffee-600 to-coffee-800",
   },
 ];
@@ -258,7 +260,7 @@ export default function UeberUnsContent() {
       </section>
 
       {/* ── Team ── */}
-      <section className="relative py-28 bg-cream-100 overflow-hidden">
+      <section className="relative py-28 bg-cream-100 overflow-hidden" aria-labelledby="team-heading">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-coffee-300/25 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
@@ -272,8 +274,8 @@ export default function UeberUnsContent() {
             <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
               Das Team
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              Die Köpfe hinter Stamped.
+            <h2 id="team-heading" className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
+              Das Team hinter der Stamped App.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
               Vier Personen, gemeinsam verantwortlich für Vision, Technik und Erfolg unserer Partner.
@@ -314,7 +316,7 @@ export default function UeberUnsContent() {
                       {member.image ? (
                         <Image
                           src={member.image}
-                          alt={member.name}
+                          alt={`${member.name} - ${member.role} von Stamped App`}
                           fill
                           className="object-cover"
                           style={{ objectPosition: member.objectPosition }}
@@ -353,7 +355,7 @@ export default function UeberUnsContent() {
       {/* ── Unsere Geschichte (timeline) ── */}
       <section
         className="relative py-32 overflow-hidden"
-        style={{
+        aria-labelledby="history-heading" style={{
           background:
             "linear-gradient(180deg, #FBF4E8 0%, #F4E9D6 50%, #ECDCC0 100%)",
         }}
@@ -373,7 +375,7 @@ export default function UeberUnsContent() {
             <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.3em] mb-4">
               Unsere Geschichte
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
+            <h2 id="history-heading" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
               Vom Schulhof
               <br />
               <span className="gradient-text">zum eigenen Startup.</span>

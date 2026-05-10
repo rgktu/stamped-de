@@ -61,22 +61,22 @@ export default function KundenContent() {
               Für Gäste
             </span>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-coffee-950 leading-tight tracking-tight mb-6">
-              Nie wieder eine
+              Nie wieder die digitale
               <br />
               <span className="gradient-text">Stempelkarte verlieren.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl max-w-xl mx-auto leading-relaxed">
-              Stamped bringt Ihre Lieblings-Stempelkarten auf das Smartphone, einfach, sicher, immer verfügbar.
+              Mit der Stamped App können Gäste ihre Stempelkarte nie wieder verlieren. Wir bringen Ihre Lieblings-Stempelkarten direkt auf das Smartphone – sicher, digital und immer griffbereit.
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Benefits */}
-      <section className="py-24 bg-cream-100">
+      <section className="py-24 bg-cream-100" aria-labelledby="benefits-heading">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">Warum Gäste Stamped lieben.</h2>
+            <h2 id="benefits-heading" className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">Warum Gäste Stamped lieben.</h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {benefits.map((b, i) => (
@@ -98,7 +98,7 @@ export default function KundenContent() {
       </section>
 
       {/* So einfach funktioniert es, 3 step Apple-style flow */}
-      <section className="relative py-28 bg-cream-50 overflow-hidden">
+      <section className="relative py-28 bg-cream-50 overflow-hidden" aria-labelledby="how-it-works">
         <div className="absolute -top-40 left-1/4 w-[480px] h-[480px] bg-coffee-200/40 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-coffee-300/25 rounded-full blur-[120px] pointer-events-none" />
 
@@ -113,8 +113,8 @@ export default function KundenContent() {
             <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
               In 3 Schritten startklar
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              So einfach funktioniert es.
+            <h2 id="how-it-works" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
+              So einfach funktioniert das Sammeln.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
               Kein Download. Kein Passwort. Kein Aufwand, von der Anmeldung bis zur ersten Belohnung.
@@ -185,4 +185,3 @@ export default function KundenContent() {
     </>
   );
 }
-
