@@ -29,8 +29,8 @@ const team = [
     initials: "CH",
     name: "Chingiz",
     role: "Project Manager",
-    image: "/projectmanager-1.jpeg", // Updated image path
-    objectPosition: "60% 15%", // Adjusted position
+    image: "/projectmanager-01.jpeg", // Updated image path
+    objectPosition: "60%", // Adjusted position
     desc: "Sorgt dafür, dass Onboarding, Kundenerfolg und Tagesgeschäft reibungslos laufen, für Partner und Team.",
     linkedin: "https://www.linkedin.com/in/chingiz-akbarli/#/",
     accent: "from-coffee-500 via-coffee-700 to-coffee-900",
