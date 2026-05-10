@@ -15,7 +15,7 @@ const features = [
       </svg>
     ),
     title: "Digitale Stempelkarten",
-    desc: "Maßgeschneiderte Karten für Ihr Unternehmen — mit Ihrem Logo und Farben.",
+    desc: "Maßgeschneiderte Karten für Ihr Unternehmen, mit Ihrem Logo und Farben.",
   },
   {
     icon: (
@@ -28,7 +28,7 @@ const features = [
       </svg>
     ),
     title: "QR-Code Scan",
-    desc: "Kunden scannen Ihren QR-Code — in unter 3 Sekunden gestempelt.",
+    desc: "Kunden scannen Ihren QR-Code, in unter 3 Sekunden gestempelt.",
   },
   {
     icon: (
@@ -49,7 +49,7 @@ const features = [
       </svg>
     ),
     title: "Kundenbindung",
-    desc: "Echte Loyalität aufbauen — mit personalisierten Belohnungen.",
+    desc: "Echte Loyalität aufbauen, mit personalisierten Belohnungen.",
   },
   {
     icon: (
@@ -58,7 +58,7 @@ const features = [
       </svg>
     ),
     title: "Analysen & Statistiken",
-    desc: "Besuche, Belohnungen, Stammkundenrate — alles auf einen Blick.",
+    desc: "Besuche, Belohnungen, Stammkundenrate, alles auf einen Blick.",
   },
   {
     icon: (
@@ -68,7 +68,7 @@ const features = [
       </svg>
     ),
     title: "Mehrere Standorte",
-    desc: "Perfekt für Ketten — alle Standorte zentral verwalten.",
+    desc: "Perfekt für Ketten, alle Standorte zentral verwalten.",
   },
   {
     icon: (
@@ -88,7 +88,7 @@ const features = [
       </svg>
     ),
     title: "Modernes Dashboard",
-    desc: "Übersichtliches Web-Dashboard — kein Training nötig.",
+    desc: "Übersichtliches Web-Dashboard, kein Training nötig.",
   },
 ];
 
@@ -128,11 +128,11 @@ export default function Features() {
             <span className="gradient-text">Nichts, was Sie nicht brauchen.</span>
           </h2>
           <p className="mt-5 text-coffee-800/80 text-lg max-w-xl mx-auto leading-relaxed">
-            Stamped ist durchdacht für den Gastronomiealltag — schnell, zuverlässig, schön.
+            Stamped ist durchdacht für den Gastronomiealltag, schnell, zuverlässig, schön.
           </p>
         </motion.div>
 
-        {/* First 3 items — always visible */}
+        {/* First 3 items, always visible */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -144,7 +144,7 @@ export default function Features() {
             <FeatureCard key={i} feature={feature} variants={itemVariants} />
           ))}
 
-          {/* Extra items — always shown on sm+ via the same grid; on mobile, toggle */}
+          {/* Extra items, always shown on sm+ via the same grid; on mobile, toggle */}
           {extra.map((feature, i) => (
             <div
               key={i + MOBILE_VISIBLE}

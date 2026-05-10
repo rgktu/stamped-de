@@ -21,7 +21,7 @@ const team = [
     role: "Founder",
     image: "/founder-2.jpeg",
     objectPosition: "center 10%",
-    desc: "Verantwortlich für Technologie, Architektur und die App-Plattform — und dafür, dass alles einfach funktioniert.",
+    desc: "Verantwortlich für Technologie, Architektur und die App-Plattform, und dafür, dass alles einfach funktioniert.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-600 via-coffee-700 to-coffee-900",
   },
@@ -29,7 +29,7 @@ const team = [
     initials: "CH",
     name: "Chingiz",
     role: "Project Manager",
-    desc: "Sorgt dafür, dass Onboarding, Kundenerfolg und Tagesgeschäft reibungslos laufen — für Partner und Team.",
+    desc: "Sorgt dafür, dass Onboarding, Kundenerfolg und Tagesgeschäft reibungslos laufen, für Partner und Team.",
     linkedin: "https://www.linkedin.com/",
     accent: "from-coffee-500 via-coffee-700 to-coffee-900",
   },
@@ -51,16 +51,16 @@ const team = [
 const story = [
   {
     eyebrow: "Kindheit",
-    title: "Joshua & Göktu — Freunde seit der Kindheit",
+    title: "Joshua & Göktu, Freunde seit der Kindheit",
     body:
-      "Bevor irgendjemand an Code, Cafés oder Gründung dachte, gab es eine Freundschaft. Joshua und Göktu sind zusammen aufgewachsen — die Basis für alles, was später kommen sollte.",
+      "Bevor irgendjemand an Code, Cafés oder Gründung dachte, gab es eine Freundschaft. Joshua und Göktu sind zusammen aufgewachsen, die Basis für alles, was später kommen sollte.",
     accent: "#7A5238",
   },
   {
     eyebrow: "2025 / 2026",
     title: "Bewerbung bei Start Creators",
     body:
-      "Gemeinsam haben wir uns bei Start Creators beworben — und wurden alle vier angenommen. Online-Calls, gegenseitiges Pushen, erste Sessions: der Anfang.",
+      "Gemeinsam haben wir uns bei Start Creators beworben, und wurden alle vier angenommen. Online-Calls, gegenseitiges Pushen, erste Sessions: der Anfang.",
     accent: "#9C6B45",
   },
   {
@@ -74,14 +74,14 @@ const story = [
     eyebrow: "Coding Camp 2",
     title: "Skills + Synergie",
     body:
-      "Wir haben gelernt, wie man Produkte baut — und gleichzeitig, wie wir als Team funktionieren. Diese Synergie wurde zur größten Stärke.",
+      "Wir haben gelernt, wie man Produkte baut, und gleichzeitig, wie wir als Team funktionieren. Diese Synergie wurde zur größten Stärke.",
     accent: "#9C6B45",
   },
   {
     eyebrow: "Coding Camp 3",
     title: "1. Platz mit B-L-O-O-M",
     body:
-      "Joshua und Göktu pitchten B-L-O-O-M und holten Platz 1. Chingiz war damals nicht im Bloom-Team — die Stamped-Idee existierte aber bereits parallel im Hintergrund.",
+      "Joshua und Göktu pitchten B-L-O-O-M und holten Platz 1. Chingiz war damals nicht im Bloom-Team, die Stamped-Idee existierte aber bereits parallel im Hintergrund.",
     accent: "#5B3A29",
   },
   {
@@ -102,7 +102,7 @@ const story = [
     eyebrow: "Heute",
     title: "Beste Freunde, die ein Startup bauen",
     body:
-      "Wir bauen Stamped jeden Tag gemeinsam — als Team, als Freunde, als Menschen, die an dieselbe Vision glauben.",
+      "Wir bauen Stamped jeden Tag gemeinsam, als Team, als Freunde, als Menschen, die an dieselbe Vision glauben.",
     accent: "#5B3A29",
   },
 ];
@@ -115,19 +115,19 @@ const ideaSteps = [
     step: "01",
     title: "Web-Design als Wurzel",
     body:
-      "Göktu arbeitete jahrelang im Web-Design. Webseiten, Brands, kleine Tools — alles, was Cafés und kleine Betriebe digital sichtbar machte.",
+      "Göktu arbeitete jahrelang im Web-Design. Webseiten, Brands, kleine Tools, alles, was Cafés und kleine Betriebe digital sichtbar machte.",
   },
   {
     step: "02",
     title: "Kontext aus dem Familienbetrieb",
     body:
-      "Sein Vater führt seit Jahren ein Taxiunternehmen. Göktu wuchs mit dem Verständnis auf, wie kleine Betriebe wirklich funktionieren — und wo es klemmt.",
+      "Sein Vater führt seit Jahren ein Taxiunternehmen. Göktu wuchs mit dem Verständnis auf, wie kleine Betriebe wirklich funktionieren, und wo es klemmt.",
   },
   {
     step: "03",
     title: "Eine Bestellung, die alles veränderte",
     body:
-      "Ein Café-Betreiber kam mit einem Wunsch: nicht noch eine Webseite — eine digitale Stempelkarte, einfach und ohne Aufwand.",
+      "Ein Café-Betreiber kam mit einem Wunsch: nicht noch eine Webseite, eine digitale Stempelkarte, einfach und ohne Aufwand.",
   },
   {
     step: "04",
@@ -139,13 +139,13 @@ const ideaSteps = [
     step: "05",
     title: "Mit Joshua zum Produkt",
     body:
-      "Anfangs wirkte alles zu komplex. Gemeinsam mit Joshua wurde aus der Idee ein konkretes Produkt — fokussiert, machbar und durchgedacht.",
+      "Anfangs wirkte alles zu komplex. Gemeinsam mit Joshua wurde aus der Idee ein konkretes Produkt, fokussiert, machbar und durchgedacht.",
   },
   {
     step: "06",
     title: "Pitch bei Start Creators",
     body:
-      "Wir präsentierten Stamped bei Start Creators. Mentoren sahen Substanz und empfahlen uns für Startup Teens — der Beginn der nächsten Phase.",
+      "Wir präsentierten Stamped bei Start Creators. Mentoren sahen Substanz und empfahlen uns für Startup Teens, der Beginn der nächsten Phase.",
   },
 ];
 
@@ -187,7 +187,7 @@ export default function UeberUnsContent() {
                 <span className="gradient-text">gemeinsam mit der Gastronomie.</span>
               </h1>
               <p className="text-coffee-800/85 text-lg md:text-xl leading-relaxed max-w-lg">
-                Vier Köpfe aus Produkt, Technik und Operations — verbunden durch eine Idee: Kundenbindung soll für jeden Café-, Restaurant- und Bäckereibetrieb so einfach sein wie ein QR-Code.
+                Vier Köpfe aus Produkt, Technik und Operations, verbunden durch eine Idee: Kundenbindung soll für jeden Café-, Restaurant- und Bäckereibetrieb so einfach sein wie ein QR-Code.
               </p>
             </motion.div>
 
@@ -276,7 +276,7 @@ export default function UeberUnsContent() {
               Die Köpfe hinter Stamped.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
-              Vier Personen — gemeinsam verantwortlich für Vision, Technik und Erfolg unserer Partner.
+              Vier Personen, gemeinsam verantwortlich für Vision, Technik und Erfolg unserer Partner.
             </p>
           </motion.div>
 
@@ -403,7 +403,7 @@ export default function UeberUnsContent() {
                     transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
                     className="relative grid grid-cols-[64px_1fr] md:grid-cols-2 md:gap-16 items-start"
                   >
-                    {/* Node + connector — mobile shows it on the left, desktop alternates sides */}
+                    {/* Node + connector, mobile shows it on the left, desktop alternates sides */}
                     <div className="relative md:hidden flex justify-center pt-1">
                       <TimelineNode color={s.accent} />
                     </div>
@@ -487,7 +487,7 @@ export default function UeberUnsContent() {
               <span className="gradient-text">begann mit einem Kaffee.</span>
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
-              Eine echte Frage aus einem echten Café — und die Erkenntnis, dass Kundenbindung nicht kompliziert sein muss.
+              Eine echte Frage aus einem echten Café, und die Erkenntnis, dass Kundenbindung nicht kompliziert sein muss.
             </p>
           </motion.div>
 
@@ -532,7 +532,7 @@ export default function UeberUnsContent() {
   );
 }
 
-/* Timeline node — animated coffee-toned dot */
+/* Timeline node, animated coffee-toned dot */
 function TimelineNode({ color }: { color: string }) {
   return (
     <div className="relative w-6 h-6">

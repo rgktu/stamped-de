@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Datenschutz – Stamped",
+  title: "Datenschutz, Stamped",
   description: "Datenschutzerklärung von Stamped. Erfahren Sie, wie wir mit Ihren Daten umgehen.",
 };
 

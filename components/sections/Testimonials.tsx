@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    quote: "Seit wir Stamped einsetzen, kommen unsere Stammgäste spürbar häufiger zurück. Die Einrichtung war in zehn Minuten erledigt — das hätte ich nie erwartet.",
+    quote: "Seit wir Stamped einsetzen, kommen unsere Stammgäste spürbar häufiger zurück. Die Einrichtung war in zehn Minuten erledigt, das hätte ich nie erwartet.",
     name: "Maria S.",
     role: "Inhaberin",
     company: "Café Rosé, München",

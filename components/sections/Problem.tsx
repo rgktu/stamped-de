@@ -11,7 +11,7 @@ const problems = [
     ),
     number: "01",
     title: "Gehen verloren",
-    desc: "Papierkarten verschwinden in Taschen, Schubladen oder im Müll — der Kunde fängt von vorne an.",
+    desc: "Papierkarten verschwinden in Taschen, Schubladen oder im Müll, der Kunde fängt von vorne an.",
   },
   {
     icon: (
@@ -31,7 +31,7 @@ const problems = [
     ),
     number: "03",
     title: "Unpraktisch",
-    desc: "Wer trägt noch Karten? Kunden vergessen sie — und kaufen woanders ein.",
+    desc: "Wer trägt noch Karten? Kunden vergessen sie, und kaufen woanders ein.",
   },
   {
     icon: (

@@ -11,7 +11,7 @@ const benefits = [
         <path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm3.707 6.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 11.586l3.293-3.293a1 1 0 011.414 0z" fill="currentColor" />
       </svg>
     ),
-    title: "Immer dabei — auf dem Smartphone",
+    title: "Immer dabei, auf dem Smartphone",
     desc: "Kunden haben ihre Stempelkarte immer dabei. Kein Vergessen, kein Verlieren.",
   },
   {
@@ -23,7 +23,7 @@ const benefits = [
       </svg>
     ),
     title: "QR-Code in Sekunden",
-    desc: "Einfach scannen — fertig. Kein Setup, kein Schulungsaufwand.",
+    desc: "Einfach scannen, fertig. Kein Setup, kein Schulungsaufwand.",
   },
   {
     icon: (
@@ -55,7 +55,7 @@ const benefits = [
 ];
 
 /* ──────────────────────────────────────────────────────────
-   Stamp badge — scalloped rosette with checkmark, 1:1 with reference
+   Stamp badge, scalloped rosette with checkmark, 1:1 with reference
    12 small white circles around a center white circle create the
    scallop edge; brown (coffee-700) checkmark sits in the middle.
    ────────────────────────────────────────────────────────── */
@@ -88,23 +88,23 @@ function StampBadge({ size = 18 }: { size?: number }) {
 }
 
 /* ──────────────────────────────────────────────────────────
-   Café Central detail screen — full content from reference 1:1
+   Café Central detail screen, full content from reference 1:1
    ────────────────────────────────────────────────────────── */
 function CafeCentralDetailScreen() {
   return (
-    <div className="absolute inset-0 top-[50px] flex flex-col bg-white overflow-hidden">
+    <div className="absolute inset-0 top-[60px] flex flex-col bg-white overflow-hidden">
       {/* Header */}
-      <div className="px-5 flex items-center relative h-8 flex-shrink-0">
-        <svg width="20" height="20" viewBox="0 0 22 22" fill="none" className="text-stone-900">
+      <div className="px-5 flex items-center relative h-10 flex-shrink-0">
+        <svg width="24" height="24" viewBox="0 0 22 22" fill="none" className="text-stone-900">
           <path d="M14 5l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <div className="absolute left-0 right-0 text-center text-[13px] font-bold text-stone-900 pointer-events-none">
+        <div className="absolute left-0 right-0 text-center text-[15px] font-bold text-stone-900 pointer-events-none">
           Café Central
         </div>
       </div>
 
       {/* Banner */}
-      <div className="mx-3 mt-1.5 h-[88px] rounded-2xl overflow-hidden relative shadow-sm flex-shrink-0">
+      <div className="mx-4 mt-2 h-[120px] rounded-2xl overflow-hidden relative shadow-sm flex-shrink-0">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #6B4423 0%, #8B5A2B 50%, #A86F35 100%)" }}>
           <svg viewBox="0 0 200 120" className="absolute inset-0 w-full h-full opacity-95" preserveAspectRatio="xMidYMid slice">
             <circle cx="120" cy="60" r="55" fill="#3D2114" />
@@ -116,32 +116,32 @@ function CafeCentralDetailScreen() {
           </svg>
         </div>
 
-        <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white shadow flex items-center justify-center">
-          <svg width="11" height="11" viewBox="0 0 10 10" fill="#ef4444">
+        <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white shadow flex items-center justify-center">
+          <svg width="13" height="13" viewBox="0 0 10 10" fill="#ef4444">
             <path d="M5 1.5C3.5 0 1 1 1 3.2c0 2.3 4 5 4 5s4-2.7 4-5C9 1 6.5 0 5 1.5z" />
           </svg>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 p-2">
-          <div className="flex gap-1 mb-0.5">
-            <span className="bg-coffee-700 text-white text-[7px] font-bold px-1.5 py-[2px] rounded uppercase tracking-wider">Café</span>
-            <span className="bg-white text-stone-700 text-[7px] font-bold px-1.5 py-[2px] rounded uppercase tracking-wider">Neu</span>
+        <div className="absolute bottom-0 left-0 right-0 p-2.5">
+          <div className="flex gap-1 mb-1">
+            <span className="bg-coffee-700 text-white text-[9px] font-bold px-2 py-[3px] rounded uppercase tracking-wider">Café</span>
+            <span className="bg-white text-stone-700 text-[9px] font-bold px-2 py-[3px] rounded uppercase tracking-wider">Neu</span>
           </div>
-          <div className="text-white text-[10.5px] font-bold drop-shadow-md">Coffee Shop · 1.2 km</div>
+          <div className="text-white text-[12.5px] font-bold drop-shadow-md">Coffee Shop · 1.2 km</div>
         </div>
       </div>
 
       {/* Title */}
-      <div className="px-4 mt-2 text-center flex-shrink-0">
-        <h2 className="text-[13px] font-extrabold text-stone-900 leading-tight">
+      <div className="px-5 mt-3 text-center flex-shrink-0">
+        <h2 className="text-[16px] font-extrabold text-stone-900 leading-tight">
           Noch 2 Stempel bis zur Belohnung
         </h2>
-        <p className="text-[9px] text-stone-400 mt-0.5">Sammle 5 Stempel</p>
+        <p className="text-[11px] text-stone-400 mt-1">Sammle 5 Stempel</p>
       </div>
 
       {/* Progress */}
-      <div className="px-4 mt-2 flex-shrink-0">
-        <div className="h-1.5 bg-stone-200 rounded-full overflow-hidden">
+      <div className="px-5 mt-3 flex-shrink-0">
+        <div className="h-2 bg-stone-200 rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: "60%" }}
@@ -150,15 +150,15 @@ function CafeCentralDetailScreen() {
             className="h-full bg-coffee-700 rounded-full"
           />
         </div>
-        <div className="flex justify-between text-[8px] mt-0.5">
+        <div className="flex justify-between text-[10px] mt-1">
           <span className="text-stone-700 font-bold">3 von 5 Stempeln</span>
           <span className="text-coffee-700 font-bold">60%</span>
         </div>
       </div>
 
-      {/* Stamp circles — 5, scalloped rosette badges 1:1 with reference */}
-      <div className="mx-3 mt-2 bg-white rounded-2xl shadow-sm border border-stone-100 py-2.5 px-3 flex-shrink-0">
-        <div className="grid grid-cols-5 gap-2">
+      {/* Stamp circles */}
+      <div className="mx-4 mt-3 bg-white rounded-2xl shadow-sm border border-stone-100 py-3.5 px-4 flex-shrink-0">
+        <div className="grid grid-cols-5 gap-2.5">
           {Array.from({ length: 5 }).map((_, i) => (
             <div
               key={i}
@@ -167,9 +167,9 @@ function CafeCentralDetailScreen() {
               }`}
             >
               {i < 3 ? (
-                <StampBadge size={22} />
+                <StampBadge size={28} />
               ) : (
-                <span className="text-[10px] text-stone-400 font-bold">{i + 1}</span>
+                <span className="text-[13px] text-stone-400 font-bold">{i + 1}</span>
               )}
             </div>
           ))}
@@ -177,64 +177,64 @@ function CafeCentralDetailScreen() {
       </div>
 
       {/* Reward */}
-      <div className="mx-3 mt-2 bg-emerald-50 rounded-xl px-2.5 py-2 flex items-center gap-2 flex-shrink-0">
-        <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
-            <rect x="2" y="6" width="10" height="6" rx="0.6" stroke="#10B981" strokeWidth="1.2" />
-            <path d="M7 6v6M2 8.5h10" stroke="#10B981" strokeWidth="1.2" />
-            <path d="M5 6c-1.5-1-2-3 0-3s2 1.5 2 3M9 6c1.5-1 2-3 0-3s-2 1.5-2 3" stroke="#10B981" strokeWidth="1.2" fill="none" strokeLinejoin="round" />
+      <div className="mx-4 mt-3 bg-emerald-50 rounded-xl px-3 py-2.5 flex items-center gap-2.5 flex-shrink-0">
+        <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="2" y="6" width="10" height="6" rx="0.6" stroke="#10B981" strokeWidth="1.3" />
+            <path d="M7 6v6M2 8.5h10" stroke="#10B981" strokeWidth="1.3" />
+            <path d="M5 6c-1.5-1-2-3 0-3s2 1.5 2 3M9 6c1.5-1 2-3 0-3s-2 1.5-2 3" stroke="#10B981" strokeWidth="1.3" fill="none" strokeLinejoin="round" />
           </svg>
         </div>
         <div>
-          <div className="text-[10.5px] font-bold text-stone-900 leading-tight">Nächste Belohnung</div>
-          <div className="text-[8.5px] text-stone-500">1x gratis Cappuccino</div>
+          <div className="text-[12.5px] font-bold text-stone-900 leading-tight">Nächste Belohnung</div>
+          <div className="text-[10.5px] text-stone-500 mt-0.5">1x gratis Cappuccino</div>
         </div>
       </div>
 
-      {/* Aktuelle Angebote — full card */}
-      <div className="px-3 mt-2.5 flex-shrink-0">
-        <div className="text-[11px] font-extrabold text-stone-900 mb-1">Aktuelle Angebote</div>
-        <div className="bg-stone-50 rounded-xl p-2 flex items-start gap-2">
-          <div className="w-7 h-7 rounded-full bg-coffee-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+      {/* Aktuelle Angebote */}
+      <div className="px-4 mt-3.5 flex-shrink-0">
+        <div className="text-[13px] font-extrabold text-stone-900 mb-1.5">Aktuelle Angebote</div>
+        <div className="bg-stone-50 rounded-xl p-2.5 flex items-start gap-2.5">
+          <div className="w-8 h-8 rounded-full bg-coffee-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
               <path d="M2 2h4l6 6-4 4-6-6V2z" fill="#7A5238" />
               <circle cx="4.5" cy="4.5" r="0.7" fill="white" />
             </svg>
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-1.5 mb-0.5">
-              <div className="text-[10px] font-bold text-stone-900">Gratis Topping</div>
-              <span className="text-[7px] bg-coffee-100 text-coffee-700 font-bold px-1.5 py-[1px] rounded-full flex-shrink-0">Gratis</span>
+            <div className="flex items-start justify-between gap-2 mb-1">
+              <div className="text-[12px] font-bold text-stone-900">Gratis Topping</div>
+              <span className="text-[9px] bg-coffee-100 text-coffee-700 font-bold px-2 py-[2px] rounded-full flex-shrink-0">Gratis</span>
             </div>
-            <p className="text-[8px] text-stone-500 leading-snug">
+            <p className="text-[10px] text-stone-500 leading-snug">
               Heute bekommst du ein kostenloses Topping auf deinen Kaffee.
             </p>
-            <div className="text-[8px] text-stone-400 font-semibold mt-0.5">Aktiv</div>
+            <div className="text-[10px] text-stone-400 font-semibold mt-1">Aktiv</div>
           </div>
         </div>
       </div>
 
-      {/* Adresse + Apple Maps button */}
-      <div className="px-3 mt-2 flex-shrink-0">
-        <div className="bg-stone-50 rounded-xl p-2.5">
-          <div className="flex items-start gap-2 mb-2">
-            <div className="w-7 h-7 rounded-full bg-stone-100 flex items-center justify-center flex-shrink-0">
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+      {/* Adresse + Apple Maps */}
+      <div className="px-4 mt-3 flex-shrink-0">
+        <div className="bg-stone-50 rounded-xl p-3">
+          <div className="flex items-start gap-2.5 mb-2.5">
+            <div className="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center flex-shrink-0">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
                 <path d="M6 1c-2 0-3.5 1.5-3.5 3.5 0 2.5 3.5 6 3.5 6s3.5-3.5 3.5-6C9.5 2.5 8 1 6 1z" stroke="#7A5238" strokeWidth="1.2" />
                 <circle cx="6" cy="4.5" r="1.2" fill="#7A5238" />
               </svg>
             </div>
             <div className="min-w-0">
-              <div className="text-[10.5px] font-bold text-stone-900 leading-tight">Adresse</div>
-              <div className="text-[8.5px] text-stone-500 leading-tight mt-0.5">Hohenzollernring 38, 50672 Köln</div>
+              <div className="text-[12.5px] font-bold text-stone-900 leading-tight">Adresse</div>
+              <div className="text-[10.5px] text-stone-500 leading-tight mt-0.5">Hohenzollernring 38, 50672 Köln</div>
             </div>
           </div>
-          <div className="bg-coffee-700 rounded-full py-1.5 flex items-center justify-center gap-1.5">
-            <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
-              <path d="M5 1L1 3v10l4-2 4 2 4-2V1l-4 2-4-2z" stroke="white" strokeWidth="1.1" strokeLinejoin="round" fill="none" />
-              <path d="M5 1v10M9 3v10" stroke="white" strokeWidth="1.1" />
+          <div className="bg-coffee-700 rounded-full py-2 flex items-center justify-center gap-2">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+              <path d="M5 1L1 3v10l4-2 4 2 4-2V1l-4 2-4-2z" stroke="white" strokeWidth="1.2" strokeLinejoin="round" fill="none" />
+              <path d="M5 1v10M9 3v10" stroke="white" strokeWidth="1.2" />
             </svg>
-            <span className="text-white text-[10px] font-bold">In Apple Maps öffnen</span>
+            <span className="text-white text-[12px] font-bold">In Apple Maps öffnen</span>
           </div>
         </div>
       </div>
@@ -270,7 +270,7 @@ export default function Solution() {
               <span className="gradient-text">die wirklich funktioniert.</span>
             </h2>
             <p className="text-coffee-800/85 text-lg leading-relaxed mb-10 max-w-lg">
-              Stamped gibt Ihnen ein komplettes System zur Kundenbindung — in einer einfachen App. Keine Hardware. Keine Installationen. Sofort einsatzbereit.
+              Stamped gibt Ihnen ein komplettes System zur Kundenbindung, in einer einfachen App. Keine Hardware. Keine Installationen. Sofort einsatzbereit.
             </p>
 
             <div className="space-y-5">
@@ -315,7 +315,7 @@ export default function Solution() {
 
             {/* Phone */}
             <div className="relative">
-              <PhoneFrame time="19:36">
+              <PhoneFrame time="19:36" size="lg">
                 <CafeCentralDetailScreen />
               </PhoneFrame>
             </div>

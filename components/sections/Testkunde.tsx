@@ -4,9 +4,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 const perks = [
-  { title: "Mitgestalten", desc: "Ihre Erfahrungen prägen die Roadmap — Sie entscheiden mit, was als Nächstes gebaut wird." },
+  { title: "Mitgestalten", desc: "Ihre Erfahrungen prägen die Roadmap, Sie entscheiden mit, was als Nächstes gebaut wird." },
   { title: "Lebenslang vergünstigt", desc: "Testpartner sichern sich dauerhaft reduzierte Konditionen, sobald Stamped offiziell startet." },
-  { title: "Persönlicher Kontakt", desc: "Direkter Draht zum Gründerteam — kein Ticket-System, keine Wartezeit." },
+  { title: "Persönlicher Kontakt", desc: "Direkter Draht zum Gründerteam, kein Ticket-System, keine Wartezeit." },
 ];
 
 export default function Testkunde() {
@@ -56,7 +56,7 @@ export default function Testkunde() {
             </h2>
 
             <p className="text-coffee-700/80 text-lg leading-relaxed mb-8 max-w-lg">
-              Weil wir Stamped nicht nur <em className="not-italic font-semibold text-coffee-900">für</em> Gastronomie entwickeln — sondern <em className="not-italic font-semibold text-coffee-900">gemeinsam mit ihr</em>. Ihre Stimme prägt jede Funktion.
+              Weil wir Stamped nicht nur <em className="not-italic font-semibold text-coffee-900">für</em> Gastronomie entwickeln, sondern <em className="not-italic font-semibold text-coffee-900">gemeinsam mit ihr</em>. Ihre Stimme prägt jede Funktion.
             </p>
 
             <div className="space-y-5">
@@ -109,7 +109,7 @@ export default function Testkunde() {
                   </div>
                   <h3 className="text-coffee-950 text-2xl font-bold mb-2">Willkommen an Bord.</h3>
                   <p className="text-coffee-800/85 text-sm leading-relaxed max-w-sm mx-auto">
-                    Wir melden uns persönlich innerhalb von 48 Stunden — und besprechen die nächsten Schritte mit Ihnen.
+                    Wir melden uns persönlich innerhalb von 48 Stunden, und besprechen die nächsten Schritte mit Ihnen.
                   </p>
                 </motion.div>
               ) : (
@@ -117,7 +117,7 @@ export default function Testkunde() {
                   <div className="mb-6">
                     <h3 className="text-coffee-950 text-2xl font-bold mb-2 tracking-tight">Testkunde werden.</h3>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">
-                      Erzählen Sie uns kurz von Ihrem Gastronomiebetrieb — wir melden uns persönlich.
+                      Erzählen Sie uns kurz von Ihrem Gastronomiebetrieb, wir melden uns persönlich.
                     </p>
                   </div>
 

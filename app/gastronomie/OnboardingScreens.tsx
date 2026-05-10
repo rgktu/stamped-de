@@ -56,7 +56,7 @@ function PrimaryDisabledButton({ label = "Weiter" }: { label?: string }) {
 }
 
 /* ──────────────────────────────────────────────────────────
-   01 — Plan auswählen
+   01, Plan auswählen
    ────────────────────────────────────────────────────────── */
 export function PlanSelectionScreen() {
   return (
@@ -72,7 +72,7 @@ export function PlanSelectionScreen() {
       </p>
 
       <div className="flex-1 overflow-hidden space-y-2.5">
-        {/* Testphase — selected */}
+        {/* Testphase, selected */}
         <div className="rounded-2xl border-2 border-coffee-700 bg-white p-3.5">
           <div className="text-[12px] font-bold text-stone-900 mb-1">5-Tägige Testphase</div>
           <div className="flex items-baseline gap-1 mb-2.5">
@@ -163,7 +163,7 @@ export function PlanSelectionScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   02 — Geschäftsdaten
+   02, Geschäftsdaten
    ────────────────────────────────────────────────────────── */
 export function BusinessInfoScreen() {
   return (
@@ -237,7 +237,7 @@ export function BusinessInfoScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   03 — Rechtliche Informationen
+   03, Rechtliche Informationen
    ────────────────────────────────────────────────────────── */
 export function LegalInfoScreen() {
   return (
@@ -311,7 +311,7 @@ export function LegalInfoScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   04 — Dokumente hochladen
+   04, Dokumente hochladen
    ────────────────────────────────────────────────────────── */
 export function DocumentUploadScreen() {
   return (
@@ -370,7 +370,7 @@ export function DocumentUploadScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   05 — Bankverbindung
+   05, Bankverbindung
    ────────────────────────────────────────────────────────── */
 export function BankAccountScreen() {
   return (
@@ -425,7 +425,7 @@ export function BankAccountScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   06 — Daten prüfen
+   06, Daten prüfen
    ────────────────────────────────────────────────────────── */
 export function ReviewScreen() {
   return (

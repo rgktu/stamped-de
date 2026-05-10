@@ -9,7 +9,7 @@ const plans = [
     price: "0",
     period: "5 Tage",
     sub: "Keine Kreditkarte erforderlich",
-    description: "Testen Sie Stamped risikofrei — sehen Sie selbst, wie einfach digitale Kundenbindung sein kann.",
+    description: "Testen Sie Stamped risikofrei, sehen Sie selbst, wie einfach digitale Kundenbindung sein kann.",
     features: [
       "1 Standort",
       "Digitale Stempelkarte",
@@ -100,11 +100,11 @@ export default function Pricing() {
             Transparent und fair.
           </h2>
           <p className="mt-5 text-coffee-800/80 text-lg max-w-lg mx-auto leading-relaxed">
-            Starten Sie 5 Tage kostenlos — ohne Kreditkarte. Wählen Sie danach den Plan, der zu Ihnen passt.
+            Starten Sie 5 Tage kostenlos, ohne Kreditkarte. Wählen Sie danach den Plan, der zu Ihnen passt.
           </p>
         </motion.div>
 
-        {/* Plans — Kostenlos & Premium identical, Pro highlighted */}
+        {/* Plans, Kostenlos & Premium identical, Pro highlighted */}
         <motion.div
           variants={containerVariants}
           initial="hidden"

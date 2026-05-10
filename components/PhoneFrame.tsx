@@ -3,18 +3,33 @@
 import type { ReactNode } from "react";
 
 /**
- * Reusable iPhone shell — coffee-tinted bezel, dynamic island, status bar.
+ * Reusable iPhone shell, coffee-tinted bezel, dynamic island, status bar.
  * Children render below the status bar (use `top-[58px]` inside the screen).
+ *
+ * `size` controls native pixel width (no transform/scale → bleibt knackscharf):
+ *   sm  → 260 / 280 / 290    (Side-Phones in der „Die App"-Section)
+ *   md  → 300 / 320 / 340    (Default für alle anderen Phones)
+ *   lg  → 320 / 360 / 380    (Hero-Phone, „Die Lösung"-Phone, Center-Phone)
  */
+type PhoneFrameSize = "sm" | "md" | "lg";
+
+const SIZES: Record<PhoneFrameSize, string> = {
+  sm: "w-[280px] sm:w-[300px] lg:w-[315px]",
+  md: "w-[300px] sm:w-[320px] lg:w-[340px]",
+  lg: "w-[320px] sm:w-[360px] lg:w-[380px]",
+};
+
 export function PhoneFrame({
   children,
   time = "18:23",
+  size = "md",
 }: {
   children: ReactNode;
   time?: string;
+  size?: PhoneFrameSize;
 }) {
   return (
-    <div 
+    <div
       className="relative animate-float-slow"
       style={{
         backfaceVisibility: "hidden",
@@ -24,7 +39,7 @@ export function PhoneFrame({
       }}
     >
       <div
-        className="relative w-[300px] sm:w-[320px] lg:w-[340px] bg-coffee-950 rounded-[52px] p-[3px]"
+        className={`relative ${SIZES[size]} bg-coffee-950 rounded-[52px] p-[3px]`}
         style={{
           border: "3px solid rgba(91,58,41,0.45)",
           boxShadow:

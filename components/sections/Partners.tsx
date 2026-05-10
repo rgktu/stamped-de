@@ -86,7 +86,7 @@ function PartnerLogo({ name }: { name: string }) {
       );
 
     case "Start Creators":
-      // Red play-arrow mark + "START" wordmark — 1:1 with reference
+      // Red play-arrow mark + "START" wordmark, 1:1 with reference
       return (
         <div className="flex items-center gap-3">
           <svg width="60" height="46" viewBox="0 0 60 46" fill="none" aria-hidden="true">
@@ -119,7 +119,7 @@ function PartnerLogo({ name }: { name: string }) {
       );
 
     case "Start Stiftung":
-      // Blue tile only — no wordmark
+      // Blue tile only, no wordmark
       return (
         <div
           className="w-20 h-20 rounded-xl flex items-center justify-center text-white font-black text-[22px] leading-[0.95] tracking-wider"

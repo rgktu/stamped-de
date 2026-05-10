@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import KontaktContent from "./KontaktContent";
 
 export const metadata: Metadata = {
-  title: "Kontakt – Stamped",
+  title: "Kontakt, Stamped",
   description: "Kontaktieren Sie das Stamped-Team. Wir helfen Ihnen bei Fragen zu Setup, Preisen und Funktionen.",
 };
 

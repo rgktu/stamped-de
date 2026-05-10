@@ -9,10 +9,10 @@ import {
 } from "./CustomerOnboardingScreens";
 
 const benefits = [
-  { title: "Immer dabei", desc: "Ihre Stempelkarten sind auf dem Smartphone — nicht mehr in der Brieftasche. Nie wieder vergessen, nie wieder verlieren." },
+  { title: "Immer dabei", desc: "Ihre Stempelkarten sind auf dem Smartphone, nicht mehr in der Brieftasche. Nie wieder vergessen, nie wieder verlieren." },
   { title: "Sofort scannen", desc: "Einfach QR-Code scannen, Stempel sammeln. Kein Download, keine Registrierung nötig." },
   { title: "Belohnungen automatisch", desc: "Sobald Sie genug Stempel gesammelt haben, wird Ihre Belohnung automatisch freigeschaltet." },
-  { title: "Alle Lieblingsorte", desc: "Führen Sie Karten von mehreren Gastronomiebetrieben gleichzeitig — alles in einer App." },
+  { title: "Alle Lieblingsorte", desc: "Führen Sie Karten von mehreren Gastronomiebetrieben gleichzeitig, alles in einer App." },
   { title: "Benachrichtigungen", desc: "Erhalten Sie eine Erinnerung, wenn ein Stempel fehlt oder eine Belohnung auf Sie wartet." },
   { title: "Datenschutz first", desc: "Ihre Daten bleiben Ihre Daten. Stamped ist vollständig DSGVO-konform." },
 ];
@@ -21,7 +21,7 @@ const steps = [
   {
     num: "01",
     title: "Profil einrichten",
-    desc: "Konto, Interessen, Umkreis und Mitteilungen — der gesamte Onboarding-Flow in einem Bildschirm. In unter einer Minute startklar.",
+    desc: "Konto, Interessen, Umkreis und Mitteilungen, der gesamte Onboarding-Flow in einem Bildschirm. In unter einer Minute startklar.",
     Screen: CombinedOnboardingScreen,
     time: "19:00",
   },
@@ -35,7 +35,7 @@ const steps = [
   {
     num: "03",
     title: "QR-Code beim Kauf zeigen",
-    desc: "Beim Kassentisch zeigst du deinen persönlichen QR-Code — der Mitarbeiter scannt ihn und du sammelst sofort Stempel.",
+    desc: "Beim Kassentisch zeigst du deinen persönlichen QR-Code, der Mitarbeiter scannt ihn und du sammelst sofort Stempel.",
     Screen: QRCodeSheetScreen,
     time: "19:01",
   },
@@ -66,7 +66,7 @@ export default function KundenContent() {
               <span className="gradient-text">Stempelkarte verlieren.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl max-w-xl mx-auto leading-relaxed">
-              Stamped bringt Ihre Lieblings-Stempelkarten auf das Smartphone — einfach, sicher, immer verfügbar.
+              Stamped bringt Ihre Lieblings-Stempelkarten auf das Smartphone, einfach, sicher, immer verfügbar.
             </p>
           </motion.div>
         </div>
@@ -97,7 +97,7 @@ export default function KundenContent() {
         </div>
       </section>
 
-      {/* So einfach funktioniert es — 3 step Apple-style flow */}
+      {/* So einfach funktioniert es, 3 step Apple-style flow */}
       <section className="relative py-28 bg-cream-50 overflow-hidden">
         <div className="absolute -top-40 left-1/4 w-[480px] h-[480px] bg-coffee-200/40 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-coffee-300/25 rounded-full blur-[120px] pointer-events-none" />
@@ -117,7 +117,7 @@ export default function KundenContent() {
               So einfach funktioniert es.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
-              Kein Download. Kein Passwort. Kein Aufwand — von der Anmeldung bis zur ersten Belohnung.
+              Kein Download. Kein Passwort. Kein Aufwand, von der Anmeldung bis zur ersten Belohnung.
             </p>
           </motion.div>
 

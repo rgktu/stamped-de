@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Stamped logo — loyalty card only (no stamp tool).
+ * Stamped logo, loyalty card only (no stamp tool).
  * White card on dark coffee chip with:
  *   • QR icon top-left
  *   • 6 stamp circles in 2 rows × 3 cols
@@ -36,7 +36,7 @@ export function Logo({ size = 38 }: { size?: number }) {
         aria-label="Stamped"
         style={{ display: "block" }}
       >
-        {/* White loyalty card — centered, no overlap */}
+        {/* White loyalty card, centered, no overlap */}
         <rect x="3" y="5" width="30" height="22" rx="3.5" fill="#FFFFFF" />
 
         {/* QR icon (top-left of card) */}

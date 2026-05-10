@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Impressum – Stamped",
+  title: "Impressum, Stamped",
   description: "Impressum von Stamped gemäß § 5 TMG.",
 };
 

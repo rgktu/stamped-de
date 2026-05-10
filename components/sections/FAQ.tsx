@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const faqs = [
   {
     q: "Wie lange dauert das Setup?",
-    a: "Das Setup dauert weniger als 10 Minuten. Nach der Registrierung erhalten Sie sofort Zugang zum Dashboard, können Ihre Stempelkarte gestalten und Ihren QR-Code ausdrucken — fertig.",
+    a: "Das Setup dauert weniger als 10 Minuten. Nach der Registrierung erhalten Sie sofort Zugang zum Dashboard, können Ihre Stempelkarte gestalten und Ihren QR-Code ausdrucken, fertig.",
   },
   {
     q: "Was passiert nach der kostenlosen Testphase?",
@@ -14,19 +14,19 @@ const faqs = [
   },
   {
     q: "Können meine Gäste die App ohne Registrierung nutzen?",
-    a: "Ja — und das ist einer der größten Vorteile von Stamped. Gäste scannen einfach Ihren QR-Code und landen direkt auf ihrer Stempelkarte. Kein Download, keine Registrierung, kein Passwort nötig.",
+    a: "Ja, und das ist einer der größten Vorteile von Stamped. Gäste scannen einfach Ihren QR-Code und landen direkt auf ihrer Stempelkarte. Kein Download, keine Registrierung, kein Passwort nötig.",
   },
   {
     q: "Wie viele Standorte kann ich verwalten?",
-    a: "Im Pro-Plan können Sie bis zu 3 Standorte verwalten. Mit dem Premium-Plan sind unbegrenzte Standorte möglich — ideal für Ketten und Franchises.",
+    a: "Im Pro-Plan können Sie bis zu 3 Standorte verwalten. Mit dem Premium-Plan sind unbegrenzte Standorte möglich, ideal für Ketten und Franchises.",
   },
   {
     q: "Ist Stamped DSGVO-konform?",
-    a: "Ja, vollständig. Alle Daten werden ausschließlich auf europäischen Servern gespeichert und verarbeitet. Stamped ist vollständig DSGVO-konform — inklusive Datenschutzerklärung, Opt-in und Löschfunktionen.",
+    a: "Ja, vollständig. Alle Daten werden ausschließlich auf europäischen Servern gespeichert und verarbeitet. Stamped ist vollständig DSGVO-konform, inklusive Datenschutzerklärung, Opt-in und Löschfunktionen.",
   },
   {
     q: "Kann ich meine bestehende Stempelkarte digitalisieren?",
-    a: "Absolut. Sie können das Design Ihrer bestehenden Karte als Vorlage nutzen und in Stamped nachbauen — oder gemeinsam mit uns ein frisches, modernes Design entwickeln.",
+    a: "Absolut. Sie können das Design Ihrer bestehenden Karte als Vorlage nutzen und in Stamped nachbauen, oder gemeinsam mit uns ein frisches, modernes Design entwickeln.",
   },
   {
     q: "Was passiert, wenn ein Gast das Gerät wechselt?",

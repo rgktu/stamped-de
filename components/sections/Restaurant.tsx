@@ -75,7 +75,7 @@ export default function Restaurant() {
               ))}
             </motion.div>
 
-            {/* Dashboard mockup — original dark coffee variant for premium contrast */}
+            {/* Dashboard mockup, original dark coffee variant for premium contrast */}
             <div className="relative bg-coffee-950 rounded-2xl border border-coffee-700/60 overflow-hidden shadow-warm-lg">
               {/* Browser header */}
               <div className="flex items-center gap-2 px-5 py-3.5 bg-coffee-900 border-b border-coffee-700/50">
@@ -165,7 +165,7 @@ export default function Restaurant() {
               <span className="gradient-text">Weniger Aufwand.</span>
             </h2>
             <p className="text-coffee-800/85 text-lg leading-relaxed mb-8 max-w-md">
-              Stamped gibt Ihnen professionelle Kundenbindungs-Tools — ohne IT-Team, ohne Komplexität. Mehr Umsatz durch digitale Transformation, die wirklich funktioniert.
+              Stamped gibt Ihnen professionelle Kundenbindungs-Tools, ohne IT-Team, ohne Komplexität. Mehr Umsatz durch digitale Transformation, die wirklich funktioniert.
             </p>
 
             <ul className="space-y-3 mb-10">

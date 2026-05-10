@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { EntdeckenDashboardScreen } from "@/app/kunden/CustomerOnboardingScreens";
 
-// Cards confined to right portion (45–95%) so they fall behind/around the phone, never over text.
+// Cards confined to right portion (45,95%) so they fall behind/around the phone, never over text.
 const fallingCards = [
   { id: 1, left: "47%", delay: "-2s",    duration: "22s", rxStart: "20deg",  rxEnd: "-12deg", ryStart: "-18deg", ryEnd: "16deg",  rzStart: "-14deg", rzEnd: "8deg",   driftX: "40px",  scale: 0.86, blur: 1, opacity: 0.65 },
   { id: 2, left: "55%", delay: "-9s",    duration: "26s", rxStart: "12deg",  rxEnd: "-8deg",  ryStart: "16deg",  ryEnd: "-12deg", rzStart: "10deg",  rzEnd: "-6deg",  driftX: "-30px", scale: 0.72, blur: 3, opacity: 0.40 },
@@ -157,7 +157,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.25 }}
               className="text-lg md:text-xl text-coffee-800/85 max-w-lg mb-10 leading-relaxed"
             >
-              Stamped ersetzt altmodische Stempelkarten durch ein modernes digitales Kundenbindungssystem — speziell für die Gastronomie.
+              Stamped ersetzt altmodische Stempelkarten durch ein modernes digitales Kundenbindungssystem, speziell für die Gastronomie.
             </motion.p>
 
             <motion.div
@@ -250,7 +250,7 @@ export default function Hero() {
             </div>
             <div className="absolute inset-0 -m-12 bg-coffee-300/25 rounded-[120px] blur-3xl pointer-events-none animate-pulse-glow" />
 
-            {/* Phone — canonical PhoneFrame + Customer Step 2 dashboard for nav consistency */}
+            {/* Phone, canonical PhoneFrame + Customer Step 2 dashboard for nav consistency */}
             <div className="relative origin-center animate-float-slow">
               <PhoneFrame time="19:01">
                 <EntdeckenDashboardScreen />

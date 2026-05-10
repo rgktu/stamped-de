@@ -42,7 +42,7 @@ export default function KontaktContent() {
             Schreiben Sie uns.
           </h1>
           <p className="text-coffee-200 text-xl leading-relaxed max-w-xl mx-auto">
-            Wir antworten innerhalb von 24 Stunden — versprochen.
+            Wir antworten innerhalb von 24 Stunden, versprochen.
           </p>
         </motion.div>
       </section>
@@ -51,7 +51,7 @@ export default function KontaktContent() {
       <section className="relative pb-32 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
-            {/* Left — Info column (2/5) */}
+            {/* Left, Info column (2/5) */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -72,7 +72,7 @@ export default function KontaktContent() {
               >
                 <h2 className="text-2xl font-bold text-cream-50 mb-3 tracking-tight">Wir sind für Sie da.</h2>
                 <p className="text-coffee-200/90 leading-relaxed text-sm mb-7">
-                  Ob Fragen zu Stamped, eine Demo oder technische Unterstützung — unser Team hilft Ihnen weiter.
+                  Ob Fragen zu Stamped, eine Demo oder technische Unterstützung, unser Team hilft Ihnen weiter.
                 </p>
 
                 <div className="space-y-5">
@@ -102,7 +102,7 @@ export default function KontaktContent() {
               </div>
             </motion.div>
 
-            {/* Right — Form (3/5) */}
+            {/* Right, Form (3/5) */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}

@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Cookie-Policy – Stamped",
+  title: "Cookie-Policy, Stamped",
   description: "Cookie-Policy von Stamped. Erfahren Sie, welche Cookies wir verwenden und wie Sie diese verwalten können.",
 };
 

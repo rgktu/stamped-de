@@ -11,7 +11,7 @@ const customerBenefits = [
       </svg>
     ),
     title: "Nie wieder verlieren",
-    desc: "Die Stempelkarte ist immer auf dem Smartphone — unverlierbar und immer dabei.",
+    desc: "Die Stempelkarte ist immer auf dem Smartphone, unverlierbar und immer dabei.",
   },
   {
     icon: (
@@ -20,7 +20,7 @@ const customerBenefits = [
       </svg>
     ),
     title: "Belohnungen immer verfügbar",
-    desc: "Punkte und Prämien direkt in der App — einlösbar wann immer Sie möchten.",
+    desc: "Punkte und Prämien direkt in der App, einlösbar wann immer Sie möchten.",
   },
   {
     icon: (
@@ -31,7 +31,7 @@ const customerBenefits = [
       </svg>
     ),
     title: "Einfach scannen, fertig",
-    desc: "Kein Registrieren, kein Passwort. Einfach QR-Code scannen — das war's.",
+    desc: "Kein Registrieren, kein Passwort. Einfach QR-Code scannen, das war's.",
   },
   {
     icon: (

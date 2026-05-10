@@ -25,7 +25,7 @@ function CenteredTitleHeader({ title }: { title: string }) {
 }
 
 /* ──────────────────────────────────────────────────────────
-   01 — Combined onboarding flow
+   01, Combined onboarding flow
    Profile setup + Interests + Radius + Notifications + CTA
    All in one continuous "scrollable" phone surface.
    ────────────────────────────────────────────────────────── */
@@ -177,7 +177,7 @@ export function CombinedOnboardingScreen() {
 }
 
 /* ──────────────────────────────────────────────────────────
-   02 — Entdecken Dashboard (improved: larger cards, modern placeholders)
+   02, Entdecken Dashboard (improved: larger cards, modern placeholders)
    ────────────────────────────────────────────────────────── */
 export function EntdeckenDashboardScreen() {
   return (
@@ -310,7 +310,7 @@ function PlaceholderArtwork({ kind }: { kind: "bakery" | "cafe" }) {
 }
 
 /* ──────────────────────────────────────────────────────────
-   03 — Mein QR-Code (smaller QR + new identity)
+   03, Mein QR-Code (smaller QR + new identity)
    ────────────────────────────────────────────────────────── */
 export function QRCodeSheetScreen() {
   return (
@@ -354,7 +354,7 @@ export function QRCodeSheetScreen() {
           </div>
         </div>
 
-        {/* User row — Stamped / testkunde@stampedapp.de */}
+        {/* User row, Stamped / testkunde@stampedapp.de */}
         <div className="px-5 mt-3">
           <div className="bg-white rounded-2xl shadow-sm p-3 flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-xl bg-coffee-100 flex items-center justify-center flex-shrink-0">

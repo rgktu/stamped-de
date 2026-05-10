@@ -23,11 +23,11 @@ const features = [
   },
   {
     title: "Echtzeit-Einblicke",
-    desc: "Sehen Sie genau, welche Kunden kommen, wie oft und wann — live im Dashboard.",
+    desc: "Sehen Sie genau, welche Kunden kommen, wie oft und wann, live im Dashboard.",
   },
   {
     title: "Automatische Belohnungen",
-    desc: "Definieren Sie Regeln — Stamped übernimmt den Rest. Vollautomatisch.",
+    desc: "Definieren Sie Regeln, Stamped übernimmt den Rest. Vollautomatisch.",
   },
   {
     title: "DSGVO-konform",
@@ -50,35 +50,35 @@ const steps = [
   {
     num: "02",
     title: "Geschäftsdaten angeben",
-    desc: "Erzählen Sie uns kurz von Ihrem Betrieb — Name, Kategorie und Standort. Mehr brauchen wir nicht.",
+    desc: "Erzählen Sie uns kurz von Ihrem Betrieb, Name, Kategorie und Standort. Mehr brauchen wir nicht.",
     Screen: BusinessInfoScreen,
     time: "18:23",
   },
   {
     num: "03",
     title: "Rechtliches hinterlegen",
-    desc: "Rechtsform, Steuernummer und USt-IdNr. — sicher übermittelt, einmalig erfasst.",
+    desc: "Rechtsform, Steuernummer und USt-IdNr., sicher übermittelt, einmalig erfasst.",
     Screen: LegalInfoScreen,
     time: "18:24",
   },
   {
     num: "04",
     title: "Dokumente hochladen",
-    desc: "Gewerbeanmeldung oder Arbeitserlaubnis hochladen — verschlüsselt und nur zur Verifizierung.",
+    desc: "Gewerbeanmeldung oder Arbeitserlaubnis hochladen, verschlüsselt und nur zur Verifizierung.",
     Screen: DocumentUploadScreen,
     time: "18:24",
   },
   {
     num: "05",
     title: "Bankverbindung",
-    desc: "Hinterlegen Sie Ihr Geschäftskonto für die monatliche Abrechnung — IBAN und BIC genügen.",
+    desc: "Hinterlegen Sie Ihr Geschäftskonto für die monatliche Abrechnung, IBAN und BIC genügen.",
     Screen: BankAccountScreen,
     time: "18:25",
   },
   {
     num: "06",
     title: "Kostenpflichtig registrieren",
-    desc: "Letzte Kontrolle Ihrer Daten — und mit einem Klick startet Ihre Stamped-Reise.",
+    desc: "Letzte Kontrolle Ihrer Daten, und mit einem Klick startet Ihre Stamped-Reise.",
     Screen: ReviewScreen,
     time: "18:25",
   },
@@ -163,7 +163,7 @@ export default function GastronomieContent() {
         </div>
       </section>
 
-      {/* How it works — 6 steps, real recreated UI, alternating Apple-style storytelling */}
+      {/* How it works, 6 steps, real recreated UI, alternating Apple-style storytelling */}
       <section className="relative py-28 bg-cream-50 overflow-hidden">
         <div className="absolute -top-40 left-1/4 w-[480px] h-[480px] bg-coffee-200/40 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[420px] h-[420px] bg-coffee-300/25 rounded-full blur-[120px] pointer-events-none" />
@@ -184,7 +184,7 @@ export default function GastronomieContent() {
               So einfach geht&apos;s.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
-              Von der Anmeldung bis zur ersten Stempelkarte — geführt, sicher, in unter 10 Minuten.
+              Von der Anmeldung bis zur ersten Stempelkarte, geführt, sicher, in unter 10 Minuten.
             </p>
           </motion.div>
 

@@ -8,7 +8,7 @@ import {
 } from "@/app/kunden/CustomerOnboardingScreens";
 
 /* ──────────────────────────────────────────────────────────
-   Login / Sign-up screen — left phone (large, readable)
+   Login / Sign-up screen, left phone (large, readable)
    ────────────────────────────────────────────────────────── */
 function LoginScreen() {
   return (
@@ -104,29 +104,29 @@ export default function AppPreview() {
             Schön. Einfach. Bereit.
           </h2>
           <p className="mt-5 text-coffee-800/85 text-lg max-w-xl mx-auto leading-relaxed">
-            Entwickelt für den Gastronomiealltag — für Betreiber und Gäste gleichermaßen.
+            Entwickelt für den Gastronomiealltag, für Betreiber und Gäste gleichermaßen.
           </p>
         </motion.div>
 
-        {/* Phone trio: Login (left, smaller) — Dashboard (center, hero) — QR (right, smaller) */}
+        {/* Phone trio: Login (left, smaller), Dashboard (center, hero), QR (right, smaller) */}
         <div className="relative flex justify-center items-center gap-6 lg:gap-10 min-h-[520px] mb-14">
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-40 bg-coffee-300/30 blur-3xl rounded-full" />
 
-          {/* LEFT — Login / Sign-up */}
+          {/* LEFT, Login / Sign-up */}
           <motion.div
             initial={{ opacity: 0, y: 60, rotate: -6 }}
             whileInView={{ opacity: 1, y: 0, rotate: -6 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="hidden md:block relative origin-bottom"
-            style={{ marginRight: "-12px", marginBottom: "16px" }}
+            style={{ marginRight: "-12px", marginTop: "32px" }}
           >
-            <PhoneFrame time="19:00">
+            <PhoneFrame time="19:00" size="sm">
               <LoginScreen />
             </PhoneFrame>
           </motion.div>
 
-          {/* CENTER — Dashboard (Entdecken) */}
+          {/* CENTER, Dashboard (Entdecken) */}
           <motion.div
             initial={{ opacity: 0, y: 80 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -134,21 +134,21 @@ export default function AppPreview() {
             transition={{ duration: 0.95, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="relative z-10"
           >
-            <PhoneFrame time="19:01">
+            <PhoneFrame time="19:01" size="lg">
               <EntdeckenDashboardScreen />
             </PhoneFrame>
           </motion.div>
 
-          {/* RIGHT — QR Code */}
+          {/* RIGHT, QR Code */}
           <motion.div
             initial={{ opacity: 0, y: 60, rotate: 6 }}
             whileInView={{ opacity: 1, y: 0, rotate: 6 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
             className="hidden md:block relative origin-bottom"
-            style={{ marginLeft: "-12px", marginBottom: "16px" }}
+            style={{ marginLeft: "-12px", marginTop: "32px" }}
           >
-            <PhoneFrame time="19:01">
+            <PhoneFrame time="19:01" size="sm">
               <QRCodeSheetScreen />
             </PhoneFrame>
           </motion.div>
