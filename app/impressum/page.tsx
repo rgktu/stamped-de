@@ -35,64 +35,102 @@ export default function ImpressumPage() {
           <div className="max-w-3xl mx-auto px-6 lg:px-8">
             <div className="space-y-8 text-coffee-800 text-sm leading-relaxed">
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Angaben gemäß § 5 TMG</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Angaben gemäß § 5 TMG
+                </h2>
                 <p>
-                  Stamped GmbH<br />
-                  Musterstraße 1<br />
-                  80331 München<br />
+                  Göktu Sen<br />
+                  Lilo-Günzler-Straße 1<br />
+                  60529 Frankfurt am Main<br />
                   Deutschland
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Kontakt</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Kontakt
+                </h2>
                 <p>
-                  E-Mail: hallo@stamped.de<br />
-                  Web: www.stamped.de
+                  E-Mail: info@stampedapp.de<br />
+                  Web: www.stampedapp.de
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Handelsregister</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV
+                </h2>
                 <p>
-                  Registergericht: Amtsgericht München<br />
-                  Registernummer: HRB 000000
+                  Göktu Sen<br />
+                  Lilo-Günzler-Straße 1<br />
+                  60529 Frankfurt am Main<br />
+                  Deutschland
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Umsatzsteuer-ID</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Haftungsausschluss
+                </h2>
                 <p>
-                  Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />
-                  DE000000000
+                  Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt.
+                  Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
+                  übernehmen wir jedoch keine Gewähr.
+                  <br />
+                  <br />
+                  Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene
+                  Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
+                  verantwortlich. Nach §§ 8 bis 10 TMG sind wir jedoch nicht
+                  verpflichtet, übermittelte oder gespeicherte fremde
+                  Informationen zu überwachen oder aktiv nach rechtswidrigen
+                  Tätigkeiten zu suchen.
+                  <br />
+                  <br />
+                  Sobald uns konkrete Rechtsverletzungen bekannt werden, entfernen
+                  wir entsprechende Inhalte umgehend.
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Geschäftsführung</h2>
-                <p>Max Mustermann</p>
-              </div>
-
-              <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Verantwortlich für den Inhalt gemäß § 55 Abs. 2 RStV</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Haftung für Links
+                </h2>
                 <p>
-                  Max Mustermann<br />
-                  Musterstraße 1<br />
-                  80331 München
+                  Unsere Website kann Links zu externen Websites Dritter enthalten.
+                  Auf deren Inhalte haben wir keinen Einfluss. Deshalb übernehmen
+                  wir für diese fremden Inhalte keine Gewähr. Für die Inhalte der
+                  verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber
+                  verantwortlich.
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Haftungsausschluss</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Urheberrecht
+                </h2>
                 <p>
-                  Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                  Die durch den Seitenbetreiber erstellten Inhalte und Werke auf
+                  dieser Website unterliegen dem deutschen Urheberrecht. Jegliche
+                  Vervielfältigung, Bearbeitung oder Verbreitung außerhalb der
+                  Grenzen des Urheberrechts bedarf der schriftlichen Zustimmung des
+                  jeweiligen Autors bzw. Erstellers.
                 </p>
               </div>
 
               <div>
-                <h2 className="text-lg font-bold text-coffee-950 mb-3">Streitschlichtung</h2>
+                <h2 className="text-lg font-bold text-coffee-950 mb-3">
+                  Streitbeilegung
+                </h2>
                 <p>
-                  Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Unsere E-Mail-Adresse finden Sie oben im Impressum. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+                  Die Europäische Kommission stellt eine Plattform zur
+                  Online-Streitbeilegung (OS) bereit:
+                  <br />
+                  https://ec.europa.eu/consumers/odr/
+                  <br />
+                  <br />
+                  Wir sind nicht verpflichtet und nicht bereit, an
+                  Streitbeilegungsverfahren vor einer
+                  Verbraucherschlichtungsstelle teilzunehmen.
                 </p>
               </div>
             </div>
