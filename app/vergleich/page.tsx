@@ -42,9 +42,9 @@ export default function VergleichIndexPage() {
               Vergleich
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
-              Stamped App vs.
+              Digitale Stempelkarte:
               <br />
-              <span className="gradient-text">die Alternativen.</span>
+              <span className="gradient-text">Stamped vs. Alternativen.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               Ehrliche Vergleiche, klare Empfehlungen, ohne Marketing-Geschwurbel.

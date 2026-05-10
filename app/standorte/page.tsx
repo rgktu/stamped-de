@@ -44,9 +44,9 @@ export default function StandortePage() {
               Standorte
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
-              Stamped App,
+              Die Stamped App,
               <br />
-              <span className="gradient-text">jetzt in 10 Städten.</span>
+              <span className="gradient-text">digitale Stempelkarte in 10 Städten.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               Wo auch immer dein Betrieb ist, Stamped passt sich an.

@@ -114,7 +114,7 @@ export default function KundenContent() {
               In 3 Schritten startklar
             </span>
             <h2 id="how-it-works" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              So einfach funktioniert das digitale Sammeln.
+              So einfach funktioniert die digitale Stempelkarte.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
               Kein Download. Kein Passwort. Kein Aufwand, von der Anmeldung bis zur ersten Belohnung.

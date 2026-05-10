@@ -43,7 +43,7 @@ export default function LexikonPage() {
               Lexikon
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
-              Loyalty,
+              Loyalty & Kundenbindung,
               <br />
               <span className="gradient-text">verständlich erklärt.</span>
             </h1>

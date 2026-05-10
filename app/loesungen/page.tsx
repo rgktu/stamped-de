@@ -48,7 +48,7 @@ export default function LoesungenPage() {
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Eine App.
-              <br />
+              <span className="sr-only"> Digitale Stempelkarte für </span>
               <span className="gradient-text">Jede Branche.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">

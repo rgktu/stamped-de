@@ -46,9 +46,9 @@ export default function BlogPage() {
               Blog
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
-              Insights aus
+              Insights zur
               <br />
-              <span className="gradient-text">der digitalen Stempelkarte.</span>
+              <span className="gradient-text">digitalen Kundenbindung.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
               Praxis-Tipps, Tutorials und Strategien für Cafés, Restaurants und kleine Betriebe.
