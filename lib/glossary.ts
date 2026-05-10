@@ -16,8 +16,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   "digitale-stempelkarte": {
     slug: "digitale-stempelkarte",
     term: "Digitale Stempelkarte",
-    shortDef:
-      "Eine digitale Stempelkarte ersetzt die klassische Papierstempelkarte durch eine App- oder Browser-basierte Lösung. Stempel werden per QR-Code gesammelt, Belohnungen automatisch freigeschaltet.",
+    shortDef: "Die digitale Stempelkarte ersetzt Papier durch eine App-Lösung. Sammeln Sie Stempel per QR-Code und schalten Sie Belohnungen automatisch frei.",
     longDef: [
       {
         heading: "Was ist eine digitale Stempelkarte?",
@@ -196,8 +195,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   treueprogramm: {
     slug: "treueprogramm",
     term: "Treueprogramm",
-    shortDef:
-      "Ein Treueprogramm belohnt regelmäßige Kunden mit Vorteilen, mit dem Ziel, die Stammkundenbindung zu erhöhen.",
+    shortDef: "Ein Treueprogramm belohnt regelmäßige Kunden mit exklusiven Vorteilen, um die Stammkundenbindung zu stärken und die Wiederkaufrate nachhaltig zu steigern.",
     longDef: [
       {
         heading: "Was ist ein Treueprogramm?",

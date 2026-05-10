@@ -66,7 +66,7 @@ export default function KundenContent() {
               <span className="gradient-text">Stempelkarte verlieren.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl max-w-xl mx-auto leading-relaxed">
-              Mit der Stamped App können Gäste ihre Stempelkarte nie wieder verlieren. Wir bringen Ihre Lieblings-Stempelkarten direkt auf das Smartphone – sicher, digital und immer griffbereit.
+              Mit der Stamped App für digitale Stempelkarten können Gäste ihre Treuekarten nie wieder verlieren. Wir machen Kundenbindung einfach, digital und immer griffbereit.
             </p>
           </motion.div>
         </div>
@@ -114,7 +114,7 @@ export default function KundenContent() {
               In 3 Schritten startklar
             </span>
             <h2 id="how-it-works" className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05]">
-              So einfach funktioniert das Sammeln.
+              So einfach funktioniert das digitale Sammeln.
             </h2>
             <p className="mt-5 text-coffee-800/85 text-lg leading-relaxed">
               Kein Download. Kein Passwort. Kein Aufwand, von der Anmeldung bis zur ersten Belohnung.

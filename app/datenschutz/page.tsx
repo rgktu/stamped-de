@@ -3,8 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Datenschutz, Stamped",
-  description: "Datenschutzerklärung von Stamped. Erfahren Sie, wie wir mit Ihren Daten umgehen.",
+  title: "Datenschutz & DSGVO – Stamped App",
+  description: "Datenschutzerklärung der Stamped App. Hier finden Sie alle Informationen zur DSGVO-konformen Verarbeitung Ihrer Daten sowie zu Ihren Rechten als Nutzer.",
 };
 
 export default function DatenschutzPage() {
