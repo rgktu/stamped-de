@@ -44,7 +44,7 @@ export default function FinalCTA() {
           </h2>
 
           <p className="text-coffee-800/85 text-xl leading-relaxed max-w-xl mx-auto mb-12">
-            Keine Kreditkarte. Keine Verpflichtung. Testen Sie Stamped 5 Tage lang und überzeugen Sie sich selbst.
+            Testen Sie Stamped 5 Tage lang ohne Kreditkarte und ohne Verpflichtung, damit Sie die digitale Stempelkarte direkt im Alltag erleben können.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">

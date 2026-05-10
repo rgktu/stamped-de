@@ -348,7 +348,7 @@ export function QRCodeSheetScreen() {
         </div>
 
         <div className="px-5 mt-4 text-center">
-          <h2 className="text-[18px] font-extrabold text-stone-900 leading-tight">Beim Kauf vorzeigen</h2>
+          <div className="text-[18px] font-extrabold text-stone-900 leading-tight">Beim Kauf vorzeigen</div>
           <p className="text-[9px] text-stone-400 mt-1.5 leading-snug">
             Der Mitarbeiter scannt diesen Code, damit deine Stempel automatisch deinem Konto hinzugefügt werden.
           </p>

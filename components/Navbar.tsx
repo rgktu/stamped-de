@@ -131,7 +131,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 px-5 py-3 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-medium rounded-lg transition-all shadow-warm"
                 >
-                  Jetzt installieren →
+                  Stamped App installieren →
                 </Link>
               </div>
             </div>

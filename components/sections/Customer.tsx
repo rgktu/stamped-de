@@ -67,7 +67,7 @@ export default function Customer() {
               <span className="gradient-text">Stempelkarte vergessen.</span>
             </h2>
             <p className="text-coffee-800/85 text-lg leading-relaxed mb-10 max-w-md">
-              Ihre Gäste lieben Belohnungen. Aber sie hassen es, daran denken zu müssen. Stamped macht Kundenbindung so einfach wie eine Textnachricht.
+              Ihre Gäste lieben Belohnungen, möchten aber nicht an Papierkarten denken müssen, deshalb macht Stamped digitale Kundenbindung so einfach wie eine Textnachricht.
             </p>
 
             <div className="space-y-6 mb-10">
@@ -84,7 +84,7 @@ export default function Customer() {
                     {benefit.icon}
                   </div>
                   <div>
-                    <h3 className="text-coffee-950 font-semibold text-sm mb-1">{benefit.title}</h3>
+                    <div className="text-coffee-950 font-semibold text-sm mb-1">{benefit.title}</div>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">{benefit.desc}</p>
                   </div>
                 </motion.div>

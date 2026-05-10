@@ -56,7 +56,7 @@ export default function Testkunde() {
             </h2>
 
             <p className="text-coffee-700/80 text-lg leading-relaxed mb-8 max-w-lg">
-              Weil wir Stamped nicht nur <em className="not-italic font-semibold text-coffee-900">für</em> Gastronomie entwickeln, sondern <em className="not-italic font-semibold text-coffee-900">gemeinsam mit ihr</em>. Ihre Stimme prägt jede Funktion.
+              Weil wir Stamped nicht nur <em className="not-italic font-semibold text-coffee-900">für</em> Gastronomie entwickeln, sondern <em className="not-italic font-semibold text-coffee-900">gemeinsam mit ihr</em>, prägt Ihre Stimme jede Funktion vom QR-Code bis zur digitalen Stempelkarte.
             </p>
 
             <div className="space-y-5">
@@ -75,7 +75,7 @@ export default function Testkunde() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-coffee-900 font-semibold text-base mb-1">{perk.title}</h3>
+                    <div className="text-coffee-900 font-semibold text-base mb-1">{perk.title}</div>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">{perk.desc}</p>
                   </div>
                 </motion.div>
@@ -107,7 +107,7 @@ export default function Testkunde() {
                       <path d="M6 14l6 6 10-10" stroke="#FBF4E8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
-                  <h3 className="text-coffee-950 text-2xl font-bold mb-2">Willkommen an Bord.</h3>
+                  <div className="text-coffee-950 text-2xl font-bold mb-2">Willkommen an Bord.</div>
                   <p className="text-coffee-800/85 text-sm leading-relaxed max-w-sm mx-auto">
                     Wir melden uns persönlich innerhalb von 48 Stunden, und besprechen die nächsten Schritte mit Ihnen.
                   </p>
@@ -115,7 +115,7 @@ export default function Testkunde() {
               ) : (
                 <form onSubmit={handleSubmit}>
                   <div className="mb-6">
-                    <h3 className="text-coffee-950 text-2xl font-bold mb-2 tracking-tight">Testkunde werden.</h3>
+                    <div className="text-coffee-950 text-2xl font-bold mb-2 tracking-tight">Testkunde werden.</div>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">
                       Erzählen Sie uns kurz von Ihrem Gastronomiebetrieb, wir melden uns persönlich.
                     </p>

@@ -133,9 +133,9 @@ function CafeCentralDetailScreen() {
 
       {/* Title */}
       <div className="px-5 mt-3 text-center flex-shrink-0">
-        <h2 className="text-[16px] font-extrabold text-stone-900 leading-tight">
+        <div className="text-[16px] font-extrabold text-stone-900 leading-tight">
           Noch 2 Stempel bis zur Belohnung
-        </h2>
+        </div>
         <p className="text-[11px] text-stone-400 mt-1">Sammle 5 Stempel</p>
       </div>
 
@@ -287,7 +287,7 @@ export default function Solution() {
                     {benefit.icon}
                   </div>
                   <div>
-                    <h3 className="text-coffee-950 font-semibold text-sm mb-1">{benefit.title}</h3>
+                    <div className="text-coffee-950 font-semibold text-sm mb-1">{benefit.title}</div>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">{benefit.desc}</p>
                   </div>
                 </motion.div>

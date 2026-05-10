@@ -123,7 +123,7 @@ export default function Problem() {
                 {problem.icon}
               </div>
 
-              <h3 className="text-lg font-bold text-coffee-950 mb-2">{problem.title}</h3>
+              <div className="text-lg font-bold text-coffee-950 mb-2">{problem.title}</div>
               <p className="text-coffee-800/85 text-sm leading-relaxed">{problem.desc}</p>
             </motion.div>
           ))}

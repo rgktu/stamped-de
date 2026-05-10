@@ -178,6 +178,19 @@ const softwareAppLd = {
   ],
 };
 
+const siteNavigationLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Stamped App Hauptnavigation",
+  itemListElement: [
+    { "@type": "SiteNavigationElement", position: 1, name: "Kontakt", url: `${SITE.url}/kontakt` },
+    { "@type": "SiteNavigationElement", position: 2, name: "Kunden", url: `${SITE.url}/kunden` },
+    { "@type": "SiteNavigationElement", position: 3, name: "Gastronomie", url: `${SITE.url}/gastronomie` },
+    { "@type": "SiteNavigationElement", position: 4, name: "Digitale Stempelkarte", url: `${SITE.url}/stamped-app` },
+    { "@type": "SiteNavigationElement", position: 5, name: "Lösungen", url: `${SITE.url}/loesungen` },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -203,6 +216,12 @@ export default function RootLayout({
           type="application/ld+json"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppLd) }}
+        />
+        <Script
+          id="ld-site-navigation"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationLd) }}
         />
       </head>
       <body className={`${geist.variable} min-h-full flex flex-col antialiased`}>

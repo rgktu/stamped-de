@@ -20,7 +20,7 @@ const footerLinks = {
   Unternehmen: [
     { href: "/ueber-uns", label: "Über uns" },
     { href: "/blog", label: "Blog" },
-    { href: "/kontakt", label: "Kontakt" },
+    { href: "/kontakt", label: "Kontakt aufnehmen" },
   ],
   Rechtliches: [
     { href: "/datenschutz", label: "Datenschutz" },
@@ -51,9 +51,9 @@ export default function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([group, links]) => (
             <div key={group}>
-              <h2 className="text-coffee-700 text-xs font-bold uppercase tracking-widest mb-5">
+              <div className="text-coffee-700 text-xs font-bold uppercase tracking-widest mb-5">
                 {group}
-              </h2>
+              </div>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.href}>

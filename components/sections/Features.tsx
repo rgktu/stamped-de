@@ -128,7 +128,7 @@ export default function Features() {
             <span className="gradient-text">Nichts, was Sie nicht brauchen.</span>
           </h2>
           <p className="mt-5 text-coffee-800/80 text-lg max-w-xl mx-auto leading-relaxed">
-            Stamped ist durchdacht für den Gastronomiealltag, schnell, zuverlässig, schön.
+            Stamped ist für den Gastronomiealltag gemacht und verbindet digitale Stempelkarten, QR-Code-Scan, Kundenbindung und einfache Verwaltung in einem zuverlässigen System.
           </p>
         </motion.div>
 
@@ -200,9 +200,9 @@ function FeatureCard({
       <div className="w-10 h-10 rounded-xl bg-coffee-100 border border-coffee-200/80 flex items-center justify-center text-coffee-700 mb-5 group-hover:bg-coffee-200 group-hover:scale-110 transition-all duration-300">
         {feature.icon}
       </div>
-      <h3 className="text-coffee-950 font-semibold text-[0.9rem] mb-2 leading-snug">
+      <div className="text-coffee-950 font-semibold text-[0.9rem] mb-2 leading-snug">
         {feature.title}
-      </h3>
+      </div>
       <p className="text-coffee-800/85 text-sm leading-relaxed">{feature.desc}</p>
     </motion.div>
   );
