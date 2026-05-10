@@ -179,22 +179,27 @@ export function CombinedOnboardingScreen() {
 /* ──────────────────────────────────────────────────────────
    02, Entdecken Dashboard (improved: larger cards, modern placeholders)
    ────────────────────────────────────────────────────────── */
-export function EntdeckenDashboardScreen() {
+export function EntdeckenDashboardScreen({ large = false }: { large?: boolean } = {}) {
+  // Größere Variante (für PhoneFrame size="lg" / 380px) → atmet richtig
+  // Default-Variante bleibt kompakt für Kunden-Seite Step 2 (md / 340px)
+  const t = (sm: string, lg: string) => (large ? lg : sm);
   return (
-    <div className="absolute inset-0 top-[58px] pt-2 flex flex-col">
-      <div className="px-5 pt-1">
-        <div className="text-[11px] text-stone-400">Guten Morgen</div>
-        <h1 className="text-[26px] font-extrabold text-stone-900 leading-tight mt-0.5">Entdecken</h1>
+    <div className={`absolute inset-0 ${large ? "top-[64px]" : "top-[58px]"} pt-2 flex flex-col`}>
+      <div className={`${large ? "px-6" : "px-5"} pt-1`}>
+        <div className={`${t("text-[11px]", "text-[13px]")} text-stone-400`}>Guten Morgen</div>
+        <h1 className={`${t("text-[26px]", "text-[30px]")} font-extrabold text-stone-900 leading-tight mt-0.5`}>
+          Entdecken
+        </h1>
       </div>
 
-      <div className="px-5 mt-3.5 space-y-3.5 flex-1 overflow-hidden">
+      <div className={`${large ? "px-6 mt-4 space-y-4" : "px-5 mt-3.5 space-y-3.5"} flex-1 overflow-hidden`}>
         {/* Search */}
-        <div className="bg-stone-100 rounded-2xl px-4 py-3 flex items-center gap-2.5">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <div className={`bg-stone-100 rounded-2xl ${large ? "px-5 py-3.5" : "px-4 py-3"} flex items-center gap-2.5`}>
+          <svg width={large ? 16 : 14} height={large ? 16 : 14} viewBox="0 0 14 14" fill="none">
             <circle cx="6" cy="6" r="4" stroke="#A8A29E" strokeWidth="1.5" />
             <path d="M9 9l3.5 3.5" stroke="#A8A29E" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
-          <span className="text-[11px] text-stone-400 font-medium">Geschäft suchen…</span>
+          <span className={`${t("text-[11px]", "text-[13px]")} text-stone-400 font-medium`}>Geschäft suchen…</span>
         </div>
 
         {/* Filter chips */}
@@ -202,7 +207,7 @@ export function EntdeckenDashboardScreen() {
           {["Alle", "Café", "Bäckerei", "Restaurant"].map((label, i) => (
             <div
               key={label}
-              className={`px-3.5 py-1.5 rounded-full text-[10px] font-bold ${
+              className={`${large ? "px-4 py-2" : "px-3.5 py-1.5"} rounded-full ${t("text-[10px]", "text-[11.5px]")} font-bold ${
                 i === 0 ? "bg-coffee-700 text-white" : "bg-stone-100 text-stone-700"
               }`}
             >
@@ -213,23 +218,23 @@ export function EntdeckenDashboardScreen() {
 
         {/* Favoriten header */}
         <div className="flex items-center justify-between">
-          <span className="text-[13px] font-extrabold text-stone-900">Favoriten</span>
-          <span className="text-[10px] text-coffee-700 font-semibold">Alle anzeigen</span>
+          <span className={`${t("text-[13px]", "text-[15px]")} font-extrabold text-stone-900`}>Favoriten</span>
+          <span className={`${t("text-[10px]", "text-[11px]")} text-coffee-700 font-semibold`}>Alle anzeigen</span>
         </div>
 
         {/* Favoriten cards */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <FavoritePlaceholderCard kind="bakery" name="Bäckerei Schmidt" sub="Bäckerei · 0.5 km" />
-          <FavoritePlaceholderCard kind="cafe" name="Café Central" sub="Coffee Shop · 1.2 km" />
+        <div className={`grid grid-cols-2 ${large ? "gap-3" : "gap-2.5"}`}>
+          <FavoritePlaceholderCard kind="bakery" name="Bäckerei Schmidt" sub="Bäckerei · 0.5 km" large={large} />
+          <FavoritePlaceholderCard kind="cafe" name="Café Central" sub="Coffee Shop · 1.2 km" large={large} />
         </div>
 
         {/* In deiner Nähe header */}
-        <div className="text-[13px] font-extrabold text-stone-900">In deiner Nähe</div>
+        <div className={`${t("text-[13px]", "text-[15px]")} font-extrabold text-stone-900`}>In deiner Nähe</div>
 
         {/* Nearby items */}
-        <div className="space-y-2">
-          <NearbyItem kind="bakery" name="Bäckerei Schmidt" sub="Bäckerei · 0.5 km" />
-          <NearbyItem kind="cafe" name="Café Central" sub="Coffee Shop · 1.2 km" />
+        <div className={`${large ? "space-y-2.5" : "space-y-2"}`}>
+          <NearbyItem kind="bakery" name="Bäckerei Schmidt" sub="Bäckerei · 0.5 km" large={large} />
+          <NearbyItem kind="cafe" name="Café Central" sub="Coffee Shop · 1.2 km" large={large} />
         </div>
       </div>
 
@@ -242,39 +247,51 @@ function FavoritePlaceholderCard({
   kind,
   name,
   sub,
+  large,
 }: {
   kind: "bakery" | "cafe";
   name: string;
   sub: string;
+  large?: boolean;
 }) {
   return (
     <div>
-      <div className="relative h-[88px] rounded-xl overflow-hidden">
+      <div className={`relative ${large ? "h-[110px]" : "h-[88px]"} rounded-xl overflow-hidden`}>
         <PlaceholderArtwork kind={kind} />
-        <div className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-white shadow-sm flex items-center justify-center">
-          <svg width="11" height="11" viewBox="0 0 10 10" fill="#ef4444">
+        <div className={`absolute ${large ? "top-2 right-2 w-7 h-7" : "top-1.5 right-1.5 w-6 h-6"} rounded-full bg-white shadow-sm flex items-center justify-center`}>
+          <svg width={large ? 13 : 11} height={large ? 13 : 11} viewBox="0 0 10 10" fill="#ef4444">
             <path d="M5 1.5C3.5 0 1 1 1 3.2c0 2.3 4 5 4 5s4-2.7 4-5C9 1 6.5 0 5 1.5z" />
           </svg>
         </div>
       </div>
-      <div className="text-[11px] font-bold text-stone-900 mt-1.5 truncate">{name}</div>
-      <div className="text-[9px] text-stone-400">{sub}</div>
+      <div className={`${large ? "text-[13px]" : "text-[11px]"} font-bold text-stone-900 mt-2 truncate`}>{name}</div>
+      <div className={`${large ? "text-[10.5px]" : "text-[9px]"} text-stone-400`}>{sub}</div>
     </div>
   );
 }
 
-function NearbyItem({ kind, name, sub }: { kind: "bakery" | "cafe"; name: string; sub: string }) {
+function NearbyItem({
+  kind,
+  name,
+  sub,
+  large,
+}: {
+  kind: "bakery" | "cafe";
+  name: string;
+  sub: string;
+  large?: boolean;
+}) {
   return (
-    <div className="bg-white rounded-2xl border border-stone-100 p-2 flex items-center gap-2.5 shadow-sm">
-      <div className="w-11 h-11 rounded-xl overflow-hidden flex-shrink-0">
+    <div className={`bg-white rounded-2xl border border-stone-100 ${large ? "p-2.5 gap-3" : "p-2 gap-2.5"} flex items-center shadow-sm`}>
+      <div className={`${large ? "w-13 h-13" : "w-11 h-11"} rounded-xl overflow-hidden flex-shrink-0`} style={large ? { width: 52, height: 52 } : undefined}>
         <PlaceholderArtwork kind={kind} />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-[11px] font-bold text-stone-900 truncate">{name}</div>
-        <div className="text-[9px] text-stone-400">{sub}</div>
+        <div className={`${large ? "text-[13px]" : "text-[11px]"} font-bold text-stone-900 truncate`}>{name}</div>
+        <div className={`${large ? "text-[10.5px]" : "text-[9px]"} text-stone-400`}>{sub}</div>
       </div>
-      <div className="w-6 h-6 rounded-full bg-white border border-stone-100 flex items-center justify-center flex-shrink-0">
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="#ef4444">
+      <div className={`${large ? "w-7 h-7" : "w-6 h-6"} rounded-full bg-white border border-stone-100 flex items-center justify-center flex-shrink-0`}>
+        <svg width={large ? 12 : 10} height={large ? 12 : 10} viewBox="0 0 10 10" fill="#ef4444">
           <path d="M5 1.5C3.5 0 1 1 1 3.2c0 2.3 4 5 4 5s4-2.7 4-5C9 1 6.5 0 5 1.5z" />
         </svg>
       </div>

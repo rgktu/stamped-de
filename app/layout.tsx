@@ -59,6 +59,13 @@ export const metadata: Metadata = {
       "de-DE": "/",
     },
   },
+
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/logo.png",
+  },
+
   openGraph: {
     type: "website",
     locale: "de_DE",
@@ -69,20 +76,22 @@ export const metadata: Metadata = {
       "Mit der Stamped App ersetzen Cafés, Restaurants, Bäckereien und kleine Betriebe Papierstempelkarten durch eine moderne digitale Lösung. Mehr Stammgäste, weniger Aufwand.",
     images: [
       {
-        url: SITE.ogImage,
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Stamped App, Digitale Stempelkarte für die Gastronomie",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
     title: "Stamped App, Digitale Stempelkarten für die Gastronomie",
     description:
       "Stempel sammeln per QR-Code. Belohnungen freischalten. Stammgäste gewinnen.",
-    images: [SITE.twitterImage],
+    images: ["/og-image.png"],
   },
+
   robots: {
     index: true,
     follow: true,
@@ -95,11 +104,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   verification: {
-    // TODO: paste tokens once Search Console / Bing properties are verified
     // google: "PASTE_GOOGLE_TOKEN",
     // other: { "msvalidate.01": "PASTE_BING_TOKEN" },
   },
+
   formatDetection: { email: false, address: false, telephone: false },
 };
 
@@ -109,11 +119,6 @@ export const viewport: Viewport = {
   themeColor: "#5B3A29",
 };
 
-/* ──────────────────────────────────────────────────────────
-   Site-wide JSON-LD: Organization + WebSite + SoftwareApp
-   Page-specific schemas (Breadcrumb, FAQ, Article, Service)
-   are emitted from the respective pages via components/seo/JsonLd.
-   ────────────────────────────────────────────────────────── */
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -156,6 +161,7 @@ const softwareAppLd = {
   description:
     "Die Stamped App ist die digitale Stempelkarte für Cafés, Restaurants, Bäckereien, Friseure und kleine Betriebe. Stempel sammeln per QR-Code, Belohnungen freischalten, Stammkunden gewinnen.",
   url: SITE.url,
+  image: `${SITE.url}/og-image.png`,
   offers: {
     "@type": "Offer",
     price: "0",
