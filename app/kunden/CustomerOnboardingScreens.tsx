@@ -187,9 +187,9 @@ export function EntdeckenDashboardScreen({ large = false }: { large?: boolean } 
     <div className={`absolute inset-0 ${large ? "top-[64px]" : "top-[58px]"} pt-2 flex flex-col`}>
       <div className={`${large ? "px-6" : "px-5"} pt-1`}>
         <div className={`${t("text-[11px]", "text-[13px]")} text-stone-400`}>Guten Morgen</div>
-        <h1 className={`${t("text-[26px]", "text-[30px]")} font-extrabold text-stone-900 leading-tight mt-0.5`}>
+        <div className={`${t("text-[26px]", "text-[30px]")} font-extrabold text-stone-900 leading-tight mt-0.5`}>
           Entdecken
-        </h1>
+        </div>
       </div>
 
       <div className={`${large ? "px-6 mt-4 space-y-4" : "px-5 mt-3.5 space-y-3.5"} flex-1 overflow-hidden`}>

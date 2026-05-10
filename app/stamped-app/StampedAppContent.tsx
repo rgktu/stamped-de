@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AppPreview from "@/components/sections/AppPreview";
@@ -194,4 +193,3 @@ export default function StampedAppContent() {
     </>
   );
 }
-

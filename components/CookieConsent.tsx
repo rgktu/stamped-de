@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const FallingStampCard = ({ delay = 0, x = 0 }) => (
@@ -44,25 +44,27 @@ export default function CookieConsent() {
     marketing: false,
   });
 
-  useEffect(() => {
-    const consent = localStorage.getItem("cookieConsent");
-    if (!consent) {
-      setShowBanner(true);
-    } else {
-      const savedPreferences = JSON.parse(consent);
-      setPreferences(savedPreferences);
-      loadCookies(savedPreferences);
-    }
-  }, []);
-
-  const loadCookies = (prefs: typeof preferences) => {
+  const loadCookies = useCallback((prefs: typeof preferences) => {
     if (prefs.analytics) {
       // Google Analytics laden
     }
     if (prefs.marketing) {
       // Facebook Pixel laden
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    const consent = localStorage.getItem("cookieConsent");
+    queueMicrotask(() => {
+      if (!consent) {
+        setShowBanner(true);
+      } else {
+        const savedPreferences = JSON.parse(consent);
+        setPreferences(savedPreferences);
+        loadCookies(savedPreferences);
+      }
+    });
+  }, [loadCookies]);
 
   const handleAcceptAll = () => {
     const allPreferences = { necessary: true, analytics: true, marketing: true };

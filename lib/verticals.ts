@@ -150,7 +150,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Bäckereien & Konditoreien",
     subhead:
       "Belohne Frühstücks-Stammkunden, aktiviere Wochenend-Aktionen, behalte den Überblick — alles in einer App.",
-    metaDescription: "Digitale Stempelkarte für Bäckereien: Brötchen-Stempelkarte, Kaffee-Treueprogramm, Wochenend-Aktionen. Stamped App ohne Hardware. Jetzt kostenlos testen.",
+    metaDescription: "Die digitale Stempelkarte für Bäckereien & Konditoreien. Steigern Sie Ihren Umsatz mit Brötchen-Treuekarten und automatischen Push-Aktionen ohne extra Hardware.",
     keywords: [
       "Stempelkarte Bäckerei",
       "Bäckerei App",
@@ -205,7 +205,7 @@ export const VERTICALS: Record<string, Vertical> = {
     eyebrow: "Für Friseure & Barbershops",
     subhead:
       "Aus Walk-Ins werden Stammkunden — mit der digitalen Kundenkarte für Friseursalons und Barbershops.",
-    metaDescription: "Stamped App: Die Kundenkarten App für Friseure & Barbershops. Digitale Stempelkarte, Belohnungen (z.B. 10. Schnitt gratis), automatische Erinnerungen. Jetzt testen.",
+    metaDescription: "Kundenbindung für Friseure & Barbershops: Digitale Kundenkarte mit Termin-Erinnerung per Push und automatischen Belohnungen für Ihre Stammkunden.",
     keywords: [
       "Kundenkarten App Friseur",
       "Barbershop App",

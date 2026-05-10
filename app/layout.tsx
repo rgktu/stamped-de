@@ -53,6 +53,10 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   category: "business",
   alternates: {
+    canonical: "/",
+    languages: {
+      "de-DE": "/",
+    },
   },
 
   icons: {
@@ -123,7 +127,6 @@ const organizationLd = {
   logo: `${SITE.url}/logo.png`,
   description:
     "Stamped ist die digitale Stempelkarten-App für Gastronomie und kleine Betriebe, moderne Kundenbindung per QR-Code.",
-  sameAs: [SITE.socials.linkedin, SITE.socials.instagram],
   contactPoint: {
     "@type": "ContactPoint",
     email: SITE.contactEmail,
@@ -140,11 +143,6 @@ const websiteLd = {
   alternateName: ["Stamped", "Stampedapp"],
   url: SITE.url,
   inLanguage: "de-DE",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${SITE.url}/?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 };
 
 const softwareAppLd = {

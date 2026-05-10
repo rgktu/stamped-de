@@ -68,12 +68,12 @@ export default function StandortePage() {
                     <div className="text-coffee-700 text-xs font-bold uppercase tracking-widest mb-3">
                       {c.region}
                     </div>
-                    <h2 className="text-coffee-950 text-2xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
+                    <h3 className="text-coffee-950 text-2xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
                       {c.name}
-                    </h2>
+                    </h3>
                     <p className="text-coffee-700/85 text-sm mb-4">{c.popHint}</p>
                     <span className="inline-flex items-center gap-1.5 text-coffee-800 text-sm font-bold group-hover:translate-x-1 transition-transform">
-                      Stamped in {c.shortName ?? c.name}
+                      Digitale Stempelkarte in {c.shortName ?? c.name} nutzen
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                         <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>

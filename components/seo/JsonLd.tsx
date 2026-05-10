@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { SITE } from "@/lib/seo";
 
 /* ──────────────────────────────────────────────────────────
@@ -8,10 +7,9 @@ import { SITE } from "@/lib/seo";
 
 function Ld({ id, data }: { id: string; data: Record<string, unknown> }) {
   return (
-    <Script
+    <script
       id={id}
       type="application/ld+json"
-      strategy="beforeInteractive"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );

@@ -7,6 +7,7 @@ import { POSTS } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://stampedapp.de';
+  type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
   // Primäre Seiten
   const mainPages = [
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((page) => ({
     url: `${baseUrl}${page.url}`,
     lastModified: new Date(),
-    changeFrequency: page.changeFrequency as any,
+    changeFrequency: page.changeFrequency as ChangeFrequency,
     priority: page.priority,
   }));
 

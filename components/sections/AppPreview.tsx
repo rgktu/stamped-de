@@ -28,9 +28,9 @@ function LoginScreen() {
         </div>
 
         <div className="text-center mb-6">
-          <h1 className="text-[22px] font-extrabold text-stone-900 leading-tight mb-2">
+          <div className="text-[22px] font-extrabold text-stone-900 leading-tight mb-2">
             Sammle Stempel,<br />erhalte Rabatte
-          </h1>
+          </div>
           <p className="text-[12px] text-stone-500 leading-relaxed">
             Deine digitale Stempelkarte für lokale Lieblingsorte.
           </p>

@@ -64,9 +64,9 @@ export function PlanSelectionScreen() {
       <div className="mb-2">
         <BackArrow />
       </div>
-      <h1 className="text-[26px] font-extrabold text-stone-900 leading-tight tracking-tight">
+      <div className="text-[26px] font-extrabold text-stone-900 leading-tight tracking-tight">
         Wählen Sie Ihr Abo
-      </h1>
+      </div>
       <p className="text-[11px] text-stone-400 mt-1 mb-3 leading-snug">
         Finden Sie das passende Paket für Ihr Unternehmen.
       </p>
@@ -171,9 +171,9 @@ export function BusinessInfoScreen() {
       <StepHeader step={2} />
 
       <div className="px-5 pt-4 flex-1 overflow-hidden">
-        <h1 className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
+        <div className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
           Erzählen Sie uns von Ihrem Geschäft
-        </h1>
+        </div>
         <p className="text-[10px] text-stone-400 mt-1.5 mb-3 leading-snug">
           Dies hilft uns, Ihr Profil optimal auf Ihre Bedürfnisse und Ihr Handwerk abzustimmen.
         </p>
@@ -245,9 +245,9 @@ export function LegalInfoScreen() {
       <StepHeader step={3} />
 
       <div className="px-5 pt-4 flex-1 overflow-hidden">
-        <h1 className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
+        <div className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
           Rechtliche Informatio…
-        </h1>
+        </div>
         <p className="text-[10px] text-stone-400 mt-1.5 mb-3 leading-snug">
           Diese Angaben sind für die Rechnungsstellung und Verifizierung zwingend erforderlich.
         </p>
@@ -319,9 +319,9 @@ export function DocumentUploadScreen() {
       <StepHeader step={4} />
 
       <div className="px-5 pt-4 flex-1 overflow-hidden">
-        <h1 className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
+        <div className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
           Dokumente hochladen
-        </h1>
+        </div>
         <p className="text-[10px] text-stone-400 mt-1.5 mb-4 leading-snug">
           Laden Sie Ihre Gewerbeanmeldung oder Arbeitserlaubnis hoch, um Ihr Geschäft zu verifizieren.
         </p>
@@ -378,9 +378,9 @@ export function BankAccountScreen() {
       <StepHeader step={5} />
 
       <div className="px-5 pt-4 flex-1 overflow-hidden">
-        <h1 className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
+        <div className="text-[20px] font-extrabold text-stone-900 leading-tight tracking-tight">
           Bankverbindung
-        </h1>
+        </div>
         <p className="text-[10px] text-stone-400 mt-1.5 mb-4 leading-snug">
           Hinterlegen Sie Ihr Geschäftskonto für die monatliche Abrechnung.
         </p>
@@ -433,9 +433,9 @@ export function ReviewScreen() {
       <StepHeader step={6} />
 
       <div className="px-5 pt-4 flex-1 overflow-hidden">
-        <h1 className="text-[22px] font-extrabold text-stone-900 leading-tight tracking-tight">
+        <div className="text-[22px] font-extrabold text-stone-900 leading-tight tracking-tight">
           Daten prüfen
-        </h1>
+        </div>
         <p className="text-[10px] text-stone-400 mt-1.5 mb-3 leading-snug">
           Bitte kontrollieren Sie Ihre Angaben ein letztes Mal, bevor Sie die Registrierung abschließen.
         </p>

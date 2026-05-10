@@ -13,19 +13,24 @@ import Testkunde from "@/components/sections/Testkunde";
 import Testimonials from "@/components/sections/Testimonials";
 import FinalCTA from "@/components/sections/FinalCTA";
 import { FaqLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Stamped App, Digitale Stempelkarte für die Gastronomie",
-  description: "Digitale Stempelkarten für Cafés, Restaurants & lokale Businesses. Kundenbindung per QR-Code und Loyalty mit der Stamped App.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Stamped App, Digitale Stempelkarte für die Gastronomie",
-    description:
-      "Digitale Stempelkarten für Cafés, Restaurants & lokale Businesses. Kundenbindung per QR-Code und Loyalty mit der Stamped App.",
-    url: "/",
-    type: "website",
-  },
-};
+  description: "Digitale Stempelkarten für Cafés, Restaurants & lokale Businesses. Kundenbindung per QR-Code, Belohnungen und Loyalty mit der Stamped App.",
+  path: "/",
+  keywords: [
+    "Stamped App",
+    "digitale Stempelkarte",
+    "digitale Stempelkarten Gastronomie",
+    "Kundenbindung Gastronomie",
+    "Stempelkarte App",
+    "QR-Code Stempelkarte",
+    "Loyalty App",
+    "Treueprogramm Restaurant",
+    "Kundenkarten App",
+  ],
+});
 
 const homepageFaqs = [
   {
@@ -65,7 +70,7 @@ export default function Startseite() {
     <>
       <FaqLd faqs={homepageFaqs} />
       <Navbar />
-      <main>
+      <div>
         <Hero />
         <Partners />
         <Problem />
@@ -77,7 +82,7 @@ export default function Startseite() {
         <Testkunde />
         <Testimonials />
         <FinalCTA />
-      </main>
+      </div>
       <Footer />
     </>
   );

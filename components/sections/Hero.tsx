@@ -157,7 +157,7 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.25 }}
               className="text-lg md:text-xl text-coffee-800/85 max-w-lg mb-10 leading-relaxed"
             >
-              Stamped ersetzt altmodische Stempelkarten durch ein modernes digitales Kundenbindungssystem, speziell für die Gastronomie.
+              Stamped ersetzt Papier-Stempelkarten durch ein modernes digitales Kundenbindungssystem: weniger Papier, mehr Zukunft für Cafés, Restaurants und lokale Lieblingsorte.
             </motion.p>
 
             <motion.div

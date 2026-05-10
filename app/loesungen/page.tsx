@@ -70,9 +70,9 @@ export default function LoesungenPage() {
                   <span className="inline-block px-3 py-1 rounded-full bg-coffee-100 text-coffee-800 text-[10px] font-bold uppercase tracking-widest mb-4">
                     {v.useCaseLabel}
                   </span>
-                  <h2 className="text-coffee-950 text-xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
+                  <h3 className="text-coffee-950 text-xl font-bold mb-2 leading-tight group-hover:gradient-text transition-all">
                     {v.eyebrow}
-                  </h2>
+                  </h3>
                   <p className="text-coffee-800/85 text-sm leading-relaxed mb-5">{v.subhead}</p>
                   <span className="inline-flex items-center gap-1.5 text-coffee-800 text-sm font-bold group-hover:translate-x-1 transition-transform">
                     Branchenlösung für {v.useCaseLabel} ansehen

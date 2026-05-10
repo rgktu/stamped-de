@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { SITE } from "@/lib/seo";
 
 /**
@@ -34,10 +33,9 @@ export function LocalBusinessLd({
     parentOrganization: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
   };
   return (
-    <Script
+    <script
       id={`ld-localbusiness-${city.toLowerCase()}`}
       type="application/ld+json"
-      strategy="beforeInteractive"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );
@@ -67,10 +65,9 @@ export function DefinedTermLd({
     },
   };
   return (
-    <Script
+    <script
       id={`ld-definedterm-${term.toLowerCase().replace(/\s+/g, "-")}`}
       type="application/ld+json"
-      strategy="beforeInteractive"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );

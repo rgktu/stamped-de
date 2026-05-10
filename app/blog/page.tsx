@@ -51,7 +51,7 @@ export default function BlogPage() {
               <span className="gradient-text">digitalen Kundenbindung.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Wir bieten Ihnen hier aktuelle Insights sowie fundierte Praxis-Tipps, detaillierte Tutorials und erprobte Strategien für die erfolgreiche digitale Kundenbindung, die speziell auf die Bedürfnisse von inhabergeführten Cafés, Restaurants und kleinen lokalen Betrieben zugeschnitten sind.
+              Wir bieten Ihnen auf unserem Experten-Blog regelmäßig aktuelle Insights sowie fundierte Praxis-Tipps, detaillierte Tutorials und erprobte Strategien für eine erfolgreiche digitale Kundenbindung, die speziell auf die individuellen Bedürfnisse von inhabergeführten Cafés, Restaurants und kleinen lokalen Betrieben im deutschsprachigen Raum zugeschnitten sind.
             </p>
           </div>
         </section>
