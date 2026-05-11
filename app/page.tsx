@@ -13,12 +13,12 @@ import Customer from "@/components/sections/Customer";
 import Testkunde from "@/components/sections/Testkunde";
 import Testimonials from "@/components/sections/Testimonials";
 import FinalCTA from "@/components/sections/FinalCTA";
-import { FaqLd } from "@/components/seo/JsonLd";
+import { FaqLd, WebPageLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Stamped App, Digitale Stempelkarte für die Gastronomie",
-  description: "Digitale Stempelkarten für Cafés, Restaurants & lokale Businesses. Kundenbindung per QR-Code, Belohnungen und Loyalty mit der Stamped App.",
+  title: "Stamped App, Digitale Stempelkarten & Online-Stempelkarten",
+  description: "Stamped App ist die Startseite für digitale Stempelkarten, Online-Stempelkarten und Kundenbindung per QR-Code für Cafés, Restaurants und lokale Betriebe.",
   path: "/",
   keywords: [
     "Stamped App",
@@ -69,6 +69,11 @@ const homepageFaqs = [
 export default function Startseite() {
   return (
     <>
+      <WebPageLd
+        name="Stamped App Startseite"
+        description="Startseite der Stamped App für digitale Stempelkarten, Online-Stempelkarten und Kundenbindung per QR-Code."
+        url="/"
+      />
       <FaqLd faqs={homepageFaqs} />
       <Navbar />
       <div>

@@ -12,10 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Primäre Seiten
   const mainPages = [
     { url: '', changeFrequency: 'daily', priority: 1.0 },
-    { url: '/kunden', changeFrequency: 'weekly', priority: 0.8 },
+    { url: '/kunden', changeFrequency: 'weekly', priority: 0.85 },
     { url: '/gastronomie', changeFrequency: 'weekly', priority: 0.9 },
-    { url: '/kontakt', changeFrequency: 'monthly', priority: 0.7 },
-    { url: '/stamped-app', changeFrequency: 'monthly', priority: 0.7 },
+    { url: '/kontakt', changeFrequency: 'monthly', priority: 0.8 },
+    { url: '/stamped-app', changeFrequency: 'monthly', priority: 0.55 },
     { url: '/loesungen', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/standorte', changeFrequency: 'weekly', priority: 0.8 },
     { url: '/vergleich', changeFrequency: 'weekly', priority: 0.8 },

@@ -60,10 +60,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
       { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/favicon-48.png",
+    shortcut: "/favicon.ico",
     apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
@@ -127,7 +128,7 @@ const organizationLd = {
   name: SITE.legalName,
   alternateName: ["Stamped App", "Stampedapp"],
   url: SITE.url,
-  logo: `${SITE.url}/logo.png`,
+  logo: `${SITE.url}/icon-512.png`,
   description:
     "Stamped ist die digitale Stempelkarten-App für Gastronomie und kleine Betriebe, moderne Kundenbindung per QR-Code.",
   sameAs: [SITE.socials.instagram, SITE.socials.tiktok, SITE.socials.youtube],
@@ -144,7 +145,7 @@ const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: SITE.name,
-  alternateName: ["Stamped", "Stampedapp"],
+  alternateName: ["Stamped", "Stampedapp", "Stamped App Startseite"],
   url: SITE.url,
   inLanguage: "de-DE",
 };
@@ -187,11 +188,11 @@ const siteNavigationLd = {
   "@type": "ItemList",
   name: "Stamped App Hauptnavigation",
   itemListElement: [
-    { "@type": "SiteNavigationElement", position: 1, name: "Kontakt", url: `${SITE.url}/kontakt` },
-    { "@type": "SiteNavigationElement", position: 2, name: "Kunden", url: `${SITE.url}/kunden` },
-    { "@type": "SiteNavigationElement", position: 3, name: "Gastronomie", url: `${SITE.url}/gastronomie` },
-    { "@type": "SiteNavigationElement", position: 4, name: "Digitale Stempelkarte", url: `${SITE.url}/stamped-app` },
-    { "@type": "SiteNavigationElement", position: 5, name: "Lösungen", url: `${SITE.url}/loesungen` },
+    { "@type": "SiteNavigationElement", position: 1, name: "Startseite", url: SITE.url },
+    { "@type": "SiteNavigationElement", position: 2, name: "Kontakt", url: `${SITE.url}/kontakt` },
+    { "@type": "SiteNavigationElement", position: 3, name: "Kunden", url: `${SITE.url}/kunden` },
+    { "@type": "SiteNavigationElement", position: 4, name: "Gastronomie", url: `${SITE.url}/gastronomie` },
+    { "@type": "SiteNavigationElement", position: 5, name: "Stamped App", url: `${SITE.url}/stamped-app` },
   ],
 };
 
