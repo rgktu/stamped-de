@@ -13,8 +13,8 @@ export const SITE = {
   defaultLocale: "de-DE",
   contactEmail: "hallo@stampedapp.de",
   socials: {
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
+    instagram: "https://www.instagram.com/stampedapp_official/",
+    youtube: "https://www.youtube.com/@Stamped-app",
   },
   ogImage: "/og-image.png",
   twitterImage: "/og-image.png",

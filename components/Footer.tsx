@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { SITE } from "@/lib/seo";
 
 const footerLinks = {
   Produkt: [
@@ -22,6 +23,10 @@ const footerLinks = {
     { href: "/presse", label: "Presse & Links" },
     { href: "/blog", label: "Blog" },
     { href: "/kontakt", label: "Kontakt aufnehmen" },
+  ],
+  Social: [
+    { href: SITE.socials.instagram, label: "Instagram" },
+    { href: SITE.socials.youtube, label: "YouTube" },
   ],
   Rechtliches: [
     { href: "/datenschutz", label: "Datenschutz" },
@@ -60,6 +65,8 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="text-coffee-800/90 hover:text-coffee-950 text-sm transition-colors duration-200 font-medium"
                     >
                       {link.label}

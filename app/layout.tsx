@@ -130,6 +130,7 @@ const organizationLd = {
   logo: `${SITE.url}/logo.png`,
   description:
     "Stamped ist die digitale Stempelkarten-App für Gastronomie und kleine Betriebe, moderne Kundenbindung per QR-Code.",
+  sameAs: [SITE.socials.instagram, SITE.socials.youtube],
   contactPoint: {
     "@type": "ContactPoint",
     email: SITE.contactEmail,

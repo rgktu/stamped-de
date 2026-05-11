@@ -57,6 +57,21 @@ const linkTargets = [
   },
 ];
 
+const backlinkSnippets = [
+  {
+    title: "Partner-Hinweis",
+    code: `<a href="${SITE.url}" title="Stamped App, digitale Stempelkarte">Digitale Stempelkarte mit Stamped</a>`,
+  },
+  {
+    title: "Gastronomie-Software",
+    code: `<a href="${SITE.url}/gastronomie" title="Digitale Stempelkarte für Gastronomie">Digitale Stempelkarte für Gastronomie</a>`,
+  },
+  {
+    title: "Presse/Verzeichnis",
+    code: `<a href="${SITE.url}/presse" title="Presseinformationen zur Stamped App">Stamped App Presseinformationen</a>`,
+  },
+];
+
 export default function PressePage() {
   return (
     <>
@@ -141,6 +156,28 @@ export default function PressePage() {
                     <div className="text-coffee-800/85 text-sm leading-relaxed">{target.text}</div>
                     <div className="text-coffee-700 text-xs font-semibold mt-3">{SITE.url}{target.href === "/" ? "" : target.href}</div>
                   </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-6xl mx-auto px-6 lg:px-8 mt-6">
+            <div className="p-7 rounded-3xl bg-cream-50 border border-coffee-200/70 shadow-warm">
+              <h2 className="text-2xl font-bold text-coffee-950 mb-4">Backlink-Kit</h2>
+              <p className="text-coffee-800/85 text-sm leading-relaxed mb-6">
+                Diese kurzen HTML-Snippets sind für Partnerseiten, Kundenwebsites, Branchenverzeichnisse und Presseprofile gedacht. Jeder Link sollte freiwillig, passend zum Inhalt und nicht gekauft sein.
+              </p>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {backlinkSnippets.map((snippet) => (
+                  <div
+                    key={snippet.title}
+                    className="rounded-2xl border border-coffee-200/70 bg-cream-100/60 p-5"
+                  >
+                    <div className="text-coffee-950 font-bold mb-3">{snippet.title}</div>
+                    <code className="block text-xs leading-relaxed text-coffee-800/90 bg-cream-50 border border-coffee-200/70 rounded-xl p-4 whitespace-pre-wrap break-words">
+                      {snippet.code}
+                    </code>
+                  </div>
                 ))}
               </div>
             </div>
