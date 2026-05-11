@@ -7,6 +7,7 @@ import Problem from "@/components/sections/Problem";
 import Solution from "@/components/sections/Solution";
 import Features from "@/components/sections/Features";
 import AppPreview from "@/components/sections/AppPreview";
+import SocialMedia from "@/components/sections/SocialMedia";
 import Restaurant from "@/components/sections/Restaurant";
 import Customer from "@/components/sections/Customer";
 import Testkunde from "@/components/sections/Testkunde";
@@ -77,6 +78,7 @@ export default function Startseite() {
         <Solution />
         <Features />
         <AppPreview />
+        <SocialMedia />
         <Restaurant />
         <Customer />
         <Testkunde />

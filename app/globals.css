@@ -121,6 +121,11 @@ body {
   50% { transform: scale(1.06); }
 }
 
+@keyframes social-phone-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
 @keyframes stat-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -162,6 +167,10 @@ body {
 
 .animate-count-pulse {
   animation: count-pulse 2.4s ease-in-out infinite;
+}
+
+.social-phone-float {
+  animation: social-phone-float 6.5s ease-in-out infinite;
 }
 
 .phone-frame-sharp,

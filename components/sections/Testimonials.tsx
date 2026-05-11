@@ -1,49 +1,101 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
-const testimonials = [
+const videos = [
   {
-    quote: "Seit wir Stamped einsetzen, kommen unsere Stammgäste spürbar häufiger zurück. Die Einrichtung war in zehn Minuten erledigt, das hätte ich nie erwartet.",
-    name: "Maria S.",
-    role: "Inhaberin",
-    company: "Café Rosé, München",
-    initials: "MS",
-    rating: 5,
+    title: "UNDERDOGS",
+    person: "UNDERDOGS Chef",
+    label: "Adolf-Miersch-Straße 88, 60528 Frankfurt am Main-Niederrad",
+    accent: "from-coffee-700 via-coffee-500 to-cream-300",
   },
   {
-    quote: "Unsere Kunden fragen uns jetzt aktiv nach der Stempelkarte. Das passierte mit dem alten Papier nie. Stamped hat unsere Kundenbindung auf ein neues Level gehoben.",
-    name: "Thomas K.",
-    role: "Geschäftsführer",
-    company: "Bäckerei Goldkorn, Hamburg",
-    initials: "TK",
-    rating: 5,
+    title: "COUP BURGER",
+    person: "COUP BURGER Chef",
+    label: "Rheinlandstraße 3, 60529 Frankfurt am Main-Schwanheim",
+    accent: "from-[#7A5238] via-[#D1AE89] to-[#FBF4E8]",
   },
   {
-    quote: "Endlich keine verlorenen Stempelkarten mehr. Unsere Gäste lieben die einfache App, und wir lieben die Einblicke ins Kaufverhalten. Absolut empfehlenswert.",
-    name: "Julia M.",
-    role: "Restaurantleiterin",
-    company: "Bistro Harmonie, Berlin",
-    initials: "JM",
-    rating: 5,
+    title: "MA'LOA",
+    person: "MA'LOA Chef",
+    label: "Bahnhof Frankfurt (Main) Niederrad, 60528 Frankfurt am Main",
+    accent: "from-coffee-950 via-coffee-700 to-coffee-300",
+  },
+  {
+    title: "LEAFAH",
+    person: "LEAFAH Mitarbeiter",
+    label: "Bruchfeldstraße 29, 60528 Frankfurt am Main-Niederrad",
+    accent: "from-[#9C6B45] via-[#F2E4D2] to-[#5B3A29]",
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
+const DURATION = 72;
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] } },
+const slideVariants = {
+  enter: (swipeDirection: number) => ({
+    opacity: 0,
+    scale: 0.94,
+    x: swipeDirection > 0 ? 180 : -180,
+  }),
+  center: {
+    opacity: 1,
+    scale: 1,
+    x: 0,
+  },
+  exit: (swipeDirection: number) => ({
+    opacity: 0,
+    scale: 0.94,
+    x: swipeDirection > 0 ? -180 : 180,
+  }),
 };
 
 export default function Testimonials() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+  const [time, setTime] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const current = videos[active];
+  const previous = videos[(active - 1 + videos.length) % videos.length];
+  const next = videos[(active + 1) % videos.length];
+
+  useEffect(() => {
+    if (!playing) return;
+
+    const interval = window.setInterval(() => {
+      setTime((value) => {
+        if (value >= DURATION) {
+          setDirection(1);
+          setActive((index) => (index + 1) % videos.length);
+          return 0;
+        }
+        return value + 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, [playing]);
+
+  const goTo = (index: number, nextDirection: number) => {
+    if (index === active) return;
+    setDirection(nextDirection);
+    setActive((index + videos.length) % videos.length);
+    setTime(0);
+    setPlaying(true);
+  };
+
+  const seek = (seconds: number) => {
+    setTime((value) => Math.min(DURATION, Math.max(0, value + seconds)));
+  };
+
   return (
-    <section className="py-28 bg-cream-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
+    <section className="relative py-28 bg-cream-100 overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(91,58,41,1) 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[420px] bg-coffee-300/25 rounded-full blur-[130px]" />
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,71 +107,167 @@ export default function Testimonials() {
             Kundenstimmen
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">
-            Was unsere Kunden sagen.
+            Echte Stimmen. Als Video.
           </h2>
-          <div className="flex items-center justify-center gap-1 mt-4">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <svg key={i} width="18" height="18" viewBox="0 0 18 18" fill="#9C6B45">
-                <path d="M9 1.5l2 4 4.5.7-3.2 3.1.8 4.5L9 12l-4.1 2.2.8-4.5L2.5 6.2l4.5-.7L9 1.5z" />
-              </svg>
-            ))}
-            <span className="ml-2 text-coffee-700/60 text-sm">5,0 · Echte Erfahrungen</span>
+          <p className="mt-5 text-coffee-800/85 text-lg max-w-xl mx-auto leading-relaxed">
+            Vier 16:9 Video-Platzhalter für Kundenfeedback. Sobald deine Videos da sind, ersetzen wir nur noch die Quellen.
+          </p>
+        </motion.div>
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="hidden lg:block pointer-events-none absolute -left-6 top-[44%] w-[38%] -translate-y-1/2 opacity-35 blur-md">
+            <VideoCard video={previous} preview />
           </div>
-        </motion.div>
+          <div className="hidden lg:block pointer-events-none absolute -right-6 top-[44%] w-[38%] -translate-y-1/2 opacity-35 blur-md">
+            <VideoCard video={next} preview />
+          </div>
 
-        {/* Cards */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {testimonials.map((testimonial, i) => (
+          <button
+            onClick={() => goTo(active - 1, -1)}
+            className="absolute left-1 md:left-3 lg:-left-2 xl:-left-8 top-[44%] z-20 w-14 h-14 md:w-16 md:h-16 -translate-y-1/2 rounded-full bg-coffee-950 text-cream-50 text-2xl shadow-warm-lg hover:bg-coffee-900 transition-colors"
+            aria-label="Vorheriges Video"
+          >
+            ←
+          </button>
+          <button
+            onClick={() => goTo(active + 1, 1)}
+            className="absolute right-1 md:right-3 lg:-right-2 xl:-right-8 top-[44%] z-20 w-14 h-14 md:w-16 md:h-16 -translate-y-1/2 rounded-full bg-coffee-950 text-cream-50 text-2xl shadow-warm-lg hover:bg-coffee-900 transition-colors"
+            aria-label="Nächstes Video"
+          >
+            →
+          </button>
+
+          <AnimatePresence custom={direction} mode="popLayout">
             <motion.div
-              key={i}
-              variants={itemVariants}
-              className="relative bg-cream-50 rounded-2xl border border-coffee-200/70 p-7 shadow-warm hover:shadow-warm-lg hover:-translate-y-1 hover:border-coffee-300 transition-all duration-300"
+              key={current.title}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 mx-auto max-w-5xl px-3 sm:px-0"
             >
-              {/* Quote */}
-              <div className="text-coffee-300 text-6xl font-serif leading-none mb-3 -mt-1 select-none">&quot;</div>
-
-              {/* Stars */}
-              <div className="flex gap-0.5 mb-4">
-                {Array.from({ length: testimonial.rating }).map((_, j) => (
-                  <svg key={j} width="13" height="13" viewBox="0 0 14 14" fill="#9C6B45">
-                    <path d="M7 1l1.5 3.1L12 4.7l-2.5 2.4.6 3.5L7 9l-3.1 1.6.6-3.5L2 4.7l3.5-.6L7 1z" />
-                  </svg>
-                ))}
-              </div>
-
-              <p className="text-coffee-800 text-sm leading-relaxed mb-6 italic">
-                &bdquo;{testimonial.quote}&rdquo;
-              </p>
-
-              {/* Author */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-coffee-700 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <span className="text-cream-50 text-xs font-bold">{testimonial.initials}</span>
-                </div>
-                <div>
-                  <div className="text-coffee-950 text-sm font-semibold">{testimonial.name}</div>
-                  <div className="text-coffee-600/80 text-xs">{testimonial.role} · {testimonial.company}</div>
-                </div>
-              </div>
-
-              {/* Verified */}
-              <div className="absolute top-5 right-5 flex items-center gap-1">
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                  <circle cx="7" cy="7" r="6" fill="#9C6B45" opacity="0.18" />
-                  <path d="M4.5 7l2 2 3-3" stroke="#7A5238" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="text-coffee-700/85 text-[10px] font-semibold">Verifiziert</span>
-              </div>
+              <VideoCard
+                video={current}
+                playing={playing}
+                muted={muted}
+                time={time}
+                onTogglePlaying={() => setPlaying((value) => !value)}
+                onToggleMuted={() => setMuted((value) => !value)}
+                onSeek={seek}
+                onScrub={setTime}
+              />
             </motion.div>
-          ))}
-        </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-6 flex justify-center gap-2">
+            {videos.map((video, index) => (
+              <button
+                key={video.title}
+                onClick={() => goTo(index, index > active ? 1 : -1)}
+                className={`h-2.5 rounded-full transition-all ${index === active ? "w-10 bg-coffee-900" : "w-2.5 bg-coffee-300"}`}
+                aria-label={`Video ${index + 1} anzeigen`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
+}
+
+function VideoCard({
+  video,
+  preview = false,
+  playing = true,
+  muted = true,
+  time = 0,
+  onTogglePlaying,
+  onToggleMuted,
+  onSeek,
+  onScrub,
+}: {
+  video: (typeof videos)[number];
+  preview?: boolean;
+  playing?: boolean;
+  muted?: boolean;
+  time?: number;
+  onTogglePlaying?: () => void;
+  onToggleMuted?: () => void;
+  onSeek?: (seconds: number) => void;
+  onScrub?: (seconds: number) => void;
+}) {
+  return (
+    <div className={`relative aspect-video overflow-hidden rounded-[1.75rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg ${preview ? "scale-110" : ""}`}>
+      <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
+      <div className={`absolute inset-0 ${preview ? "bg-coffee-950/55" : "bg-[radial-gradient(circle_at_30%_20%,rgba(255,251,245,0.45),transparent_34%),linear-gradient(135deg,rgba(26,15,8,0.25),rgba(26,15,8,0.70))]"}`} />
+      {!preview && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <button
+            onClick={onTogglePlaying}
+            className="w-20 h-20 rounded-full bg-cream-50/90 text-coffee-950 flex items-center justify-center text-3xl font-black shadow-warm transition-transform hover:scale-105"
+            aria-label={playing ? "Video pausieren" : "Video starten"}
+          >
+            {playing ? "Ⅱ" : "▶"}
+          </button>
+        </div>
+      )}
+      {!preview && (
+        <>
+          <div className="absolute left-6 right-6 bottom-6">
+            <div className="text-cream-50 text-2xl md:text-3xl font-black tracking-tight">{video.title}</div>
+            <div className="mt-2 text-cream-100/85 text-sm md:text-base">{video.person} · {video.label}</div>
+            <input
+              aria-label="Video-Zeit"
+              type="range"
+              min={0}
+              max={DURATION}
+              value={time}
+              onChange={(event) => onScrub?.(Number(event.target.value))}
+              className="mt-5 h-1.5 w-full accent-cream-50"
+            />
+          </div>
+          <div className="absolute top-5 left-5 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-black text-coffee-950">
+            Platzhalter
+          </div>
+          <div className="absolute right-5 bottom-16 flex items-center gap-2">
+            <button
+              onClick={() => onSeek?.(-10)}
+              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 font-black shadow-warm transition-transform hover:scale-105"
+              aria-label="10 Sekunden zurück"
+            >
+              ↶
+            </button>
+            <button
+              onClick={() => onSeek?.(10)}
+              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 font-black shadow-warm transition-transform hover:scale-105"
+              aria-label="10 Sekunden vorspulen"
+            >
+              ↷
+            </button>
+            <button
+              onClick={onToggleMuted}
+              className="h-9 rounded-full bg-cream-50/90 px-3 text-xs font-black text-coffee-950 shadow-warm transition-transform hover:scale-105"
+              aria-label={muted ? "Ton einschalten" : "Stumm schalten"}
+            >
+              {muted ? "Ton aus" : "Ton an"}
+            </button>
+            <div className="hidden md:block rounded-full bg-coffee-950/55 px-3 py-2 text-xs font-bold text-cream-50 tabular-nums">
+              {formatTime(time)} / {formatTime(DURATION)}
+            </div>
+          </div>
+        </>
+      )}
+      {preview && (
+        <div className="absolute inset-0 bg-cream-50/10 backdrop-blur-[3px]" />
+      )}
+    </div>
+  );
+}
+
+function formatTime(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${rest}`;
 }
