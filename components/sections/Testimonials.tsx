@@ -7,25 +7,25 @@ const videos = [
   {
     title: "UNDERDOGS",
     person: "UNDERDOGS Chef",
-    label: "Adolf-Miersch-Straße 88, 60528 Frankfurt am Main-Niederrad",
+    label: "Niederrad Bahnhof, Frankfurt am Main",
     accent: "from-coffee-700 via-coffee-500 to-cream-300",
   },
   {
     title: "COUP BURGER",
     person: "COUP BURGER Chef",
-    label: "Rheinlandstraße 3, 60529 Frankfurt am Main-Schwanheim",
+    label: "Schwanheim, Frankfurt am Main",
     accent: "from-[#7A5238] via-[#D1AE89] to-[#FBF4E8]",
   },
   {
     title: "MA'LOA",
     person: "MA'LOA Chef",
-    label: "Bahnhof Frankfurt (Main) Niederrad, 60528 Frankfurt am Main",
+    label: "Skyline Plaza, Frankfurt am Main",
     accent: "from-coffee-950 via-coffee-700 to-coffee-300",
   },
   {
     title: "LEAFAH",
     person: "LEAFAH Mitarbeiter",
-    label: "Bruchfeldstraße 29, 60528 Frankfurt am Main-Niederrad",
+    label: "Niederrad, Frankfurt am Main",
     accent: "from-[#9C6B45] via-[#F2E4D2] to-[#5B3A29]",
   },
 ];
@@ -110,7 +110,7 @@ export default function Testimonials() {
             Echte Stimmen. Als Video.
           </h2>
           <p className="mt-5 text-coffee-800/85 text-lg max-w-xl mx-auto leading-relaxed">
-            Vier 16:9 Video-Platzhalter für Kundenfeedback. Sobald deine Videos da sind, ersetzen wir nur noch die Quellen.
+            Lokale Betriebe aus Frankfurt zeigen, wie digitale Stempelkarten im Alltag funktionieren und Stammkunden einfacher wiederkommen.
           </p>
         </motion.div>
 
@@ -124,17 +124,17 @@ export default function Testimonials() {
 
           <button
             onClick={() => goTo(active - 1, -1)}
-            className="absolute left-1 md:left-3 lg:-left-2 xl:-left-8 top-[44%] z-20 w-14 h-14 md:w-16 md:h-16 -translate-y-1/2 rounded-full bg-coffee-950 text-cream-50 text-2xl shadow-warm-lg hover:bg-coffee-900 transition-colors"
+            className="absolute left-1 md:left-3 lg:-left-2 xl:-left-8 top-[44%] z-20 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16"
             aria-label="Vorheriges Video"
           >
-            ←
+            <ChevronIcon direction="left" />
           </button>
           <button
             onClick={() => goTo(active + 1, 1)}
-            className="absolute right-1 md:right-3 lg:-right-2 xl:-right-8 top-[44%] z-20 w-14 h-14 md:w-16 md:h-16 -translate-y-1/2 rounded-full bg-coffee-950 text-cream-50 text-2xl shadow-warm-lg hover:bg-coffee-900 transition-colors"
+            className="absolute right-1 md:right-3 lg:-right-2 xl:-right-8 top-[44%] z-20 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16"
             aria-label="Nächstes Video"
           >
-            →
+            <ChevronIcon direction="right" />
           </button>
 
           <AnimatePresence custom={direction} mode="popLayout">
@@ -199,17 +199,17 @@ function VideoCard({
   onScrub?: (seconds: number) => void;
 }) {
   return (
-    <div className={`relative aspect-video overflow-hidden rounded-[1.75rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg ${preview ? "scale-110" : ""}`}>
+    <div className={`group/video relative aspect-video overflow-hidden rounded-[1.75rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg ${preview ? "scale-110" : ""}`}>
       <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
       <div className={`absolute inset-0 ${preview ? "bg-coffee-950/55" : "bg-[radial-gradient(circle_at_30%_20%,rgba(255,251,245,0.45),transparent_34%),linear-gradient(135deg,rgba(26,15,8,0.25),rgba(26,15,8,0.70))]"}`} />
       {!preview && (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100">
           <button
             onClick={onTogglePlaying}
-            className="w-20 h-20 rounded-full bg-cream-50/90 text-coffee-950 flex items-center justify-center text-3xl font-black shadow-warm transition-transform hover:scale-105"
+            className="flex h-20 w-20 items-center justify-center rounded-full bg-cream-50/95 text-coffee-950 shadow-warm ring-1 ring-white/70 transition-transform hover:scale-105"
             aria-label={playing ? "Video pausieren" : "Video starten"}
           >
-            {playing ? "Ⅱ" : "▶"}
+            {playing ? <PauseIcon /> : <PlayIcon />}
           </button>
         </div>
       )}
@@ -225,26 +225,26 @@ function VideoCard({
               max={DURATION}
               value={time}
               onChange={(event) => onScrub?.(Number(event.target.value))}
-              className="mt-5 h-1.5 w-full accent-cream-50"
+              className="mt-5 h-1.5 w-full accent-cream-50 opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100"
             />
           </div>
           <div className="absolute top-5 left-5 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-black text-coffee-950">
             Platzhalter
           </div>
-          <div className="absolute right-5 bottom-16 flex items-center gap-2">
+          <div className="absolute right-5 bottom-16 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100">
             <button
               onClick={() => onSeek?.(-10)}
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 font-black shadow-warm transition-transform hover:scale-105"
+              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
               aria-label="10 Sekunden zurück"
             >
-              ↶
+              <SkipIcon direction="back" />
             </button>
             <button
               onClick={() => onSeek?.(10)}
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 font-black shadow-warm transition-transform hover:scale-105"
+              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
               aria-label="10 Sekunden vorspulen"
             >
-              ↷
+              <SkipIcon direction="forward" />
             </button>
             <button
               onClick={onToggleMuted}
@@ -270,4 +270,60 @@ function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
   const rest = Math.floor(seconds % 60).toString().padStart(2, "0");
   return `${minutes}:${rest}`;
+}
+
+function PlayIcon() {
+  return (
+    <svg aria-hidden="true" className="h-8 w-8" viewBox="0 0 32 32" fill="none">
+      <path d="M10.9 8.8c0-1.1 1.22-1.77 2.15-1.18l11.05 7.08c.86.55.86 1.8 0 2.35l-11.05 7.08c-.93.59-2.15-.07-2.15-1.18V8.8Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg aria-hidden="true" className="h-9 w-9" viewBox="0 0 32 32" fill="none">
+      <rect x="10" y="7" width="4.6" height="18" rx="1.7" fill="currentColor" />
+      <rect x="17.4" y="7" width="4.6" height="18" rx="1.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+function SkipIcon({ direction }: { direction: "back" | "forward" }) {
+  const isBack = direction === "back";
+
+  return (
+    <svg aria-hidden="true" className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none">
+      <path
+        d={isBack ? "M9 7H5V3" : "M15 7h4V3"}
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={isBack ? "M5.4 7.6A7.5 7.5 0 1 1 4.8 16" : "M18.6 7.6A7.5 7.5 0 1 0 19.2 16"}
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <text x="12" y="15.2" textAnchor="middle" className="fill-current text-[7px] font-black">
+        10
+      </text>
+    </svg>
+  );
+}
+
+function ChevronIcon({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg aria-hidden="true" className="h-7 w-7 md:h-8 md:w-8" viewBox="0 0 24 24" fill="none">
+      <path
+        d={direction === "left" ? "M14.5 5.5 8 12l6.5 6.5" : "M9.5 5.5 16 12l-6.5 6.5"}
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
