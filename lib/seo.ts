@@ -14,6 +14,7 @@ export const SITE = {
   contactEmail: "hallo@stampedapp.de",
   socials: {
     instagram: "https://www.instagram.com/stampedapp_official/",
+    tiktok: "https://www.tiktok.com/@stampedapp_official",
     youtube: "https://www.youtube.com/@Stamped-app",
   },
   ogImage: "/og-image.png",

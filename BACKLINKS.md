@@ -12,10 +12,10 @@ Lege diese Profile an und trage `https://stampedapp.de` als Website ein:
 
 - Google Business Profile
 - LinkedIn Unternehmensseite
-- Instagram Profil
+- Instagram Profil: `https://www.instagram.com/stampedapp_official/`
 - Facebook Seite
-- TikTok Profil, falls genutzt
-- YouTube Kanal, falls genutzt
+- TikTok Profil: `https://www.tiktok.com/@stampedapp_official`
+- YouTube Kanal: `https://www.youtube.com/@Stamped-app`
 - GitHub Organisation oder Profil, falls passend
 
 Empfohlener Profiltext:
@@ -93,6 +93,12 @@ Nutze nicht immer exakt denselben Linktext. Variiere natuerlich:
 2. Pruefen, ob der Link sichtbar und klickbar ist.
 3. Nach 1-2 Wochen in Seobility erneut crawlen lassen.
 4. In Google Search Console die Sitemap neu einreichen.
+
+## TikTok-Hinweis
+
+Wenn TikTok `stampedapp.de` nur als Text in der Bio zeigt und nicht klickbar macht, ist das fuer Branding trotzdem nuetzlich. Fuer Seobility/Backlink-Tools zaehlt es aber wahrscheinlich erst als Backlink, wenn der Link klickbar im Profil steht. Sobald TikTok einen Website-Link erlaubt, dort die vollstaendige URL eintragen:
+
+`https://stampedapp.de`
 
 ## Mindestziel fuer Seobility
 

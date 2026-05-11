@@ -26,6 +26,7 @@ const footerLinks = {
   ],
   Social: [
     { href: SITE.socials.instagram, label: "Instagram" },
+    { href: SITE.socials.tiktok, label: "TikTok" },
     { href: SITE.socials.youtube, label: "YouTube" },
   ],
   Rechtliches: [
