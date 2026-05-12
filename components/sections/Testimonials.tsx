@@ -58,6 +58,7 @@ export default function Testimonials() {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
+  const [volume, setVolume] = useState(0.8);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(DURATION);
   const [direction, setDirection] = useState(1);
@@ -142,7 +143,20 @@ export default function Testimonials() {
                 time={time}
                 duration={duration}
                 onTogglePlaying={() => setPlaying((value) => !value)}
-                onToggleMuted={() => setMuted((value) => !value)}
+                onToggleMuted={() => {
+                  setMuted((value) => {
+                    if (value && volume === 0) {
+                      setVolume(0.8);
+                    }
+
+                    return !value;
+                  });
+                }}
+                volume={volume}
+                onVolumeChange={(nextVolume) => {
+                  setVolume(nextVolume);
+                  setMuted(nextVolume === 0);
+                }}
                 onScrub={setTime}
                 onTimeChange={setTime}
                 onDurationChange={setDuration}
@@ -194,10 +208,12 @@ function VideoCard({
   preview = false,
   playing = true,
   muted = true,
+  volume = 0.8,
   time = 0,
   duration = DURATION,
   onTogglePlaying,
   onToggleMuted,
+  onVolumeChange,
   onScrub,
   onTimeChange,
   onDurationChange,
@@ -209,10 +225,12 @@ function VideoCard({
   preview?: boolean;
   playing?: boolean;
   muted?: boolean;
+  volume?: number;
   time?: number;
   duration?: number;
   onTogglePlaying?: () => void;
   onToggleMuted?: () => void;
+  onVolumeChange?: (volume: number) => void;
   onScrub?: (seconds: number) => void;
   onTimeChange?: (seconds: number) => void;
   onDurationChange?: (seconds: number) => void;
@@ -232,12 +250,14 @@ function VideoCard({
       return;
     }
 
+    videoElement.volume = Math.min(1, Math.max(0, volume));
+
     if (playing) {
       void videoElement.play().catch(() => {});
     } else {
       videoElement.pause();
     }
-  }, [playing, preview, video.src]);
+  }, [playing, preview, video.src, volume]);
 
   const scrubTo = (seconds: number) => {
     const videoElement = videoRef.current;
@@ -366,6 +386,23 @@ function VideoCard({
             >
               {muted ? "Ton an" : "Ton aus"}
             </button>
+            <label
+              className="flex h-8 w-24 items-center rounded-full bg-cream-50/90 px-2 shadow-warm sm:h-9 sm:w-28"
+              onClick={(event) => event.stopPropagation()}
+              onPointerDown={(event) => event.stopPropagation()}
+            >
+              <span className="sr-only">Lautstärke</span>
+              <input
+                aria-label="Lautstärke"
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={muted ? 0 : volume}
+                onChange={(event) => onVolumeChange?.(Number(event.target.value))}
+                className="h-1.5 w-full accent-coffee-950"
+              />
+            </label>
             <div className="hidden md:block rounded-full bg-coffee-950/55 px-3 py-2 text-xs font-bold text-cream-50 tabular-nums">
               {formatTime(time)} / {formatTime(duration || DURATION)}
             </div>
