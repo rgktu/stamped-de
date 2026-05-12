@@ -66,7 +66,7 @@ export default function Navbar() {
                 href="/stamped-app"
                 className="hidden lg:inline-flex items-center gap-1.5 px-5 py-2 bg-coffee-900 hover:bg-coffee-950 text-cream-50 text-sm font-semibold rounded-lg btn-glow-primary hover:-translate-y-0.5"
               >
-                Jetzt installieren
+                Zur Stamped App
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -131,7 +131,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 px-5 py-3 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-medium rounded-lg transition-all shadow-warm"
                 >
-                  Stamped App installieren →
+                  Stamped App öffnen →
                 </Link>
               </div>
             </div>

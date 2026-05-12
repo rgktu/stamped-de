@@ -83,7 +83,7 @@ export default async function CityPage({
             <nav aria-label="Breadcrumb" className="mb-8">
               <ol className="flex items-center gap-2 text-xs text-coffee-700/85">
                 <li>
-                  <Link href="/" className="hover:text-coffee-950 font-medium">Start</Link>
+                  <Link href="/" className="hover:text-coffee-950 font-medium">Stamped Standort-Startseite</Link>
                 </li>
                 <li aria-hidden>/</li>
                 <li>

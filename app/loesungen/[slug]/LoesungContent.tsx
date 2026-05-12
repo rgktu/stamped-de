@@ -27,7 +27,7 @@ export default function LoesungContent({ vertical }: { vertical: Vertical }) {
             <ol className="flex items-center gap-2 text-xs text-coffee-700/85">
               <li>
                 <Link href="/" className="hover:text-coffee-950 font-medium">
-                  Start
+                  Stamped Lösungen-Startseite
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -67,7 +67,7 @@ export default function LoesungContent({ vertical }: { vertical: Vertical }) {
                   href="/stamped-app"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5"
                 >
-                  Jetzt installieren
+                  Branchenlösung starten
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -76,7 +76,7 @@ export default function LoesungContent({ vertical }: { vertical: Vertical }) {
                   href="/kontakt"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-coffee-900 hover:text-coffee-950 bg-cream-50 hover:bg-cream-100 border border-coffee-400/60 rounded-xl transition-all duration-200 font-semibold shadow-warm hover:shadow-warm-lg"
                 >
-                  Demo anfragen
+                  Branchen-Demo anfragen
                 </Link>
               </div>
             </motion.div>

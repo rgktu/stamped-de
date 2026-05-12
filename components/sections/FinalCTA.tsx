@@ -52,7 +52,7 @@ export default function FinalCTA() {
               href="/stamped-app"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5 text-base"
             >
-              Jetzt kostenlos starten
+              Kostenlose Testphase starten
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -61,7 +61,7 @@ export default function FinalCTA() {
               href="/kontakt"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-coffee-800 hover:text-coffee-950 bg-cream-50/60 backdrop-blur-sm border border-coffee-300/50 hover:border-coffee-400/70 rounded-xl transition-all duration-200 text-base font-medium"
             >
-              Demo anfragen
+              Persönliche Beratung anfragen
             </Link>
           </div>
 

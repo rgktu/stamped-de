@@ -69,7 +69,7 @@ export default function FAQ() {
               href="/kontakt"
               className="inline-flex items-center gap-2 text-coffee-700 hover:text-coffee-900 text-sm font-medium transition-colors duration-200 group"
             >
-              Kontakt aufnehmen
+              Frage zu Stamped stellen
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="group-hover:translate-x-1 transition-transform duration-200">
                 <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

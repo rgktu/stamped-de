@@ -394,7 +394,7 @@ export default function Testkunde() {
                     <span>
                       Ich habe die{" "}
                       <a href="/datenschutz" className="font-semibold text-coffee-800 underline">
-                        Datenschutzerklärung
+                        Datenschutzhinweise für Testkunden
                       </a>{" "}
                       gelesen und bin damit einverstanden, dass Stamped meine
                       Angaben zur Bearbeitung der Testkunden-Anfrage verarbeitet.

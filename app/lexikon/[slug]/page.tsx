@@ -71,7 +71,7 @@ export default async function LexikonEntryPage({
               <nav aria-label="Breadcrumb" className="mb-8">
                 <ol className="flex items-center gap-2 text-xs text-coffee-700/85">
                   <li>
-                    <Link href="/" className="hover:text-coffee-950 font-medium">Start</Link>
+                    <Link href="/" className="hover:text-coffee-950 font-medium">Stamped Lexikon-Startseite</Link>
                   </li>
                   <li aria-hidden>/</li>
                   <li>
@@ -115,7 +115,7 @@ export default async function LexikonEntryPage({
                   href="/stamped-app"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5 whitespace-nowrap"
                 >
-                  Jetzt installieren
+                  {entry.term} testen
                 </Link>
               </div>
             </div>
