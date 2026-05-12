@@ -26,6 +26,7 @@ type ContactPayload = {
   email?: string;
   subject?: string;
   message?: string;
+  privacyAccepted?: boolean;
   website?: string;
 };
 
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
     const email = clean(data.email).toLowerCase();
     const subject = clean(data.subject || "Allgemeine Anfrage");
     const message = clean(data.message);
+    const privacyAccepted = data.privacyAccepted === true;
     const honeypot = clean(data.website);
     const route = getSubjectRoute(subject);
 
@@ -62,6 +64,17 @@ export async function POST(request: Request) {
     if (!isValidEmail(email)) {
       return Response.json(
         { ok: false, error: "Bitte gib eine gültige E-Mail-Adresse ein." },
+        { status: 400 },
+      );
+    }
+
+    if (!privacyAccepted) {
+      return Response.json(
+        {
+          ok: false,
+          error:
+            "Bitte bestätige, dass du die Datenschutzhinweise gelesen hast.",
+        },
         { status: 400 },
       );
     }

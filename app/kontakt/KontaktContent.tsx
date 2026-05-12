@@ -21,6 +21,7 @@ export default function KontaktContent() {
       email: String(form.get("email") || ""),
       subject: String(form.get("subject") || ""),
       message: String(form.get("message") || ""),
+      privacyAccepted: form.get("privacyAccepted") === "on",
       website: String(form.get("website") || ""),
     };
 
@@ -241,7 +242,7 @@ export default function KontaktContent() {
                   </Field>
 
                   <Field label="Betreff">
-                    <select name="subject" className={`${inputCls} appearance-none`}>
+                    <select name="subject" required className={`${inputCls} appearance-none`}>
                       <option>Allgemeine Anfrage</option>
                       <option>Technischer Support</option>
                       <option>Partnerschaft</option>
@@ -266,6 +267,23 @@ export default function KontaktContent() {
                     className="hidden"
                     aria-hidden="true"
                   />
+
+                  <label className="flex items-start gap-3 rounded-2xl border border-[#E5D5C4] bg-[#FFFDFB] px-4 py-4 text-sm leading-relaxed text-[#6E5645]">
+                    <input
+                      type="checkbox"
+                      name="privacyAccepted"
+                      required
+                      className="mt-1 h-4 w-4 rounded border-[#C69B78] accent-[#9A6B47]"
+                    />
+                    <span>
+                      Ich habe die{" "}
+                      <a href="/datenschutz" className="font-semibold text-[#7A5236] underline">
+                        Datenschutzerklärung
+                      </a>{" "}
+                      gelesen und bin damit einverstanden, dass Stamped meine
+                      Angaben zur Bearbeitung der Anfrage verarbeitet.
+                    </span>
+                  </label>
 
                   {error && (
                     <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">

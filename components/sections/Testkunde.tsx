@@ -97,8 +97,15 @@ export default function Testkunde() {
       businessAddress: applicantType === "business" ? selectedPlace?.address || "" : "",
       placeDisplayName: applicantType === "business" ? selectedPlace?.displayName || "" : "",
       email: String(form.get("email") || ""),
+      privacyAccepted: form.get("privacyAccepted") === "on",
       website: String(form.get("website") || ""),
     };
+
+    if (applicantType === "business" && !selectedPlace) {
+      setError("Bitte wählen Sie Ihr Geschäft aus der Suche aus.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch("/api/testkunde", {
@@ -376,6 +383,23 @@ export default function Testkunde() {
                     className="hidden"
                     aria-hidden="true"
                   />
+
+                  <label className="mt-5 flex items-start gap-3 rounded-2xl border border-coffee-300/40 bg-cream-50/70 px-4 py-4 text-sm leading-relaxed text-coffee-800/85">
+                    <input
+                      type="checkbox"
+                      name="privacyAccepted"
+                      required
+                      className="mt-1 h-4 w-4 rounded border-coffee-300 accent-coffee-800"
+                    />
+                    <span>
+                      Ich habe die{" "}
+                      <a href="/datenschutz" className="font-semibold text-coffee-800 underline">
+                        Datenschutzerklärung
+                      </a>{" "}
+                      gelesen und bin damit einverstanden, dass Stamped meine
+                      Angaben zur Bearbeitung der Testkunden-Anfrage verarbeitet.
+                    </span>
+                  </label>
 
                   {error && (
                     <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">

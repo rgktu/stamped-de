@@ -11,6 +11,7 @@ type TestkundePayload = {
   businessAddress?: string;
   placeDisplayName?: string;
   email?: string;
+  privacyAccepted?: boolean;
   website?: string;
 };
 
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
     const businessAddress = clean(data.businessAddress);
     const placeDisplayName = clean(data.placeDisplayName);
     const email = clean(data.email).toLowerCase();
+    const privacyAccepted = data.privacyAccepted === true;
     const honeypot = clean(data.website);
 
     if (honeypot) {
@@ -44,9 +46,30 @@ export async function POST(request: Request) {
       );
     }
 
+    if (applicantType === "business" && !businessAddress && !placeDisplayName) {
+      return Response.json(
+        {
+          ok: false,
+          error: "Bitte wähle dein Geschäft aus der Suche aus.",
+        },
+        { status: 400 },
+      );
+    }
+
     if (!isValidEmail(email)) {
       return Response.json(
         { ok: false, error: "Bitte gib eine gültige E-Mail-Adresse ein." },
+        { status: 400 },
+      );
+    }
+
+    if (!privacyAccepted) {
+      return Response.json(
+        {
+          ok: false,
+          error:
+            "Bitte bestätige, dass du die Datenschutzhinweise gelesen hast.",
+        },
         { status: 400 },
       );
     }

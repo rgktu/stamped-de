@@ -87,7 +87,11 @@ export default function DatenschutzPage() {
                   <br />
                   Die Daten werden ausschließlich zu dem Zweck erhoben, die Nutzung der Website zu ermöglichen und die Sicherheit und Stabilität des Systems zu gewährleisten. Die Daten werden nach 7 Tagen automatisch gelöscht.<br />
                   <br />
-                  Bei der Nutzung unseres Kontaktformulars oder der Kontaktaufnahme per E-Mail werden die von Ihnen freiwillig mitgeteilten Daten (z.B. Name, E-Mail-Adresse, Nachricht) gespeichert, um Ihre Anfrage zu bearbeiten. Diese Daten werden nur für den Zweck der Kommunikation verwendet und nach Erledigung der Anfrage gelöscht, es sei denn, gesetzliche Aufbewahrungspflichten bestehen.
+                  Bei der Nutzung unseres Kontaktformulars oder der Kontaktaufnahme per E-Mail werden die von Ihnen mitgeteilten Daten (z.B. Name, E-Mail-Adresse, Betreff und Nachricht) verarbeitet, um Ihre Anfrage zu bearbeiten. Bei einer Testkunden-Anfrage verarbeiten wir zusätzlich die Auswahl, ob Sie als Geschäft oder als Kunde testen möchten, sowie bei Geschäftsanfragen den ausgewählten Geschäftsnamen und die dazugehörige Adresse. Diese Daten werden nur für den Zweck der Kommunikation, Bearbeitung Ihrer Anfrage und Vorbereitung eines möglichen Testzugangs verwendet und nach Erledigung der Anfrage gelöscht, es sei denn, gesetzliche Aufbewahrungspflichten bestehen.<br />
+                  <br />
+                  Für den Versand von Formularnachrichten und automatischen Bestätigungs-E-Mails nutzen wir einen E-Mail-Dienstleister. Dabei werden die für den Versand erforderlichen Angaben wie Empfängeradresse, Absenderadresse, Betreff und Nachrichteninhalt verarbeitet. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO zur Bearbeitung Ihrer Anfrage beziehungsweise Art. 6 Abs. 1 lit. f DSGVO aufgrund unseres berechtigten Interesses an einer zuverlässigen Kommunikation.<br />
+                  <br />
+                  Die Geschäftssuche in der Testkunden-Anfrage kann externe Ortsdaten verwenden, um Geschäftsnamen und Adressen vorzuschlagen. Dabei wird die eingegebene Suchanfrage verarbeitet, um passende Orte anzuzeigen. Wählen Sie einen Treffer aus, wird die Adresse zusammen mit Ihrer Anfrage an uns übermittelt.
                 </p>
               </div>
 
