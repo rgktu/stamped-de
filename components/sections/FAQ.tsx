@@ -2,41 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const faqs = [
-  {
-    q: "Wie lange dauert das Setup?",
-    a: "Das Setup dauert weniger als 10 Minuten. Nach der Registrierung erhalten Sie sofort Zugang zum Dashboard, können Ihre Stempelkarte gestalten und Ihren QR-Code ausdrucken, fertig.",
-  },
-  {
-    q: "Was passiert nach der kostenlosen Testphase?",
-    a: "Nach 5 Tagen haben Sie 7 weitere Tage Zeit, ein Abonnement abzuschließen. Ohne Abo werden alle Daten automatisch gelöscht. Bei rechtzeitigem Kauf bleiben Ihr gesamter Fortschritt und alle Kundendaten vollständig erhalten.",
-  },
-  {
-    q: "Können meine Gäste die App ohne Registrierung nutzen?",
-    a: "Ja, und das ist einer der größten Vorteile von Stamped. Gäste scannen einfach Ihren QR-Code und landen direkt auf ihrer Stempelkarte. Kein Download, keine Registrierung, kein Passwort nötig.",
-  },
-  {
-    q: "Wie viele Standorte kann ich verwalten?",
-    a: "Im Pro-Plan können Sie bis zu 3 Standorte verwalten. Mit dem Premium-Plan sind unbegrenzte Standorte möglich, ideal für Ketten und Franchises.",
-  },
-  {
-    q: "Ist Stamped DSGVO-konform?",
-    a: "Ja, vollständig. Alle Daten werden ausschließlich auf europäischen Servern gespeichert und verarbeitet. Stamped ist vollständig DSGVO-konform, inklusive Datenschutzerklärung, Opt-in und Löschfunktionen.",
-  },
-  {
-    q: "Kann ich meine bestehende Stempelkarte digitalisieren?",
-    a: "Absolut. Sie können das Design Ihrer bestehenden Karte als Vorlage nutzen und in Stamped nachbauen, oder gemeinsam mit uns ein frisches, modernes Design entwickeln.",
-  },
-  {
-    q: "Was passiert, wenn ein Gast das Gerät wechselt?",
-    a: "Die Stempelkarte ist an ein Konto gebunden, nicht an ein Gerät. Gäste können sich einfach neu einloggen und haben sofort wieder Zugriff auf alle ihre Stempel.",
-  },
-  {
-    q: "Gibt es einen Kundensupport?",
-    a: "Ja. Alle Pläne beinhalten E-Mail-Support. Pro-Kunden erhalten priorisierten Support, Premium-Kunden haben Zugang zu einem dedizierten Account Manager und 24/7 Support.",
-  },
-];
+import { homepageFaqs } from "@/lib/homepage-faqs";
 
 function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: boolean; onClick: () => void }) {
   return (
@@ -97,7 +63,7 @@ export default function FAQ() {
               Fragen.
             </h2>
             <p className="text-coffee-800/85 text-base leading-relaxed mb-6">
-              Haben Sie eine Frage, die wir noch nicht beantwortet haben? Schreiben Sie uns.
+              Antworten zu Stamped, Online Stempelkarten, digitalen Stempelkarten und Kundenbindung per QR-Code.
             </p>
             <a
               href="/kontakt"
@@ -118,11 +84,11 @@ export default function FAQ() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-2"
           >
-            {faqs.map((faq, i) => (
+            {homepageFaqs.map((faq, i) => (
               <FAQItem
                 key={i}
-                q={faq.q}
-                a={faq.a}
+                q={faq.question}
+                a={faq.answer}
                 isOpen={openIndex === i}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
               />

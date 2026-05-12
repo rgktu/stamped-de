@@ -2,17 +2,54 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { contactFaqs } from "@/lib/contact-faqs";
 
 export default function KontaktContent() {
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    setLoading(true);
+    setError("");
+
+    const form = new FormData(e.currentTarget);
+    const payload = {
+      firstName: String(form.get("firstName") || ""),
+      lastName: String(form.get("lastName") || ""),
+      email: String(form.get("email") || ""),
+      subject: String(form.get("subject") || ""),
+      message: String(form.get("message") || ""),
+      website: String(form.get("website") || ""),
+    };
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Die Nachricht konnte nicht gesendet werden.");
+      }
+
+      setSent(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Die Nachricht konnte nicht gesendet werden.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#F7F1E8]">
+    <div className="relative min-h-screen overflow-hidden bg-[#F7F1E8]">
       {/* Soft dotted background */}
       <div
         className="absolute inset-0 opacity-[0.35] pointer-events-none"
@@ -174,6 +211,7 @@ export default function KontaktContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <Field label="Vorname">
                       <input
+                        name="firstName"
                         type="text"
                         required
                         placeholder="Max"
@@ -183,6 +221,7 @@ export default function KontaktContent() {
 
                     <Field label="Nachname">
                       <input
+                        name="lastName"
                         type="text"
                         required
                         placeholder="Mustermann"
@@ -193,6 +232,7 @@ export default function KontaktContent() {
 
                   <Field label="E-Mail-Adresse">
                     <input
+                      name="email"
                       type="email"
                       required
                       placeholder="max@cafe-beispiel.de"
@@ -201,7 +241,7 @@ export default function KontaktContent() {
                   </Field>
 
                   <Field label="Betreff">
-                    <select className={`${inputCls} appearance-none`}>
+                    <select name="subject" className={`${inputCls} appearance-none`}>
                       <option>Allgemeine Anfrage</option>
                       <option>Technischer Support</option>
                       <option>Partnerschaft</option>
@@ -210,6 +250,7 @@ export default function KontaktContent() {
 
                   <Field label="Nachricht">
                     <textarea
+                      name="message"
                       required
                       rows={5}
                       placeholder="Wie können wir Ihnen helfen?"
@@ -217,11 +258,27 @@ export default function KontaktContent() {
                     />
                   </Field>
 
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  {error && (
+                    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                      {error}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full mt-2 inline-flex items-center justify-center gap-2 py-4 rounded-2xl bg-[#9A6B47] hover:bg-[#845739] text-white font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-lg"
+                    disabled={loading}
+                    className="w-full mt-2 inline-flex items-center justify-center gap-2 py-4 rounded-2xl bg-[#9A6B47] hover:bg-[#845739] text-white font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                   >
-                    Nachricht senden
+                    {loading ? "Wird gesendet..." : "Nachricht senden"}
 
                     <svg
                       width="16"
@@ -244,7 +301,43 @@ export default function KontaktContent() {
           </div>
         </div>
       </section>
-    </main>
+
+      <section className="relative px-6 pb-28">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] font-bold text-[#8B5E3C] mb-4">
+              FAQ
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#1E120B]">
+              Fragen zur Kontaktaufnahme.
+            </h2>
+            <p className="mt-4 text-[#6E5645] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+              Alles Wichtige zu Antwortzeit, Demo-Anfrage und den passenden
+              Ansprechpartnern bei Stamped.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {contactFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-3xl border border-[#E5D5C4] bg-[#FCF8F3] p-6 shadow-[0_10px_30px_rgba(120,80,40,0.04)]"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-bold text-[#1E120B]">
+                  {faq.question}
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2E4D4] text-[#7A5236] transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 text-[#6E5645] leading-relaxed">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
