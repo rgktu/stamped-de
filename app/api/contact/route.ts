@@ -194,7 +194,7 @@ function emailShell(content: string) {
                 <tr>
                   <td style="vertical-align:middle;">
                     <img src="${logoUrl}" alt="Stamped App Logo" width="42" height="42" style="display:inline-block;vertical-align:middle;border-radius:12px;margin-right:12px;" />
-                    <span style="display:inline-block;vertical-align:middle;font-size:20px;font-weight:900;letter-spacing:.04em;">STAMPED</span>
+                    <span style="display:inline-block;vertical-align:middle;font-size:20px;font-weight:900;letter-spacing:.04em;color:#FFFBF5;">STAMPED</span>
                   </td>
                   <td align="right" style="vertical-align:middle;color:#E8D2B8;font-size:12px;font-weight:700;">Digitale Stempelkarten</td>
                 </tr>
