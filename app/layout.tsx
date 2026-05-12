@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "@/components/CookieConsent";
 import { SITE } from "@/lib/seo";
@@ -226,6 +227,23 @@ export default function RootLayout({
         />
       </head>
       <body className={`${geist.variable} min-h-full flex flex-col antialiased`}>
+        <Script
+          id="google-analytics"
+          src="https://www.googletagmanager.com/gtag/js?id=G-2CWGQX39VX"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-analytics-config"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-2CWGQX39VX');
+            `,
+          }}
+        />
         <main id="main-content" className="flex-grow">
           {children}
         </main>

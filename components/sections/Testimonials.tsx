@@ -56,6 +56,7 @@ export default function Testimonials() {
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [mobileControlsVisible, setMobileControlsVisible] = useState(false);
 
   const current = videos[active];
   const previous = videos[(active - 1 + videos.length) % videos.length];
@@ -84,6 +85,7 @@ export default function Testimonials() {
     setActive((index + videos.length) % videos.length);
     setTime(0);
     setPlaying(true);
+    setMobileControlsVisible(false);
   };
 
   const seek = (seconds: number) => {
@@ -157,6 +159,8 @@ export default function Testimonials() {
                 onToggleMuted={() => setMuted((value) => !value)}
                 onSeek={seek}
                 onScrub={setTime}
+                mobileControlsVisible={mobileControlsVisible}
+                onToggleMobileControls={() => setMobileControlsVisible((value) => !value)}
               />
             </motion.div>
           </AnimatePresence>
@@ -207,6 +211,8 @@ function VideoCard({
   onToggleMuted,
   onSeek,
   onScrub,
+  mobileControlsVisible = false,
+  onToggleMobileControls,
 }: {
   video: (typeof videos)[number];
   preview?: boolean;
@@ -217,15 +223,40 @@ function VideoCard({
   onToggleMuted?: () => void;
   onSeek?: (seconds: number) => void;
   onScrub?: (seconds: number) => void;
+  mobileControlsVisible?: boolean;
+  onToggleMobileControls?: () => void;
 }) {
+  const mobileVisibleClass = mobileControlsVisible
+    ? "opacity-100 pointer-events-auto"
+    : "opacity-0 pointer-events-none";
+
   return (
-    <div className={`group/video relative aspect-video overflow-hidden rounded-[1.25rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg sm:rounded-[1.75rem] ${preview ? "scale-110" : ""}`}>
+    <div
+      className={`group/video relative aspect-video overflow-hidden rounded-[1.25rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg sm:rounded-[1.75rem] ${preview ? "scale-110" : "cursor-pointer sm:cursor-default"}`}
+      onClick={() => {
+        if (!preview) {
+          onToggleMobileControls?.();
+        }
+      }}
+      onKeyDown={(event) => {
+        if (!preview && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onToggleMobileControls?.();
+        }
+      }}
+      role={preview ? undefined : "button"}
+      tabIndex={preview ? undefined : 0}
+      aria-label={preview ? undefined : "Video-Steuerung ein- oder ausblenden"}
+    >
       <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
       <div className={`absolute inset-0 ${preview ? "bg-coffee-950/55" : "bg-[radial-gradient(circle_at_30%_20%,rgba(255,251,245,0.45),transparent_34%),linear-gradient(135deg,rgba(26,15,8,0.25),rgba(26,15,8,0.70))]"}`} />
       {!preview && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100">
+        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 sm:pointer-events-auto sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100 ${mobileVisibleClass}`}>
           <button
-            onClick={onTogglePlaying}
+            onClick={(event) => {
+              event.stopPropagation();
+              onTogglePlaying?.();
+            }}
             className="flex h-14 w-14 items-center justify-center rounded-full bg-cream-50/95 text-coffee-950 shadow-warm ring-1 ring-white/70 transition-transform hover:scale-105 sm:h-20 sm:w-20"
             aria-label={playing ? "Video pausieren" : "Video starten"}
           >
@@ -235,7 +266,7 @@ function VideoCard({
       )}
       {!preview && (
         <>
-          <div className="absolute left-4 right-4 bottom-4 sm:left-6 sm:right-6 sm:bottom-6">
+          <div className={`absolute left-4 right-4 bottom-4 transition-opacity duration-200 sm:left-6 sm:right-6 sm:bottom-6 sm:pointer-events-auto sm:opacity-100 ${mobileVisibleClass}`}>
             <div className="text-cream-50 text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-none">{video.title}</div>
             <div className="mt-1.5 text-cream-100/90 text-xs leading-snug sm:mt-2 sm:text-sm md:text-base">{video.person} · {video.label}</div>
             <input
@@ -244,30 +275,40 @@ function VideoCard({
               min={0}
               max={DURATION}
               value={time}
+              onClick={(event) => event.stopPropagation()}
               onChange={(event) => onScrub?.(Number(event.target.value))}
               className="mt-3 h-1.5 w-full accent-cream-50 opacity-100 transition-opacity duration-200 sm:mt-5 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100"
             />
           </div>
-          <div className="absolute top-3 left-3 rounded-full bg-cream-50/90 px-2.5 py-1 text-[11px] font-black text-coffee-950 sm:top-5 sm:left-5 sm:px-3 sm:text-xs">
+          <div className={`absolute top-3 left-3 rounded-full bg-cream-50/90 px-2.5 py-1 text-[11px] font-black text-coffee-950 transition-opacity duration-200 sm:top-5 sm:left-5 sm:px-3 sm:text-xs sm:pointer-events-auto sm:opacity-100 ${mobileVisibleClass}`}>
             Platzhalter
           </div>
-          <div className="absolute right-4 top-3 flex items-center gap-2 opacity-100 transition-opacity duration-200 sm:right-5 sm:top-auto sm:bottom-16 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100">
+          <div className={`absolute right-4 top-3 flex items-center gap-2 transition-opacity duration-200 sm:right-5 sm:top-auto sm:bottom-16 sm:pointer-events-auto sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100 ${mobileVisibleClass}`}>
             <button
-              onClick={() => onSeek?.(-10)}
+              onClick={(event) => {
+                event.stopPropagation();
+                onSeek?.(-10);
+              }}
               className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
               aria-label="10 Sekunden zurück"
             >
               <SkipIcon direction="back" />
             </button>
             <button
-              onClick={() => onSeek?.(10)}
+              onClick={(event) => {
+                event.stopPropagation();
+                onSeek?.(10);
+              }}
               className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
               aria-label="10 Sekunden vorspulen"
             >
               <SkipIcon direction="forward" />
             </button>
             <button
-              onClick={onToggleMuted}
+              onClick={(event) => {
+                event.stopPropagation();
+                onToggleMuted?.();
+              }}
               className="h-8 rounded-full bg-cream-50/90 px-2.5 text-[11px] font-black text-coffee-950 shadow-warm transition-transform hover:scale-105 sm:h-9 sm:px-3 sm:text-xs"
               aria-label={muted ? "Ton einschalten" : "Stumm schalten"}
             >
