@@ -45,20 +45,24 @@ export function emailShell(content: string) {
 export function reviewCta({ googleReviewUrl }: ReviewCtaOptions) {
   if (googleReviewUrl) {
     return `
-      <div style="margin:28px 0 0;padding:22px;border-radius:20px;background:linear-gradient(135deg,#2C1A11 0%,#7A5238 100%);color:#FFFBF5;">
-        <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E8D2B8;margin:0 0 8px;">Google Rezension</div>
-        <h2 style="margin:0 0 10px;font-size:22px;line-height:1.2;color:#FFFBF5;">Ihre Erfahrung hilft anderen Betrieben.</h2>
-        <p style="margin:0 0 18px;color:#F2E4D2;line-height:1.6;">Wenn Sie mit Stamped zufrieden sind, freuen wir uns sehr über eine kurze Bewertung auf Google.</p>
-        <a href="${googleReviewUrl}" style="display:inline-block;background:#FFFBF5;color:#2C1A11;text-decoration:none;border-radius:14px;padding:13px 18px;font-weight:800;">Stamped auf Google bewerten</a>
+      <div style="margin:30px 0 0;padding:0;border-radius:24px;background:linear-gradient(135deg,#1A0F08 0%,#5B3A29 46%,#B68A66 100%);color:#FFFBF5;overflow:hidden;box-shadow:0 16px 36px rgba(91,58,41,.24);">
+        <div style="padding:24px 24px 22px;background:radial-gradient(circle at top right,rgba(255,251,245,.22),transparent 36%),linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0));">
+          <div style="display:inline-block;margin:0 0 12px;padding:7px 11px;border-radius:999px;background:rgba(255,251,245,.16);color:#FFFBF5;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;">⭐ Google Rezension</div>
+          <h2 style="margin:0 0 10px;font-size:24px;line-height:1.18;color:#FFFBF5;">Deine Bewertung macht Stamped sichtbarer.</h2>
+          <p style="margin:0 0 20px;color:#F2E4D2;line-height:1.65;">Wenn dir Stamped gefällt, freuen wir uns riesig über eine kurze Google-Bewertung. Das hilft anderen Geschäften, digitale Stempelkarten schneller zu entdecken. 🙌</p>
+          <a href="${googleReviewUrl}" style="display:inline-block;background:#FFFBF5;color:#1A0F08;text-decoration:none;border-radius:16px;padding:15px 22px;font-weight:900;box-shadow:0 10px 24px rgba(26,15,8,.28);">⭐ Jetzt auf Google bewerten →</a>
+        </div>
       </div>
     `;
   }
 
   return `
-    <div style="margin:28px 0 0;padding:22px;border-radius:20px;background:#F2E4D2;border:1px solid #E8D2B8;">
-      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7A5238;margin:0 0 8px;">Google Rezension</div>
-      <h2 style="margin:0 0 10px;font-size:22px;line-height:1.2;color:#1A0F08;">Bewertungslink wird vorbereitet.</h2>
-      <p style="margin:0;color:#5B3A29;line-height:1.6;">Sobald das Google Unternehmensprofil bestätigt ist, wird dieser Bereich direkt zur Stamped Google Rezension führen.</p>
+    <div style="margin:30px 0 0;padding:0;border-radius:24px;background:linear-gradient(135deg,#2C1A11 0%,#7A5238 100%);color:#FFFBF5;overflow:hidden;box-shadow:0 16px 36px rgba(91,58,41,.2);">
+      <div style="padding:24px;background:radial-gradient(circle at top right,rgba(255,251,245,.18),transparent 38%);">
+        <div style="display:inline-block;margin:0 0 12px;padding:7px 11px;border-radius:999px;background:rgba(255,251,245,.16);color:#FFFBF5;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;">⭐ Google Rezension</div>
+        <h2 style="margin:0 0 10px;font-size:24px;line-height:1.18;color:#FFFBF5;">Bewertungslink wird vorbereitet.</h2>
+        <p style="margin:0;color:#F2E4D2;line-height:1.65;">Sobald unser Google Unternehmensprofil bestätigt ist, erscheint hier automatisch der direkte Button zur Stamped Google Rezension. ✨</p>
+      </div>
     </div>
   `;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const perks = [
@@ -9,13 +9,80 @@ const perks = [
   { title: "Persönlicher Kontakt", desc: "Direkter Draht zum Gründerteam, kein Ticket-System, keine Wartezeit." },
 ];
 
+type ApplicantType = "business" | "customer";
+
+type PlaceResult = {
+  name: string;
+  address: string;
+  displayName: string;
+  category: string;
+};
+
 export default function Testkunde() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [restaurant, setRestaurant] = useState("");
+  const [applicantType, setApplicantType] = useState<ApplicantType>("business");
+  const [selectedPlace, setSelectedPlace] = useState<PlaceResult | null>(null);
+  const [placeResults, setPlaceResults] = useState<PlaceResult[]>([]);
+  const [searchingPlaces, setSearchingPlaces] = useState(false);
+  const [placeError, setPlaceError] = useState("");
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (applicantType !== "business") {
+      return;
+    }
+
+    const query = restaurant.trim();
+
+    if (query.length < 3 || selectedPlace?.displayName === query) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(async () => {
+      setSearchingPlaces(true);
+      setPlaceError("");
+
+      try {
+        const response = await fetch(`/api/place-search?q=${encodeURIComponent(query)}`, {
+          signal: controller.signal,
+        });
+        const result = (await response.json()) as {
+          ok?: boolean;
+          error?: string;
+          results?: PlaceResult[];
+        };
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || "Die Geschäftssuche ist gerade nicht erreichbar.");
+        }
+
+        setPlaceResults(result.results || []);
+      } catch (searchError) {
+        if (searchError instanceof DOMException && searchError.name === "AbortError") {
+          return;
+        }
+
+        setPlaceResults([]);
+        setPlaceError(
+          searchError instanceof Error
+            ? searchError.message
+            : "Die Geschäftssuche ist gerade nicht erreichbar.",
+        );
+      } finally {
+        setSearchingPlaces(false);
+      }
+    }, 450);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timeout);
+    };
+  }, [applicantType, restaurant, selectedPlace]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,8 +91,11 @@ export default function Testkunde() {
 
     const form = new FormData(e.currentTarget);
     const payload = {
+      applicantType,
       name: String(form.get("name") || ""),
-      restaurant: String(form.get("restaurant") || ""),
+      restaurant: applicantType === "business" ? selectedPlace?.name || restaurant : "",
+      businessAddress: applicantType === "business" ? selectedPlace?.address || "" : "",
+      placeDisplayName: applicantType === "business" ? selectedPlace?.displayName || "" : "",
       email: String(form.get("email") || ""),
       website: String(form.get("website") || ""),
     };
@@ -150,11 +220,45 @@ export default function Testkunde() {
                   <div className="mb-6">
                     <div className="text-coffee-950 text-2xl font-bold mb-2 tracking-tight">Testkunde werden.</div>
                     <p className="text-coffee-800/80 text-sm leading-relaxed">
-                      Erzählen Sie uns kurz von Ihrem Gastronomiebetrieb, wir melden uns persönlich.
+                      Wählen Sie aus, ob Sie Stamped als Geschäft oder als Kunde testen möchten.
                     </p>
                   </div>
 
                   <div className="space-y-4">
+                    <div>
+                      <label className="block text-coffee-700/80 text-xs font-semibold uppercase tracking-widest mb-2">
+                        Ich möchte testen als
+                      </label>
+                      <div className="grid grid-cols-2 gap-2 rounded-2xl border border-coffee-300/40 bg-cream-50/55 p-1">
+                        {[
+                          { value: "business", label: "Geschäft" },
+                          { value: "customer", label: "Kunde" },
+                        ].map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={() => {
+                              setApplicantType(option.value as ApplicantType);
+                              setError("");
+                              setPlaceError("");
+                              setPlaceResults([]);
+                              setSelectedPlace(null);
+                              if (option.value === "customer") {
+                                setRestaurant("");
+                              }
+                            }}
+                            className={`rounded-xl px-4 py-3 text-sm font-bold transition-all ${
+                              applicantType === option.value
+                                ? "bg-coffee-900 text-cream-50 shadow-warm"
+                                : "text-coffee-800 hover:bg-cream-50"
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-coffee-700/80 text-xs font-semibold uppercase tracking-widest mb-2">
                         Ihr Name
@@ -170,20 +274,83 @@ export default function Testkunde() {
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-coffee-700/80 text-xs font-semibold uppercase tracking-widest mb-2">
-                        Gastronomiebetrieb
-                      </label>
-                      <input
-                        name="restaurant"
-                        type="text"
-                        value={restaurant}
-                        onChange={(e) => setRestaurant(e.target.value)}
-                        required
-                        placeholder="Restaurant Beispiel, München"
-                        className="w-full px-4 py-3 bg-cream-50/70 border border-coffee-300/40 rounded-xl text-coffee-950 text-sm placeholder:text-coffee-500/50 focus:outline-none focus:border-coffee-700 focus:ring-2 focus:ring-coffee-700/15 transition-all"
-                      />
-                    </div>
+                    {applicantType === "business" && (
+                      <div className="relative">
+                        <label className="block text-coffee-700/80 text-xs font-semibold uppercase tracking-widest mb-2">
+                          Geschäft weltweit suchen
+                        </label>
+                        <div className="relative">
+                          <input
+                            type="text"
+                            value={restaurant}
+                            onChange={(e) => {
+                              const value = e.target.value;
+
+                              setRestaurant(value);
+                              setSelectedPlace(null);
+                              setPlaceError("");
+
+                              if (value.trim().length < 3) {
+                                setPlaceResults([]);
+                              }
+                            }}
+                            required
+                            placeholder="z. B. Café Central Frankfurt, MA'LOA Skyline Plaza"
+                            className="w-full px-4 py-3 pr-11 bg-cream-50/70 border border-coffee-300/40 rounded-xl text-coffee-950 text-sm placeholder:text-coffee-500/50 focus:outline-none focus:border-coffee-700 focus:ring-2 focus:ring-coffee-700/15 transition-all"
+                          />
+                          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-coffee-600">
+                            {searchingPlaces ? (
+                              <span className="block h-4 w-4 rounded-full border-2 border-coffee-300 border-t-coffee-800 animate-spin" />
+                            ) : (
+                              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                                <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.7" />
+                                <path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                              </svg>
+                            )}
+                          </div>
+                        </div>
+
+                        {selectedPlace && (
+                          <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                            Ausgewählt: <strong>{selectedPlace.name}</strong>
+                            <span className="block text-emerald-800/80">{selectedPlace.address}</span>
+                          </div>
+                        )}
+
+                        {!selectedPlace && placeResults.length > 0 && (
+                          <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-coffee-200 bg-cream-50 shadow-[0_18px_45px_rgba(91,58,41,.16)]">
+                            {placeResults.map((place) => (
+                              <button
+                                key={place.displayName}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedPlace(place);
+                                  setRestaurant(place.displayName);
+                                  setPlaceResults([]);
+                                  setPlaceError("");
+                                }}
+                                className="block w-full border-b border-coffee-100 px-4 py-3 text-left last:border-b-0 hover:bg-coffee-50 transition-colors"
+                              >
+                                <span className="block text-sm font-bold text-coffee-950">
+                                  {place.name}
+                                </span>
+                                <span className="mt-0.5 block text-xs leading-relaxed text-coffee-700/80">
+                                  {place.address}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+
+                        {placeError && (
+                          <p className="mt-2 text-xs font-medium text-red-800">{placeError}</p>
+                        )}
+
+                        <p className="mt-2 text-xs text-coffee-700/75">
+                          Die ausgewählte Adresse wird automatisch in unserer internen Anfrage angezeigt.
+                        </p>
+                      </div>
+                    )}
 
                     <div>
                       <label className="block text-coffee-700/80 text-xs font-semibold uppercase tracking-widest mb-2">
