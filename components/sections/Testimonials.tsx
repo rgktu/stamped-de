@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const videos = [
@@ -8,24 +8,28 @@ const videos = [
     title: "UNDERDOGS",
     person: "UNDERDOGS Chef",
     label: "Niederrad Bahnhof, Frankfurt am Main",
+    src: "/Niederrad%20Bahnhof.mp4",
     accent: "from-coffee-700 via-coffee-500 to-cream-300",
   },
   {
     title: "COUP BURGER",
     person: "COUP BURGER Chef",
     label: "Schwanheim, Frankfurt am Main",
+    src: "/Schwanheim.mp4",
     accent: "from-[#7A5238] via-[#D1AE89] to-[#FBF4E8]",
   },
   {
     title: "MA'LOA",
     person: "MA'LOA Chef",
     label: "Skyline Plaza, Frankfurt am Main",
+    src: "/Skyline%20Plaza.mp4",
     accent: "from-coffee-950 via-coffee-700 to-coffee-300",
   },
   {
     title: "LEAFAH",
     person: "LEAFAH Mitarbeiter",
     label: "Niederrad, Frankfurt am Main",
+    src: "/Niederrad.mp4",
     accent: "from-[#9C6B45] via-[#F2E4D2] to-[#5B3A29]",
   },
 ];
@@ -55,6 +59,7 @@ export default function Testimonials() {
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
   const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(DURATION);
   const [direction, setDirection] = useState(1);
   const [mobileControlsVisible, setMobileControlsVisible] = useState(false);
 
@@ -62,34 +67,18 @@ export default function Testimonials() {
   const previous = videos[(active - 1 + videos.length) % videos.length];
   const next = videos[(active + 1) % videos.length];
 
-  useEffect(() => {
-    if (!playing) return;
-
-    const interval = window.setInterval(() => {
-      setTime((value) => {
-        if (value >= DURATION) {
-          setDirection(1);
-          setActive((index) => (index + 1) % videos.length);
-          return 0;
-        }
-        return value + 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(interval);
-  }, [playing]);
-
   const goTo = (index: number, nextDirection: number) => {
     if (index === active) return;
     setDirection(nextDirection);
     setActive((index + videos.length) % videos.length);
     setTime(0);
+    setDuration(DURATION);
     setPlaying(true);
     setMobileControlsVisible(false);
   };
 
   const seek = (seconds: number) => {
-    setTime((value) => Math.min(DURATION, Math.max(0, value + seconds)));
+    setTime((value) => Math.min(duration || DURATION, Math.max(0, value + seconds)));
   };
 
   return (
@@ -155,10 +144,14 @@ export default function Testimonials() {
                 playing={playing}
                 muted={muted}
                 time={time}
+                duration={duration}
                 onTogglePlaying={() => setPlaying((value) => !value)}
                 onToggleMuted={() => setMuted((value) => !value)}
                 onSeek={seek}
                 onScrub={setTime}
+                onTimeChange={setTime}
+                onDurationChange={setDuration}
+                onEnded={() => goTo(active + 1, 1)}
                 mobileControlsVisible={mobileControlsVisible}
                 onToggleMobileControls={() => setMobileControlsVisible((value) => !value)}
               />
@@ -207,10 +200,14 @@ function VideoCard({
   playing = true,
   muted = true,
   time = 0,
+  duration = DURATION,
   onTogglePlaying,
   onToggleMuted,
   onSeek,
   onScrub,
+  onTimeChange,
+  onDurationChange,
+  onEnded,
   mobileControlsVisible = false,
   onToggleMobileControls,
 }: {
@@ -219,16 +216,45 @@ function VideoCard({
   playing?: boolean;
   muted?: boolean;
   time?: number;
+  duration?: number;
   onTogglePlaying?: () => void;
   onToggleMuted?: () => void;
   onSeek?: (seconds: number) => void;
   onScrub?: (seconds: number) => void;
+  onTimeChange?: (seconds: number) => void;
+  onDurationChange?: (seconds: number) => void;
+  onEnded?: () => void;
   mobileControlsVisible?: boolean;
   onToggleMobileControls?: () => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const mobileVisibleClass = mobileControlsVisible
     ? "opacity-100 pointer-events-auto"
     : "opacity-0 pointer-events-none";
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+
+    if (!videoElement || preview) {
+      return;
+    }
+
+    if (playing) {
+      void videoElement.play().catch(() => {});
+    } else {
+      videoElement.pause();
+    }
+  }, [playing, preview, video.src]);
+
+  const scrubTo = (seconds: number) => {
+    const videoElement = videoRef.current;
+
+    if (videoElement) {
+      videoElement.currentTime = seconds;
+    }
+
+    onScrub?.(seconds);
+  };
 
   return (
     <div
@@ -248,8 +274,36 @@ function VideoCard({
       tabIndex={preview ? undefined : 0}
       aria-label={preview ? undefined : "Video-Steuerung ein- oder ausblenden"}
     >
-      <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
-      <div className={`absolute inset-0 ${preview ? "bg-coffee-950/55" : "bg-[radial-gradient(circle_at_30%_20%,rgba(255,251,245,0.45),transparent_34%),linear-gradient(135deg,rgba(26,15,8,0.25),rgba(26,15,8,0.70))]"}`} />
+      <video
+        ref={videoRef}
+        key={video.src}
+        src={video.src}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay={playing && !preview}
+        muted={muted}
+        playsInline
+        preload={preview ? "metadata" : "auto"}
+        controls={false}
+        onLoadedMetadata={(event) => {
+          if (!preview) {
+            const videoDuration = event.currentTarget.duration;
+            if (Number.isFinite(videoDuration) && videoDuration > 0) {
+              onDurationChange?.(videoDuration);
+            }
+          }
+        }}
+        onTimeUpdate={(event) => {
+          if (!preview) {
+            onTimeChange?.(event.currentTarget.currentTime);
+          }
+        }}
+        onEnded={() => {
+          if (!preview) {
+            onEnded?.();
+          }
+        }}
+      />
+      <div className={`absolute inset-0 ${preview ? "bg-coffee-950/60" : "bg-gradient-to-t from-coffee-950/80 via-coffee-950/20 to-coffee-950/25"}`} />
       {!preview && (
         <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 sm:pointer-events-auto sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100 ${mobileVisibleClass}`}>
           <button
@@ -273,15 +327,12 @@ function VideoCard({
               aria-label="Video-Zeit"
               type="range"
               min={0}
-              max={DURATION}
+              max={duration || DURATION}
               value={time}
               onClick={(event) => event.stopPropagation()}
-              onChange={(event) => onScrub?.(Number(event.target.value))}
+              onChange={(event) => scrubTo(Number(event.target.value))}
               className="mt-3 h-1.5 w-full accent-cream-50 opacity-100 transition-opacity duration-200 sm:mt-5 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100"
             />
-          </div>
-          <div className={`absolute top-3 left-3 rounded-full bg-cream-50/90 px-2.5 py-1 text-[11px] font-black text-coffee-950 transition-opacity duration-200 sm:top-5 sm:left-5 sm:px-3 sm:text-xs sm:pointer-events-auto sm:opacity-100 ${mobileVisibleClass}`}>
-            Platzhalter
           </div>
           <div className={`absolute right-4 top-3 flex items-center gap-2 transition-opacity duration-200 sm:right-5 sm:top-auto sm:bottom-16 sm:pointer-events-auto sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100 ${mobileVisibleClass}`}>
             <button
@@ -315,7 +366,7 @@ function VideoCard({
               {muted ? "Ton aus" : "Ton an"}
             </button>
             <div className="hidden md:block rounded-full bg-coffee-950/55 px-3 py-2 text-xs font-bold text-cream-50 tabular-nums">
-              {formatTime(time)} / {formatTime(DURATION)}
+              {formatTime(time)} / {formatTime(duration || DURATION)}
             </div>
           </div>
         </>
