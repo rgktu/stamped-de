@@ -14,11 +14,44 @@ export default function Testkunde() {
   const [name, setName] = useState("");
   const [restaurant, setRestaurant] = useState("");
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email) return;
-    setSent(true);
+    setLoading(true);
+    setError("");
+
+    const form = new FormData(e.currentTarget);
+    const payload = {
+      name: String(form.get("name") || ""),
+      restaurant: String(form.get("restaurant") || ""),
+      email: String(form.get("email") || ""),
+      website: String(form.get("website") || ""),
+    };
+
+    try {
+      const response = await fetch("/api/testkunde", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Die Anfrage konnte nicht gesendet werden.");
+      }
+
+      setSent(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Die Anfrage konnte nicht gesendet werden.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -127,6 +160,7 @@ export default function Testkunde() {
                         Ihr Name
                       </label>
                       <input
+                        name="name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -141,6 +175,7 @@ export default function Testkunde() {
                         Gastronomiebetrieb
                       </label>
                       <input
+                        name="restaurant"
                         type="text"
                         value={restaurant}
                         onChange={(e) => setRestaurant(e.target.value)}
@@ -155,6 +190,7 @@ export default function Testkunde() {
                         E-Mail
                       </label>
                       <input
+                        name="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -165,11 +201,27 @@ export default function Testkunde() {
                     </div>
                   </div>
 
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+
+                  {error && (
+                    <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                      {error}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5"
+                    disabled={loading}
+                    className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 bg-coffee-900 hover:bg-coffee-950 text-cream-50 font-semibold rounded-xl btn-glow-primary hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                   >
-                    Anfrage senden
+                    {loading ? "Wird gesendet..." : "Anfrage senden"}
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

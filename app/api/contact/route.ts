@@ -1,4 +1,5 @@
 import { SITE } from "@/lib/seo";
+import { emailShell, escapeHtml, reviewCta, row } from "@/lib/email-templates";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const SUBJECT_ROUTES = {
@@ -101,7 +102,12 @@ export async function POST(request: Request) {
         from,
         to: email,
         subject: "Danke für deine Anfrage bei Stamped",
-        html: buildAutoReplyEmail({ firstName, subject: route.label, fromEmail: to }),
+        html: buildAutoReplyEmail({
+          firstName,
+          subject: route.label,
+          fromEmail: to,
+          googleReviewUrl: process.env.GOOGLE_REVIEW_URL,
+        }),
       }),
     ]);
 
@@ -164,10 +170,12 @@ function buildAutoReplyEmail({
   firstName,
   subject,
   fromEmail,
+  googleReviewUrl,
 }: {
   firstName: string;
   subject: string;
   fromEmail: string;
+  googleReviewUrl?: string;
 }) {
   return emailShell(`
     <div style="display:inline-block;margin:0 0 14px;padding:7px 11px;border-radius:999px;background:#F2E4D2;color:#5B3A29;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;">Nachricht erhalten</div>
@@ -176,54 +184,8 @@ function buildAutoReplyEmail({
     <p style="margin:0 0 18px;color:#5B3A29;line-height:1.7;">Diese automatische Bestätigung wurde von <strong>${escapeHtml(fromEmail)}</strong> gesendet. Das passende Stamped Team meldet sich in der Regel innerhalb von 24 Stunden persönlich bei dir.</p>
     <p style="margin:0 0 24px;color:#5B3A29;line-height:1.7;">Bis dahin kannst du dir unsere digitale Stempelkarte und die Möglichkeiten für Online-Stempelkarten in Ruhe ansehen.</p>
     <a href="${SITE.url}" style="display:inline-block;background:#5B3A29;color:#FFFBF5;text-decoration:none;border-radius:14px;padding:14px 20px;font-weight:700;">Stamped App ansehen</a>
+    ${reviewCta({ googleReviewUrl })}
   `);
-}
-
-function emailShell(content: string) {
-  const bannerUrl = `${SITE.url}/email-banner-stamped.png`;
-  const logoUrl = `${SITE.url}/icon-192.png`;
-
-  return `
-    <!doctype html>
-    <html lang="de">
-      <body style="margin:0;background:#FBF4E8;font-family:Arial,Helvetica,sans-serif;color:#2C1A11;">
-        <div style="max-width:720px;margin:0 auto;padding:28px 16px;">
-          <div style="overflow:hidden;border-radius:24px;background:#FFFBF5;border:1px solid #E8D2B8;box-shadow:0 18px 50px rgba(91,58,41,.12);">
-            <div style="padding:18px 22px;background:#1A0F08;color:#FFFBF5;">
-              <table role="presentation" style="width:100%;border-collapse:collapse;">
-                <tr>
-                  <td style="vertical-align:middle;">
-                    <img src="${logoUrl}" alt="Stamped App Logo" width="42" height="42" style="display:inline-block;vertical-align:middle;border-radius:12px;margin-right:12px;" />
-                    <span style="display:inline-block;vertical-align:middle;font-size:20px;font-weight:900;letter-spacing:.04em;color:#FFFBF5;">STAMPED</span>
-                  </td>
-                  <td align="right" style="vertical-align:middle;color:#E8D2B8;font-size:12px;font-weight:700;">Digitale Stempelkarten</td>
-                </tr>
-              </table>
-            </div>
-            <div style="position:relative;">
-              <img src="${bannerUrl}" alt="Stamped, digitale Stempelkarten für Gastronomie" width="720" style="display:block;width:100%;height:auto;border:0;" />
-            </div>
-            <div style="padding:28px;">
-              ${content}
-            </div>
-          </div>
-          <p style="margin:18px 8px 0;color:#7A5238;font-size:12px;line-height:1.6;text-align:center;">
-            Stamped App · Digitale Stempelkarten und Online-Stempelkarten für lokale Betriebe<br />
-            <a href="${SITE.url}" style="color:#5B3A29;text-decoration:none;">stampedapp.de</a>
-          </p>
-        </div>
-      </body>
-    </html>
-  `;
-}
-
-function row(label: string, value: string) {
-  return `
-    <tr>
-      <td style="padding:10px 12px;border-bottom:1px solid #F2E4D2;color:#9C6B45;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;width:140px;">${label}</td>
-      <td style="padding:10px 12px;border-bottom:1px solid #F2E4D2;color:#2C1A11;font-size:15px;">${value}</td>
-    </tr>
-  `;
 }
 
 function clean(value: unknown) {
@@ -236,13 +198,4 @@ function isValidEmail(email: string) {
 
 function getSubjectRoute(subject: string) {
   return SUBJECT_ROUTES[subject as keyof typeof SUBJECT_ROUTES];
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }
