@@ -77,10 +77,6 @@ export default function Testimonials() {
     setMobileControlsVisible(false);
   };
 
-  const seek = (seconds: number) => {
-    setTime((value) => Math.min(duration || DURATION, Math.max(0, value + seconds)));
-  };
-
   return (
     <section className="relative py-18 sm:py-24 lg:py-28 bg-cream-100 overflow-hidden">
       <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(91,58,41,1) 1px, transparent 0)", backgroundSize: "32px 32px" }} />
@@ -147,7 +143,6 @@ export default function Testimonials() {
                 duration={duration}
                 onTogglePlaying={() => setPlaying((value) => !value)}
                 onToggleMuted={() => setMuted((value) => !value)}
-                onSeek={seek}
                 onScrub={setTime}
                 onTimeChange={setTime}
                 onDurationChange={setDuration}
@@ -203,7 +198,6 @@ function VideoCard({
   duration = DURATION,
   onTogglePlaying,
   onToggleMuted,
-  onSeek,
   onScrub,
   onTimeChange,
   onDurationChange,
@@ -219,7 +213,6 @@ function VideoCard({
   duration?: number;
   onTogglePlaying?: () => void;
   onToggleMuted?: () => void;
-  onSeek?: (seconds: number) => void;
   onScrub?: (seconds: number) => void;
   onTimeChange?: (seconds: number) => void;
   onDurationChange?: (seconds: number) => void;
@@ -248,12 +241,20 @@ function VideoCard({
 
   const scrubTo = (seconds: number) => {
     const videoElement = videoRef.current;
+    const nextTime = Math.min(duration || DURATION, Math.max(0, seconds));
 
     if (videoElement) {
-      videoElement.currentTime = seconds;
+      videoElement.currentTime = nextTime;
     }
 
-    onScrub?.(seconds);
+    onScrub?.(nextTime);
+  };
+
+  const seekBy = (seconds: number) => {
+    const videoElement = videoRef.current;
+    const currentTime = videoElement?.currentTime ?? time;
+
+    scrubTo(currentTime + seconds);
   };
 
   return (
@@ -338,9 +339,9 @@ function VideoCard({
             <button
               onClick={(event) => {
                 event.stopPropagation();
-                onSeek?.(-10);
+                seekBy(-10);
               }}
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105 sm:h-9 sm:w-9"
               aria-label="10 Sekunden zurück"
             >
               <SkipIcon direction="back" />
@@ -348,9 +349,9 @@ function VideoCard({
             <button
               onClick={(event) => {
                 event.stopPropagation();
-                onSeek?.(10);
+                seekBy(10);
               }}
-              className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105 sm:h-9 sm:w-9"
               aria-label="10 Sekunden vorspulen"
             >
               <SkipIcon direction="forward" />
@@ -363,7 +364,7 @@ function VideoCard({
               className="h-8 rounded-full bg-cream-50/90 px-2.5 text-[11px] font-black text-coffee-950 shadow-warm transition-transform hover:scale-105 sm:h-9 sm:px-3 sm:text-xs"
               aria-label={muted ? "Ton einschalten" : "Stumm schalten"}
             >
-              {muted ? "Ton aus" : "Ton an"}
+              {muted ? "Ton an" : "Ton aus"}
             </button>
             <div className="hidden md:block rounded-full bg-coffee-950/55 px-3 py-2 text-xs font-bold text-cream-50 tabular-nums">
               {formatTime(time)} / {formatTime(duration || DURATION)}
