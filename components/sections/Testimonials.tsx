@@ -341,7 +341,7 @@ function VideoCard({
       )}
       {!preview && (
         <>
-          <div className={`absolute left-4 right-4 bottom-4 transition-opacity duration-200 sm:left-6 sm:right-6 sm:bottom-6 sm:pointer-events-auto sm:opacity-100 ${mobileVisibleClass}`}>
+          <div className={`absolute left-4 right-4 bottom-4 transition-all duration-300 ease-out sm:left-6 sm:right-6 sm:bottom-6 sm:pointer-events-auto sm:translate-y-5 sm:opacity-100 sm:group-hover/video:translate-y-0 sm:group-focus-within/video:translate-y-0 ${mobileVisibleClass}`}>
             <div className="text-cream-50 text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-none">{video.title}</div>
             <div className="mt-1.5 text-cream-100/90 text-xs leading-snug sm:mt-2 sm:text-sm md:text-base">{video.person} · {video.label}</div>
             <input
