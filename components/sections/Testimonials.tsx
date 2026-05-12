@@ -91,7 +91,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="relative py-28 bg-cream-100 overflow-hidden">
+    <section className="relative py-18 sm:py-24 lg:py-28 bg-cream-100 overflow-hidden">
       <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, rgba(91,58,41,1) 1px, transparent 0)", backgroundSize: "32px 32px" }} />
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[420px] bg-coffee-300/25 rounded-full blur-[130px]" />
 
@@ -101,15 +101,15 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-14 lg:mb-16"
         >
           <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
             Kundenstimmen
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight">
+          <h2 className="text-[2.35rem] sm:text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight leading-[1.05]">
             Echte Stimmen. Als Video.
           </h2>
-          <p className="mt-5 text-coffee-800/85 text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-coffee-800/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
             Lokale Betriebe aus Frankfurt zeigen, wie digitale Stempelkarten im Alltag funktionieren und Stammkunden einfacher wiederkommen.
           </p>
         </motion.div>
@@ -124,14 +124,14 @@ export default function Testimonials() {
 
           <button
             onClick={() => goTo(active - 1, -1)}
-            className="absolute left-1 md:left-3 lg:-left-2 xl:-left-8 top-[44%] z-20 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16"
+            className="absolute left-1 md:left-3 lg:-left-2 xl:-left-8 top-[44%] z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16 lg:flex"
             aria-label="Vorheriges Video"
           >
             <ChevronIcon direction="left" />
           </button>
           <button
             onClick={() => goTo(active + 1, 1)}
-            className="absolute right-1 md:right-3 lg:-right-2 xl:-right-8 top-[44%] z-20 flex h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16"
+            className="absolute right-1 md:right-3 lg:-right-2 xl:-right-8 top-[44%] z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-coffee-950 text-cream-50 shadow-warm-lg transition-all hover:scale-105 hover:bg-coffee-900 md:h-16 md:w-16 lg:flex"
             aria-label="Nächstes Video"
           >
             <ChevronIcon direction="right" />
@@ -146,7 +146,7 @@ export default function Testimonials() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 mx-auto max-w-5xl px-3 sm:px-0"
+              className="relative z-10 mx-auto max-w-5xl sm:px-0"
             >
               <VideoCard
                 video={current}
@@ -161,7 +161,27 @@ export default function Testimonials() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-6 flex justify-center gap-2">
+          <div className="mt-5 flex items-center justify-center gap-4 lg:hidden">
+            <button
+              onClick={() => goTo(active - 1, -1)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-coffee-200 bg-cream-50 text-coffee-950 shadow-warm transition-all active:scale-95"
+              aria-label="Vorheriges Video"
+            >
+              <ChevronIcon direction="left" />
+            </button>
+            <div className="rounded-full border border-coffee-200 bg-cream-50 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-coffee-700 shadow-warm">
+              {active + 1} / {videos.length}
+            </div>
+            <button
+              onClick={() => goTo(active + 1, 1)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-coffee-200 bg-cream-50 text-coffee-950 shadow-warm transition-all active:scale-95"
+              aria-label="Nächstes Video"
+            >
+              <ChevronIcon direction="right" />
+            </button>
+          </div>
+
+          <div className="mt-5 sm:mt-6 flex justify-center gap-2">
             {videos.map((video, index) => (
               <button
                 key={video.title}
@@ -199,14 +219,14 @@ function VideoCard({
   onScrub?: (seconds: number) => void;
 }) {
   return (
-    <div className={`group/video relative aspect-video overflow-hidden rounded-[1.75rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg ${preview ? "scale-110" : ""}`}>
+    <div className={`group/video relative aspect-video overflow-hidden rounded-[1.25rem] border border-coffee-200/70 bg-coffee-950 shadow-warm-lg sm:rounded-[1.75rem] ${preview ? "scale-110" : ""}`}>
       <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
       <div className={`absolute inset-0 ${preview ? "bg-coffee-950/55" : "bg-[radial-gradient(circle_at_30%_20%,rgba(255,251,245,0.45),transparent_34%),linear-gradient(135deg,rgba(26,15,8,0.25),rgba(26,15,8,0.70))]"}`} />
       {!preview && (
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100">
           <button
             onClick={onTogglePlaying}
-            className="flex h-20 w-20 items-center justify-center rounded-full bg-cream-50/95 text-coffee-950 shadow-warm ring-1 ring-white/70 transition-transform hover:scale-105"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-cream-50/95 text-coffee-950 shadow-warm ring-1 ring-white/70 transition-transform hover:scale-105 sm:h-20 sm:w-20"
             aria-label={playing ? "Video pausieren" : "Video starten"}
           >
             {playing ? <PauseIcon /> : <PlayIcon />}
@@ -215,9 +235,9 @@ function VideoCard({
       )}
       {!preview && (
         <>
-          <div className="absolute left-6 right-6 bottom-6">
-            <div className="text-cream-50 text-2xl md:text-3xl font-black tracking-tight">{video.title}</div>
-            <div className="mt-2 text-cream-100/85 text-sm md:text-base">{video.person} · {video.label}</div>
+          <div className="absolute left-4 right-4 bottom-4 sm:left-6 sm:right-6 sm:bottom-6">
+            <div className="text-cream-50 text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-none">{video.title}</div>
+            <div className="mt-1.5 text-cream-100/90 text-xs leading-snug sm:mt-2 sm:text-sm md:text-base">{video.person} · {video.label}</div>
             <input
               aria-label="Video-Zeit"
               type="range"
@@ -225,13 +245,13 @@ function VideoCard({
               max={DURATION}
               value={time}
               onChange={(event) => onScrub?.(Number(event.target.value))}
-              className="mt-5 h-1.5 w-full accent-cream-50 opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100"
+              className="mt-3 h-1.5 w-full accent-cream-50 opacity-100 transition-opacity duration-200 sm:mt-5 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100"
             />
           </div>
-          <div className="absolute top-5 left-5 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-black text-coffee-950">
+          <div className="absolute top-3 left-3 rounded-full bg-cream-50/90 px-2.5 py-1 text-[11px] font-black text-coffee-950 sm:top-5 sm:left-5 sm:px-3 sm:text-xs">
             Platzhalter
           </div>
-          <div className="absolute right-5 bottom-16 flex items-center gap-2 opacity-0 transition-opacity duration-200 group-hover/video:opacity-100 group-focus-within/video:opacity-100">
+          <div className="absolute right-4 top-3 flex items-center gap-2 opacity-100 transition-opacity duration-200 sm:right-5 sm:top-auto sm:bottom-16 sm:opacity-0 sm:group-hover/video:opacity-100 sm:group-focus-within/video:opacity-100">
             <button
               onClick={() => onSeek?.(-10)}
               className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full bg-cream-50/90 text-coffee-950 shadow-warm transition-transform hover:scale-105"
@@ -248,7 +268,7 @@ function VideoCard({
             </button>
             <button
               onClick={onToggleMuted}
-              className="h-9 rounded-full bg-cream-50/90 px-3 text-xs font-black text-coffee-950 shadow-warm transition-transform hover:scale-105"
+              className="h-8 rounded-full bg-cream-50/90 px-2.5 text-[11px] font-black text-coffee-950 shadow-warm transition-transform hover:scale-105 sm:h-9 sm:px-3 sm:text-xs"
               aria-label={muted ? "Ton einschalten" : "Stumm schalten"}
             >
               {muted ? "Ton aus" : "Ton an"}

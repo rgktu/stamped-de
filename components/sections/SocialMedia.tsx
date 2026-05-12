@@ -50,7 +50,7 @@ function PhoneScreenshot({
       className={`group block rounded-[46px] focus:outline-none focus:ring-4 focus:ring-coffee-400/40 ${social.tilt}`}
     >
       <div
-        className={`social-phone-float relative mx-auto ${isFeatured ? "w-[270px] sm:w-[300px] lg:w-[324px]" : "w-[250px] sm:w-[272px] lg:w-[292px]"}`}
+        className={`social-phone-float relative mx-auto ${isFeatured ? "w-[238px] sm:w-[300px] lg:w-[324px]" : "w-[222px] sm:w-[272px] lg:w-[292px]"}`}
         style={{ animationDelay: social.delay }}
       >
         <div className={`absolute -inset-6 rounded-[58px] bg-gradient-to-br ${social.color} blur-2xl opacity-80 group-hover:opacity-100 transition-opacity`} />
@@ -70,13 +70,13 @@ function PhoneScreenshot({
           </div>
         </div>
 
-        <div className="absolute -bottom-5 left-1/2 z-10 w-[86%] -translate-x-1/2 rounded-2xl border border-coffee-200/70 bg-cream-50/90 px-4 py-3 shadow-warm backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="text-coffee-950 text-sm font-black">{social.name}</div>
-              <div className="text-coffee-700/80 text-xs font-semibold">{social.handle}</div>
+        <div className="absolute -bottom-3 left-1/2 z-10 w-[92%] -translate-x-1/2 rounded-2xl border border-coffee-200/70 bg-cream-50/95 px-3 py-2.5 shadow-warm backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1 sm:-bottom-5 sm:w-[86%] sm:px-4 sm:py-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-coffee-950 text-sm font-black leading-tight">{social.name}</div>
+              <div className="truncate text-coffee-700/80 text-[11px] font-semibold sm:text-xs">{social.handle}</div>
             </div>
-            <div className="rounded-full bg-coffee-900 px-3 py-1.5 text-[11px] font-bold text-cream-50">
+            <div className="shrink-0 rounded-full bg-coffee-900 px-3 py-1.5 text-[11px] font-bold leading-none text-cream-50 sm:px-3.5 sm:py-2">
               Öffnen
             </div>
           </div>
@@ -88,7 +88,7 @@ function PhoneScreenshot({
 
 export default function SocialMedia() {
   return (
-    <section className="relative py-28 bg-cream-50 overflow-x-clip">
+    <section className="relative py-16 sm:py-24 lg:py-28 bg-cream-50 overflow-x-clip">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -99,21 +99,21 @@ export default function SocialMedia() {
       <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[820px] h-[360px] rounded-full bg-coffee-200/30 blur-[140px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-14 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-8 lg:gap-14 items-center mb-8 sm:mb-12 lg:mb-16">
           <div>
             <span className="inline-block text-coffee-700 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
               Social Media
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight leading-tight">
+            <h2 className="text-[2.45rem] sm:text-4xl md:text-5xl font-bold text-coffee-950 tracking-tight leading-[1.05]">
               Stamped live erleben.
               <span className="block gradient-text">Direkt auf Social Media.</span>
             </h2>
           </div>
-          <div className="space-y-5">
-            <p className="text-coffee-800/85 text-lg leading-relaxed">
+          <div className="space-y-4 sm:space-y-5">
+            <p className="text-coffee-800/85 text-base leading-relaxed sm:text-lg">
               Folge den offiziellen Stamped Kanälen für die digitale Stempelkarte, Online-Stempelkarten, Pitch-Videos und Updates zur digitalen Kundenbindung. Die verknüpften Profile stärken die Marken-Zuordnung von Stamped App in Suchmaschinen.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               {socials.map((social) => (
                 <Link
                   key={social.name}
@@ -121,20 +121,20 @@ export default function SocialMedia() {
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label={`${social.name} Profil von Stamped App für digitale Stempelkarten öffnen`}
-                  className="inline-flex items-center gap-3 rounded-xl bg-cream-50 border border-coffee-200/70 px-5 py-3 text-coffee-900 shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 transition-all"
+                  className="inline-flex max-w-full items-center gap-2 rounded-xl bg-cream-50 border border-coffee-200/70 px-4 py-2.5 text-coffee-900 shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 transition-all sm:gap-3 sm:px-5 sm:py-3"
                 >
                   <span className="font-bold">{social.name}</span>
-                  <span className="text-coffee-700/70 text-sm">{social.handle}</span>
+                  <span className="truncate text-coffee-700/70 text-sm">{social.handle}</span>
                 </Link>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-20 lg:gap-10 items-end">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-3 lg:gap-10 items-end">
           {socials.map((social, index) => (
-            <div key={social.name} className="relative flex min-h-[620px] flex-col items-center justify-end">
-              <div className="flex min-h-[600px] items-end">
+            <div key={social.name} className="relative flex min-h-[390px] flex-col items-center justify-end sm:min-h-[520px] lg:min-h-[620px]">
+              <div className="flex min-h-[370px] items-end sm:min-h-[500px] lg:min-h-[600px]">
                 <PhoneScreenshot social={social} index={index} />
               </div>
             </div>
