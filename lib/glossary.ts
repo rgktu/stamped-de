@@ -88,7 +88,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
       {
         heading: "Wo lohnt sich QR-Code-Marketing?",
         paragraphs: [
-          "Im Café für die digitale Stempelkarte am Tresen, im Restaurant für die digitale Speisekarte am Tisch, in der Bäckerei für Sonderaktionen am Wochenende, im Friseursalon für Bewertungen nach dem Termin.",
+          "Im Café für die digitale Stempelkarte am Tresen, im Restaurant für die digitale Speisekarte am Tisch, in der Bäckerei für Sonderaktionen am Wochenende oder in der Bar für Happy-Hour-Aktionen.",
           "Wichtig: der QR-Code muss prominent platziert sein, klar beschriftet ('Stempel sammeln') und ein klares Versprechen liefern.",
         ],
       },
@@ -212,7 +212,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
       {
         heading: "Treueprogramm für kleine Betriebe",
         paragraphs: [
-          "Für Cafés, Bäckereien, Restaurants und Friseure ist die digitale Stempelkarte oft die ideale Treueprogramm-Form: einfach für Gäste, datenreich für den Betreiber, ohne Hardware umsetzbar.",
+          "Für Cafés, Bäckereien, Restaurants, Bars, Imbisse und Eisdielen ist die digitale Stempelkarte oft die ideale Treueprogramm-Form: einfach für Gäste, datenreich für den Betreiber, ohne Hardware umsetzbar.",
         ],
       },
     ],

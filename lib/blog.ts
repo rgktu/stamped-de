@@ -57,7 +57,7 @@ export const POSTS: BlogPost[] = [
       {
         heading: "Was Stamped von anderen Loyalty-Apps unterscheidet",
         paragraphs: [
-          "Drei Punkte machen den Unterschied: Erstens ist Stamped vollständig auf Deutsch und mit deutschem Support. Zweitens werden alle Daten ausschließlich auf europäischen Servern gespeichert, vollständige DSGVO-Konformität ohne Aufwand für dich. Drittens gibt es Branchen-spezifische Templates für Cafés, Bäckereien, Restaurants, Friseure, Beauty Salons und Fitnessstudios, statt einer generischen Lösung.",
+          "Drei Punkte machen den Unterschied: Erstens ist Stamped vollständig auf Deutsch und mit deutschem Support. Zweitens werden alle Daten ausschließlich auf europäischen Servern gespeichert, vollständige DSGVO-Konformität ohne Aufwand für dich. Drittens gibt es Gastro-spezifische Templates für Cafés, Bäckereien, Restaurants, Bars, Imbisse, Foodtrucks und Eisdielen, statt einer generischen Lösung.",
           "Hinzu kommt das Pricing: monatlich kündbar, transparent ab 19 Euro im Pro-Plan, ohne Setup-Gebühren oder Provisionen. Du zahlst nicht pro eingelöstem Punkt, sondern eine planbare Pauschale.",
         ],
       },

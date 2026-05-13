@@ -220,16 +220,17 @@ export default function LoesungContent({ vertical }: { vertical: Vertical }) {
       <section className="py-20 bg-cream-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <h2 className="text-2xl md:text-3xl font-bold text-coffee-950 mb-8 tracking-tight">
-            Stamped App für weitere Branchen
+            Stamped App für weitere Gastro-Bereiche
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
               { slug: "cafes", label: "Cafés" },
               { slug: "restaurants", label: "Restaurants" },
               { slug: "baeckereien", label: "Bäckereien" },
-              { slug: "friseure", label: "Friseure" },
-              { slug: "beauty-salons", label: "Beauty Salons" },
-              { slug: "fitnessstudios", label: "Fitnessstudios" },
+              { slug: "bars", label: "Bars" },
+              { slug: "imbisse", label: "Imbisse" },
+              { slug: "foodtrucks", label: "Foodtrucks" },
+              { slug: "eisdielen", label: "Eisdielen" },
             ]
               .filter((v) => v.slug !== vertical.slug)
               .map((v) => (

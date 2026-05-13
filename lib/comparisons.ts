@@ -181,11 +181,11 @@ export const COMPARISONS: Record<string, Comparison> = {
     whyStamped: [
       "DSGVO ist nicht optional in Deutschland, Stamped erfüllt sie nativ.",
       "Deutscher Support spart Zeit bei Onboarding und Fragen.",
-      "Branchen-spezifische Templates für Café, Bäckerei, Friseur und mehr.",
+      "Gastro-spezifische Templates für Café, Restaurant, Bäckerei, Bar, Imbiss und Eisdiele.",
       "Ehrliche Pauschale statt versteckter Transaktionsgebühren.",
     ],
     whenCompetitor:
-      "Wenn dein Betrieb international agiert und du eine englischsprachige Lösung brauchst, gibt es Alternativen. Für deutsche Cafés, Bäckereien und kleine Betriebe ist Stamped die optimierte Wahl.",
+      "Wenn dein Betrieb international agiert und du eine englischsprachige Lösung brauchst, gibt es Alternativen. Für deutsche Cafés, Restaurants, Bäckereien und weitere Gastro-Betriebe ist Stamped die optimierte Wahl.",
     faqs: [
       {
         question: "Was unterscheidet Stamped von internationalen Loyalty-Apps?",

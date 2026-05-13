@@ -2,7 +2,7 @@ export const homepageFaqs = [
   {
     question: "Was ist die Stamped App?",
     answer:
-      "Die Stamped App ist eine digitale Stempelkarte für Gastronomie und lokale Betriebe. Gäste sammeln Stempel per QR-Code und lösen Belohnungen ein, ohne Papierkarte und ohne zusätzliche Hardware.",
+      "Die Stamped App ist eine digitale Stempelkarte für Gastronomie. Gäste sammeln Stempel per QR-Code und lösen Belohnungen ein, ohne Papierkarte und ohne zusätzliche Hardware.",
   },
   {
     question: "Was sind Online Stempelkarten?",
@@ -12,7 +12,7 @@ export const homepageFaqs = [
   {
     question: "Für wen eignen sich digitale Stempelkarten?",
     answer:
-      "Digitale Stempelkarten eignen sich für Cafés, Restaurants, Bäckereien, Bars, Friseure, Beauty Salons, Fitnessstudios und alle lokalen Betriebe, die Stammkundenbindung modern und einfach umsetzen möchten.",
+      "Digitale Stempelkarten eignen sich für Cafés, Restaurants, Bäckereien, Bars, Imbisse, Foodtrucks, Eisdielen und andere Gastronomie-Betriebe, die Stammkundenbindung modern und einfach umsetzen möchten.",
   },
   {
     question: "Brauchen Kunden für Stamped einen App-Download?",

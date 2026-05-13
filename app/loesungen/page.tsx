@@ -7,15 +7,15 @@ import { buildMetadata } from "@/lib/seo";
 import { BreadcrumbsLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Lösungen, Stamped App für jede Branche",
+  title: "Gastronomie Lösungen, digitale Stempelkarten von Stamped",
   description:
-    "Stamped App passt zu deinem Geschäft: Cafés, Restaurants, Bäckereien, Friseure, Beauty Salons, Fitnessstudios, Kleinunternehmen. Finde deine Branchenlösung.",
+    "Stamped App für Gastronomie: digitale Stempelkarten für Cafés, Restaurants, Bäckereien, Bars, Imbisse, Foodtrucks und Eisdielen.",
   path: "/loesungen",
   keywords: [
-    "Stamped App Lösungen",
-    "Loyalty App Branchen",
-    "digitale Stempelkarte Branchen",
-    "Stempelkarte Café Restaurant Friseur",
+    "Stamped App Gastronomie Lösungen",
+    "digitale Stempelkarte Gastronomie",
+    "Loyalty App Gastronomie",
+    "Stempelkarte Café Restaurant Bäckerei Bar",
   ],
 });
 
@@ -48,11 +48,11 @@ export default function LoesungenPage() {
             </span>
             <h1 className="text-5xl md:text-6xl font-bold text-coffee-950 tracking-[-0.02em] leading-[1.05] mb-5">
               Eine App.
-              <span className="sr-only"> Digitale Stempelkarte für </span>
-              <span className="gradient-text">Jede Branche.</span>
+              <span className="sr-only"> Digitale Stempelkarte für Gastronomie </span>
+              <span className="gradient-text">Für Gastronomie.</span>
             </h1>
             <p className="text-coffee-800/85 text-xl leading-relaxed">
-              Die Stamped App bietet als vielseitige digitale Stempelkarte maßgeschneiderte Lösungen für jede Branche und passt sich dabei nahtlos an die spezifischen Anforderungen deines individuellen Geschäfts an, vollkommen ungeachtet dessen, ob du ein gemütliches Café, ein gehobenes Restaurant oder ein modernes Fitnessstudio führst.
+              Die Stamped App bietet digitale Stempelkarten für Cafés, Restaurants, Bäckereien, Bars, Imbisse, Foodtrucks und Eisdielen. Wähle die passende Gastro-Lösung für mehr Stammgäste, QR-Code-Loyalty und einfache Kundenbindung.
             </p>
           </div>
         </section>

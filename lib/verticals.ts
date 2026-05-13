@@ -199,221 +199,166 @@ export const VERTICALS: Record<string, Vertical> = {
     ],
   },
 
-  friseure: {
-    slug: "friseure",
-    title: "Kundenkarten App für Friseure — Stamped App",
-    eyebrow: "Für Friseure & Barbershops",
+  bars: {
+    slug: "bars",
+    title: "Digitale Stempelkarte für Bars — Stamped App",
+    eyebrow: "Für Bars & Lounges",
     subhead:
-      "Aus Walk-Ins werden Stammkunden — mit der digitalen Kundenkarte für Friseursalons und Barbershops.",
-    metaDescription: "Kundenbindung für Friseure & Barbershops: Digitale Kundenkarte mit Termin-Erinnerung per Push und automatischen Belohnungen für Ihre Stammkunden.",
+      "Bring Gäste nach dem ersten Drink wieder zurück — mit digitalen Stempelkarten, Happy-Hour-Aktionen und Belohnungen für Stammgäste.",
+    metaDescription: "Digitale Stempelkarte für Bars & Lounges: Happy Hour, Stammgäste und QR-Code Loyalty mit Stamped. Ohne Hardware, DSGVO-konform.",
     keywords: [
-      "Kundenkarten App Friseur",
-      "Barbershop App",
-      "Friseur Treueprogramm",
-      "digitale Stempelkarte Friseur",
-      "Friseursalon App",
-      "Stamped App Barber",
+      "digitale Stempelkarte Bar",
+      "Loyalty App Bar",
+      "Treueprogramm Bar",
+      "Kundenbindung Bar",
+      "Happy Hour App",
+      "Stamped App Bar",
     ],
-    audience: "Hair Salons & Barbershops",
-    useCaseLabel: "Hair & Barber Loyalty",
+    audience: "Bar & Lounge Owners",
+    useCaseLabel: "Bar Loyalty",
     problems: [
-      "Kunden wechseln zur Konkurrenz, wenn ein Slot fehlt",
-      "Erinnerungen an Termine erfolgen meist manuell",
-      "Bonusprogramme auf Papier wirken altmodisch",
-      "Keine Daten zu Cut-Rhythmus pro Kunde",
+      "Gäste wechseln spontan zwischen Bars",
+      "Happy-Hour-Aktionen erreichen Stammgäste oft zu spät",
+      "Papierkarten passen nicht zum Abendgeschäft",
+      "Keine Übersicht, welche Aktionen Wiederbesuche auslösen",
     ],
     benefits: [
-      {
-        title: "10 Schnitte = 1 gratis",
-        desc: "Klassische Loyalty-Mechanik, modern umgesetzt.",
-      },
-      {
-        title: "Cut-Reminder per Push",
-        desc: "Erinnerung 4–6 Wochen nach letztem Termin — automatisch.",
-      },
-      {
-        title: "Geburtstags-Belohnung",
-        desc: "Persönliche Aktion am Geburtstag deines Kunden.",
-      },
-      {
-        title: "Bewertungs-Boost",
-        desc: "Nach jedem 3. Besuch automatische Bitte um Google-Bewertung.",
-      },
+      { title: "Drink-Belohnungen", desc: "Zum Beispiel 5 Cocktails sammeln und einen Signature Drink erhalten." },
+      { title: "Happy-Hour Push", desc: "Aktiviere Gäste gezielt vor ruhigen Abenden oder besonderen Events." },
+      { title: "Schneller QR-Scan", desc: "Auch bei voller Bar in Sekunden stempeln, ohne neue Hardware." },
+      { title: "Event-Aktionen", desc: "Spezielle Karten für Quiz Night, Live-Musik oder Afterwork einfach anlegen." },
     ],
     faqs: [
       {
-        question: "Wie passt die Stamped App in den Friseuralltag?",
-        answer:
-          "Beim Bezahlen scannt der Mitarbeiter den QR-Code des Kunden — kein zusätzlicher Workflow, kein Aufwand.",
+        question: "Eignet sich Stamped für Bars mit Abendgeschäft?",
+        answer: "Ja. Der QR-Code-Scan ist schnell genug für Stoßzeiten und Belohnungen lassen sich passend zu Drinks, Events oder Happy Hour einstellen.",
       },
       {
-        question: "Kann ich verschiedene Services mit unterschiedlichen Stempeln verbinden?",
-        answer:
-          "Ja, du kannst eigene Karten für Cuts, Bart, Färben oder Komplettpakete anlegen.",
+        question: "Kann ich Aktionen nur für bestimmte Tage nutzen?",
+        answer: "Ja. Du kannst Stempelkarten und Push-Aktionen für einzelne Tage, Events oder saisonale Angebote einsetzen.",
       },
     ],
   },
 
-  "beauty-salons": {
-    slug: "beauty-salons",
-    title: "Loyalty App für Beauty Salons — Stamped App",
-    eyebrow: "Für Kosmetik- & Beauty-Studios",
+  imbisse: {
+    slug: "imbisse",
+    title: "Digitale Stempelkarte für Imbisse — Stamped App",
+    eyebrow: "Für Imbisse & Take-away",
     subhead:
-      "Premium-Kundenbindung für Beauty-Studios — digitale Stempelkarten, Treuepunkte und automatisierte Belohnungen.",
-    metaDescription: "Stamped App: Die Loyalty App für Beauty Salons & Kosmetikstudios. Digitale Kundenkarten, automatische Belohnungen, Termin-Erinnerungen. Kostenlos testen.",
+      "Mach aus Mittagspausen Stammkunden: digitale Stempelkarte per QR-Code für Dönerläden, Burgerläden, Bowls, Pizza und Take-away.",
+    metaDescription: "Digitale Stempelkarte für Imbisse, Take-away und Fast Casual Gastronomie. Mehr Stammkunden per QR-Code, ohne Hardware. Jetzt Stamped testen.",
     keywords: [
-      "Beauty Salon Loyalty App",
-      "Kosmetikstudio App",
-      "Loyalty App Beauty",
-      "digitale Kundenkarte Kosmetik",
-      "Stamped App Beauty",
-      "Beauty Salon Stempelkarte",
+      "digitale Stempelkarte Imbiss",
+      "Loyalty App Imbiss",
+      "Take-away Treueprogramm",
+      "Döner Stempelkarte digital",
+      "Burgerladen Kundenbindung",
+      "Stamped App Imbiss",
     ],
-    audience: "Beauty Salons & Cosmetic Studios",
-    useCaseLabel: "Beauty Loyalty",
+    audience: "Take-away & Quick Service Restaurant Owners",
+    useCaseLabel: "Take-away Loyalty",
     problems: [
-      "Hochpreisige Treatments → wenige Berührungspunkte mit Kunden",
-      "Wettbewerb über Erlebnis, nicht über Preis",
-      "Wiederbesuch-Frequenz schwer zu steuern",
-      "Empfehlungen passieren zufällig statt gesteuert",
+      "Viele Gäste kommen nur zufällig in der Mittagspause",
+      "Papierkarten gehen bei To-go-Bestellungen schnell verloren",
+      "Stoßzeiten lassen kaum Zeit für komplizierte Prozesse",
+      "Aktionen für ruhige Zeiten sind schwer zu kommunizieren",
     ],
     benefits: [
-      {
-        title: "Behandlungs-Stempelkarte",
-        desc: "10. Behandlung als Bonus oder Upgrade — automatisiert.",
-      },
-      {
-        title: "Premium-Look",
-        desc: "Eigenes Branding, eigene Farben — die Karte passt zu deiner Marke.",
-      },
-      {
-        title: "Empfehlungs-Belohnung",
-        desc: "Stammkunden bringen neue Kunden — beide werden belohnt.",
-      },
-      {
-        title: "DSGVO-konform",
-        desc: "Sensible Kundendaten bleiben auf europäischen Servern. Volle Compliance.",
-      },
+      { title: "Lunch-Stempelkarte", desc: "Zum Beispiel 9 Menüs sammeln und das 10. Menü als Belohnung erhalten." },
+      { title: "To-go geeignet", desc: "QR-Code scannen, Stempel vergeben, fertig. Schnell genug für die Mittagspause." },
+      { title: "Ruhige Zeiten füllen", desc: "Schicke Aktionen für Nachmittage oder schwächere Wochentage gezielt an Gäste." },
+      { title: "Mehr Wiederbesuche", desc: "Gäste haben ihre digitale Stempelkarte immer auf dem Smartphone dabei." },
     ],
     faqs: [
       {
-        question: "Lässt sich das Branding der Karten anpassen?",
-        answer:
-          "Ja — Logo, Farben und Bildwelt der Stempelkarten kannst du individuell auf deine Marke anpassen.",
+        question: "Funktioniert Stamped bei schnellen To-go-Bestellungen?",
+        answer: "Ja. Der Scan dauert nur wenige Sekunden und passt in schnelle Abläufe an der Theke.",
       },
       {
-        question: "Sind die Kundendaten DSGVO-konform gespeichert?",
-        answer:
-          "Alle Daten werden ausschließlich auf europäischen Servern verarbeitet — Stamped ist vollständig DSGVO-konform.",
+        question: "Kann ich unterschiedliche Produkte belohnen?",
+        answer: "Ja. Du kannst eigene Karten für Menüs, Kaffee, Bowls, Burger, Pizza oder andere Angebote erstellen.",
       },
     ],
   },
 
-  fitnessstudios: {
-    slug: "fitnessstudios",
-    title: "Loyalty App für Fitnessstudios — Stamped App",
-    eyebrow: "Für Fitnessstudios & Boutique-Gyms",
+  foodtrucks: {
+    slug: "foodtrucks",
+    title: "Digitale Stempelkarte für Foodtrucks — Stamped App",
+    eyebrow: "Für Foodtrucks & Pop-ups",
     subhead:
-      "Belohne Konsistenz statt nur Mitgliedschaft — mit der digitalen Stempelkarte für Fitnessstudios und Boutique-Gyms.",
-    metaDescription: "Stamped App: Die Loyalty App für Fitnessstudios & Gyms. Workout-Stempelkarte, Streak-Belohnungen, Push-Reminder. Mehr aktive Mitglieder. Jetzt testen.",
+      "Bleib bei wechselnden Standorten im Kopf deiner Gäste — mit digitaler Stempelkarte, Standort-Hinweisen und mobilen Belohnungen.",
+    metaDescription: "Stamped für Foodtrucks und Pop-ups: digitale Stempelkarte per QR-Code, Standort-Updates und Kundenbindung ohne feste Filiale.",
     keywords: [
-      "Loyalty App Fitnessstudio",
-      "Gym App Loyalty",
-      "Fitnessstudio Treueprogramm",
-      "Workout Stempelkarte",
-      "Stamped App Fitness",
-      "Boutique Gym Loyalty",
+      "digitale Stempelkarte Foodtruck",
+      "Foodtruck Loyalty App",
+      "Foodtruck Kundenbindung",
+      "Pop-up Restaurant App",
+      "QR-Code Stempelkarte Foodtruck",
+      "Stamped App Foodtruck",
     ],
-    audience: "Fitness Studios & Boutique Gyms",
-    useCaseLabel: "Fitness Loyalty",
+    audience: "Foodtruck & Pop-up Gastronomy Owners",
+    useCaseLabel: "Foodtruck Loyalty",
     problems: [
-      "Mitgliedschaften verpuffen ohne Engagement",
-      "Karteileichen senken die Wahrnehmung der Auslastung",
-      "Wenig Anreiz für Konsistenz nach den ersten Wochen",
-      "Feedback-Loop mit Mitgliedern ist schwach",
+      "Gäste wissen oft nicht, wo der Truck heute steht",
+      "Wiederbesuche sind schwer planbar",
+      "Papierkarten passen nicht zu wechselnden Standorten",
+      "Events bringen Reichweite, aber kaum dauerhafte Kundendaten",
     ],
     benefits: [
-      {
-        title: "Workout-Streaks",
-        desc: "Belohne 10 Workouts in 30 Tagen — automatisch erkannt.",
-      },
-      {
-        title: "Class-Stempelkarten",
-        desc: "Eigene Karten pro Kurs (Yoga, HIIT, Spinning) — gezielte Mechanik.",
-      },
-      {
-        title: "Reaktivierung",
-        desc: "Push-Reminder nach 7 Tagen Inaktivität — bringt Karteileichen zurück.",
-      },
-      {
-        title: "Mitglieds-Insights",
-        desc: "Sieh, welche Kurse und Zeiten am besten ziehen.",
-      },
+      { title: "Mobile Stempelkarte", desc: "Gäste sammeln unabhängig vom Standort direkt auf dem Smartphone." },
+      { title: "Standort-Updates", desc: "Informiere Stammgäste über neue Spots, Events oder Tagesangebote." },
+      { title: "Event-Loyalty", desc: "Erstelle besondere Karten für Festivals, Märkte oder Pop-up-Wochen." },
+      { title: "Keine feste Hardware", desc: "Ein Smartphone oder Tablet reicht für den QR-Code-Scan komplett aus." },
     ],
     faqs: [
       {
-        question: "Brauche ich eine Schnittstelle zu meiner Studiomanagement-Software?",
-        answer:
-          "Nein — die Stamped App läuft autark als ergänzendes Loyalty-Layer. Eine API für Schnittstellen ist optional verfügbar.",
+        question: "Brauche ich für Foodtrucks eine feste Kasse oder Filiale?",
+        answer: "Nein. Stamped funktioniert mobil mit QR-Code und Smartphone oder Tablet, auch bei wechselnden Standorten.",
       },
       {
-        question: "Funktioniert das auch für Class-basierte Boutique-Gyms?",
-        answer:
-          "Sehr gut sogar — du kannst pro Kurs eine eigene Stempelkarte mit eigenen Belohnungen anlegen.",
+        question: "Kann ich Gäste über neue Standorte informieren?",
+        answer: "Ja. Du kannst Stammgäste über Aktionen und Standort-Updates erreichen, sobald sie deine digitale Stempelkarte nutzen.",
       },
     ],
   },
 
-  kleinunternehmen: {
-    slug: "kleinunternehmen",
-    title: "Loyalty App für Kleinunternehmen — Stamped App",
-    eyebrow: "Für kleine Betriebe & lokale Geschäfte",
+  eisdielen: {
+    slug: "eisdielen",
+    title: "Digitale Stempelkarte für Eisdielen — Stamped App",
+    eyebrow: "Für Eisdielen & Dessert-Bars",
     subhead:
-      "Eine Stempelkarte für jedes lokale Geschäft — Buchläden, Eisdielen, Reinigung, Imbiss. Einfach, digital, ohne Hardware.",
-    metaDescription: "Stamped App: Die Loyalty App für Kleinunternehmen & lokale Betriebe. Digitale Stempelkarte ohne Hardware. Mehr Stammkunden, professioneller Auftritt. Kostenlos testen.",
+      "Mehr Stammgäste in der Saison: digitale Stempelkarten für Kugeln, Becher, Waffeln und Dessert-Aktionen per QR-Code.",
+    metaDescription: "Digitale Stempelkarte für Eisdielen und Dessert-Bars. Sammelkarten für Eis, Waffeln und saisonale Aktionen mit Stamped App.",
     keywords: [
-      "Loyalty App Kleinunternehmen",
-      "Kundenbindung lokales Geschäft",
-      "digitale Stempelkarte kleines Geschäft",
-      "Loyalty Programm Einzelhandel",
-      "Stamped App lokal",
+      "digitale Stempelkarte Eisdiele",
+      "Eisdiele Treuekarte digital",
+      "Loyalty App Eisdiele",
+      "Eis Stempelkarte App",
+      "Dessert Bar Kundenbindung",
+      "Stamped App Eisdiele",
     ],
-    audience: "Small Businesses & Local Shops",
-    useCaseLabel: "Small Business Loyalty",
+    audience: "Ice Cream Shop & Dessert Bar Owners",
+    useCaseLabel: "Eisdielen Loyalty",
     problems: [
-      "Werbebudgets sind klein — Mundpropaganda zählt",
-      "Konkurrenz mit Ketten ohne digitale Vorteile",
-      "Stammkunden werden selten aktiv belohnt",
-      "Keine Daten über Wiederholungsbesuche",
+      "Saisonale Gäste kommen oft nur unregelmäßig wieder",
+      "Papierkarten werden zwischen Besuchen vergessen",
+      "Neue Sorten oder Aktionen erreichen Gäste zu spät",
+      "Familien und Stammgäste werden selten gezielt belohnt",
     ],
     benefits: [
-      {
-        title: "Setup in 10 Minuten",
-        desc: "Logo hochladen, Belohnung definieren, QR-Code drucken — fertig.",
-      },
-      {
-        title: "Kein Vertrag",
-        desc: "Monatlich kündbar. Klein anfangen, bei Bedarf upgraden.",
-      },
-      {
-        title: "Branding inklusive",
-        desc: "Karten in deinen Farben, mit deinem Logo — wirkt wie eine eigene App.",
-      },
-      {
-        title: "Lokale Reichweite",
-        desc: "Kunden entdecken dich in der Stamped-App-Karte 'In deiner Nähe'.",
-      },
+      { title: "Eis-Stempelkarte", desc: "Zum Beispiel 10 Kugeln sammeln und eine Kugel gratis freischalten." },
+      { title: "Saison-Aktionen", desc: "Sommerkarte, Waffel-Aktion oder neue Sorte direkt digital bewerben." },
+      { title: "Familienfreundlich", desc: "Digitale Karten sind immer dabei und gehen nicht im Portemonnaie verloren." },
+      { title: "Schnell an der Theke", desc: "QR-Code scannen und weiter bedienen, ohne lange Erklärung." },
     ],
     faqs: [
       {
-        question: "Was kostet die Stamped App für kleine Betriebe?",
-        answer:
-          "Es gibt einen kostenlosen 5-Tage-Test. Danach starten Pläne ab 19 € / Monat — ohne Setup-Gebühren.",
+        question: "Kann Stamped saisonale Aktionen für Eisdielen abbilden?",
+        answer: "Ja. Du kannst saisonale Karten und Belohnungen für Sommer, neue Sorten oder besondere Dessert-Aktionen erstellen.",
       },
       {
-        question: "Funktioniert die Stamped App auch ohne Internet im Laden?",
-        answer:
-          "Der Stempelvorgang braucht eine Internetverbindung. Mobiles Datennetz reicht aber völlig aus — keine spezielle Hardware nötig.",
+        question: "Ist die digitale Stempelkarte schnell genug für die Theke?",
+        answer: "Ja. Der QR-Code-Scan dauert nur wenige Sekunden und eignet sich gut für Stoßzeiten.",
       },
     ],
   },

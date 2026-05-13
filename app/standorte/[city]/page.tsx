@@ -137,20 +137,20 @@ export default async function CityPage({
         <section className="py-20 bg-cream-50">
           <div className="max-w-5xl mx-auto px-6">
             <h2 className="text-3xl md:text-4xl font-bold text-coffee-950 tracking-[-0.02em] mb-3">
-              Stamped App für jede Branche in {name}.
+              Stamped App für Gastronomie in {name}.
             </h2>
             <p className="text-coffee-800/85 text-base mb-10 max-w-2xl">
-              Eine App, sieben Branchen. Wähle die Lösung, die zu deinem Betrieb in {name} passt.
+              Eine App für Cafés, Restaurants, Bäckereien, Bars, Imbisse, Foodtrucks und Eisdielen. Wähle die Lösung, die zu deinem Gastro-Betrieb in {name} passt.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {[
                 { slug: "cafes", label: "Cafés" },
                 { slug: "restaurants", label: "Restaurants" },
                 { slug: "baeckereien", label: "Bäckereien" },
-                { slug: "friseure", label: "Friseure" },
-                { slug: "beauty-salons", label: "Beauty Salons" },
-                { slug: "fitnessstudios", label: "Fitnessstudios" },
-                { slug: "kleinunternehmen", label: "Kleinunternehmen" },
+                { slug: "bars", label: "Bars" },
+                { slug: "imbisse", label: "Imbisse" },
+                { slug: "foodtrucks", label: "Foodtrucks" },
+                { slug: "eisdielen", label: "Eisdielen" },
               ].map((v) => (
                 <Link
                   key={v.slug}

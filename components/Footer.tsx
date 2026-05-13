@@ -13,10 +13,10 @@ const footerLinks = {
     { href: "/loesungen/cafes", label: "Loyalty App für Cafés" },
     { href: "/loesungen/restaurants", label: "Loyalty App für Restaurants" },
     { href: "/loesungen/baeckereien", label: "Stempelkarte für Bäckereien" },
-    { href: "/loesungen/friseure", label: "Kundenkarte für Friseure" },
-    { href: "/loesungen/beauty-salons", label: "Loyalty für Beauty Salons" },
-    { href: "/loesungen/fitnessstudios", label: "Loyalty für Fitnessstudios" },
-    { href: "/loesungen/kleinunternehmen", label: "Für Kleinunternehmen" },
+    { href: "/loesungen/bars", label: "Digitale Stempelkarte für Bars" },
+    { href: "/loesungen/imbisse", label: "Treuekarte für Imbisse" },
+    { href: "/loesungen/foodtrucks", label: "Loyalty App für Foodtrucks" },
+    { href: "/loesungen/eisdielen", label: "Stempelkarte für Eisdielen" },
   ],
   Unternehmen: [
     { href: "/ueber-uns", label: "Über uns" },
@@ -48,7 +48,7 @@ export default function Footer() {
               <span className="text-lg font-semibold text-coffee-950">Stamped</span>
             </div>
             <p className="text-coffee-800/85 text-sm leading-relaxed max-w-xs">
-              Mit Stamped machen wir aus Papier Vergangenheit. Digitale Kundenbindung für moderne Gastronomie und kleine Betriebe.
+              Mit Stamped machen wir aus Papier Vergangenheit. Digitale Kundenbindung für moderne Gastronomie.
             </p>
             <p className="text-coffee-700/85 text-xs mt-6">
               © {new Date().getFullYear()} Stamped. Alle Rechte vorbehalten.

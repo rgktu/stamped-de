@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "Stamped App, Digitale Stempelkarte für die Gastronomie",
     template: "%s · Stamped App",
   },
-  description: "Die moderne Loyalty-Lösung für lokale Betriebe. Digitale Stempelkarten per QR-Code für Gastronomie, Bäcker und Salons. Jetzt Stamped App testen.",
+  description: "Die moderne Loyalty-Lösung für Gastronomie. Digitale Stempelkarten per QR-Code für Cafés, Restaurants, Bäckereien, Bars, Imbisse und Eisdielen.",
   keywords: [
     "Kundenbindung Gastronomie",
     "Stamped",
@@ -38,9 +38,10 @@ export const metadata: Metadata = {
     "Café Loyalty Programm",
     "Restaurant Treueprogramm",
     "Bäckerei Stempelkarte",
-    "Friseur Kundenkarte App",
-    "Beauty Salon Loyalty",
-    "Fitnessstudio App",
+    "Bar Loyalty App",
+    "Imbiss Treueprogramm",
+    "Foodtruck Stempelkarte",
+    "Eisdiele Treuekarte",
     "Customer Retention App",
     "Coffee Loyalty App",
     "Gastronomie Software",
@@ -158,7 +159,7 @@ const softwareAppLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "iOS, Android, Web",
   description:
-    "Die Stamped App ist die digitale Stempelkarte für Cafés, Restaurants, Bäckereien, Friseure und kleine Betriebe. Stempel sammeln per QR-Code, Belohnungen freischalten, Stammkunden gewinnen.",
+    "Die Stamped App ist die digitale Stempelkarte für Cafés, Restaurants, Bäckereien, Bars, Imbisse, Foodtrucks und Eisdielen. Stempel sammeln per QR-Code, Belohnungen freischalten, Stammkunden gewinnen.",
   url: SITE.url,
   image: `${SITE.url}/og-image.png`,
   offers: {

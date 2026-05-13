@@ -35,7 +35,7 @@ export const CITIES: Record<string, City> = {
     name: "Berlin",
     region: "Berlin",
     intro:
-      "Berlin lebt von seinen Nachbarschafts-Cafés, Bäckereien und Späti-Kulturen. Mit der Stamped App holst du dir die Stammkunden zurück, die in Berlin sonst leicht zur nächsten Kiez-Alternative wechseln.",
+      "Berlin lebt von seinen Nachbarschafts-Cafés, Bäckereien, Bars und Imbissen. Mit der Stamped App holst du dir die Stammkunden zurück, die in Berlin sonst leicht zur nächsten Kiez-Alternative wechseln.",
     district: "Kreuzberg, Prenzlauer Berg, Neukölln, Mitte",
     popHint: "3,8 Mio. Einwohner",
     scenes: [
@@ -49,13 +49,13 @@ export const CITIES: Record<string, City> = {
     name: "Hamburg",
     region: "Hamburg",
     intro:
-      "In Hamburgs Stadtteilen entscheidet die Wiederkehr darüber, ob ein Café überlebt. Die Stamped App gibt Hamburger Cafés, Bäckereien und Friseurläden ein digitales Loyalty-System, das im Alltag funktioniert.",
+      "In Hamburgs Stadtteilen entscheidet die Wiederkehr darüber, ob ein Café überlebt. Die Stamped App gibt Hamburger Cafés, Bäckereien, Bars und Imbissen ein digitales Loyalty-System, das im Alltag funktioniert.",
     district: "Sternschanze, Eppendorf, Ottensen, St. Pauli",
     popHint: "1,9 Mio. Einwohner",
     scenes: [
       "Kaffeerösterei in der Schanze mit treuer Frühstückskundschaft",
       "Eppendorfer Bäckerei mit Frühaufsteher-Stammgästen",
-      "Boutique-Friseur in Ottensen, der Termin-Stammkundschaft hält",
+      "Bar in Ottensen, die Afterwork-Stammgäste aktiviert",
     ],
   },
   koeln: {
@@ -92,12 +92,12 @@ export const CITIES: Record<string, City> = {
     name: "Düsseldorf",
     region: "Nordrhein-Westfalen",
     intro:
-      "Düsseldorfer Cafés, Bäckereien und Beauty-Studios stehen für Premium-Erlebnisse. Die Stamped App passt zu diesem Anspruch, mit Branding-Optionen, sauberer UX und DSGVO-Konformität.",
+      "Düsseldorfer Cafés, Bäckereien, Restaurants und Bars stehen für Premium-Erlebnisse. Die Stamped App passt zu diesem Anspruch, mit Branding-Optionen, sauberer UX und DSGVO-Konformität.",
     district: "Flingern, Pempelfort, Carlstadt",
     popHint: "650 Tsd. Einwohner",
     scenes: [
       "Specialty Coffee in Flingern",
-      "Beauty-Studio in Pempelfort mit Premium-Loyalty-Programm",
+      "Restaurant in Pempelfort mit Premium-Loyalty-Programm",
       "Patisserie in der Carlstadt mit treuer Stammkundschaft",
     ],
   },
@@ -154,7 +154,7 @@ export const CITIES: Record<string, City> = {
     scenes: [
       "Café in Linden mit junger Stammkundschaft",
       "Bäckerei in der List mit klassischem Frühstücksgeschäft",
-      "Friseur in der Südstadt mit treuer Termin-Klientel",
+      "Imbiss in der Südstadt mit treuen Lunch-Gästen",
     ],
   },
 };
