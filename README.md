@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⭐ Stamped – Digital Loyalty System
 
-## Getting Started
+![Stamped – Projektvorschau](stampedapp-previeww.png)
 
-First, run the development server:
+**Weniger Papier. Mehr Zukunft.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Stamped ist ein digitales Kundenbindungssystem, das klassische Papier-Stempelkarten durch eine moderne digitale Lösung ersetzt.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Die Plattform verbindet Gastronomiebetriebe mit ihren Kunden und ermöglicht ein einfaches Sammeln von Treue-Stempeln, digitale Belohnungen und eine zentrale Verwaltung der Kundenbindung.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Funktionen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 📱 Digitale Stempelkarten für Kunden
+- 📷 QR-Code-basiertes Stempelsystem
+- 🎁 Digitale Belohnungen und Treueaktionen
+- 🔔 Automatische Push-Benachrichtigungen
+- 📊 Echtzeit-Analysen und Statistiken
+- 🏪 Verwaltung mehrerer Standorte
+- 💻 Modernes Web-Dashboard für Unternehmen
+- 🔍 Entdecken lokaler Cafés, Restaurants und Geschäfte
+- 👤 Kundenprofile und digitale Kartenverwaltung
 
-## Learn More
+## 🏪 Für Unternehmen
 
-To learn more about Next.js, take a look at the following resources:
+Stamped bietet Gastronomiebetrieben eine zentrale Plattform zur Verwaltung digitaler Kundenkarten, Stempelaktionen und Belohnungen.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📱 Für Kunden
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Kunden können verschiedene digitale Stempelkarten an einem Ort sammeln, ihren Fortschritt verfolgen und freigeschaltete Belohnungen einlösen.
 
-## Deploy on Vercel
+## 🎯 Projektziel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Das Ziel von Stamped ist es, klassische Kundenbindung zu digitalisieren und Gastronomiebetrieben eine einfache, moderne und papierlose Alternative anzubieten.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Live Website
+
+[**stampedapp.de besuchen →**](https://stampedapp.de/)
+
+## 🎬 Produktdemo
+
+Hier kann eine Videodemonstration der App und ihrer Funktionen eingebunden werden.
+
+---
+
+*Stamped – Digitale Kundenbindung für die Gastronomie.*
